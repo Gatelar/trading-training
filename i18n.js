@@ -232,10 +232,10 @@ const I18N_DICT = {
   "home.ctaTitle": { fr: "Prêt à tester ton œil ?", en: "Ready to test your eye?" },
   "home.ctaSubtitle": { fr: "Des milliers de scénarios historiques t'attendent. Développe une véritable intuition de trader sans risque financier.", en: "Thousands of historical setups await you. Build genuine trader intuition without financial risk." },
   "home.ctaButton": { fr: "Lancer un exercice", en: "Start an exercise" },
-  "home.footerTag": { fr: "Trading Training", en: "Trading Training" },
+  "home.footerTag": { fr: "TapeSense", en: "TapeSense" },
 
   // ---- Authentification ----
-  "auth.eyebrow": { fr: "Trading Training", en: "Trading Training" },
+  "auth.eyebrow": { fr: "TapeSense", en: "TapeSense" },
   "auth.signInTitle": { fr: "Connexion", en: "Log in" },
   "auth.signInSubtitle": { fr: "Reprends ton entraînement là où tu l'as laissé.", en: "Pick up your training where you left off." },
   "auth.emailPlaceholder": { fr: "Email", en: "Email" },
@@ -273,7 +273,7 @@ const I18N_DICT = {
   // ---- Abonnement ----
   "plan.eyebrow": { fr: "Abonnement", en: "Subscription" },
   "plan.title": { fr: "Passe à l'entraînement illimité", en: "Go unlimited on training" },
-  "plan.subtitle": { fr: "Pour l'instant, seule la partie <strong>entraînement</strong> est disponible sur Trading Training — la formation complète arrive plus tard.", en: "For now, only the <strong>training</strong> part is available on Trading Training — full coursework is coming later." },
+  "plan.subtitle": { fr: "Pour l'instant, seule la partie <strong>entraînement</strong> est disponible sur TapeSense — la formation complète arrive plus tard.", en: "For now, only the <strong>training</strong> part is available on TapeSense — full coursework is coming later." },
   "plan.freeBadge": { fr: "Gratuit", en: "Free" },
   "plan.freeTitle": { fr: "Découverte", en: "Discovery" },
   "plan.freeFeature1": { fr: "3 exercices par jour", en: "3 exercises per day" },

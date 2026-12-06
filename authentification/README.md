@@ -1,6 +1,6 @@
 # Authentification
 
-Page de connexion / inscription du site Trading Training, avec panneau coulissant entre les deux formulaires, branchée sur **Supabase Auth** pour de vrais comptes utilisateurs.
+Page de connexion / inscription du site TapeSense, avec panneau coulissant entre les deux formulaires, branchée sur **Supabase Auth** pour de vrais comptes utilisateurs.
 
 ## Fichiers
 

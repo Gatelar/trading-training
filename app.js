@@ -1,4 +1,4 @@
-﻿// ============ ANIMATIONS ET LOGIQUE DE TRADING TRAINING ============
+﻿// ============ ANIMATIONS ET LOGIQUE DE TAPESENSE ============
 
 // --- 1. Reveal au scroll avec IntersectionObserver ---
 const revealElements = document.querySelectorAll('.reveal');

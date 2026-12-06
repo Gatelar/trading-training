@@ -1,0 +1,25 @@
+{
+  "id": "btcusd-panic-short",
+  "ticker": "BTC/USD",
+  "timeframe": "H1",
+  "hook": {
+    "lines": ["Bitcoin drops 2% in a few hours.", "*Do you short it?*"]
+  },
+  "candles": {
+    "open": 95200,
+    "history": [
+      95420, 95810, 95640, 96050, 96480, 96310, 96720, 97150,
+      96980, 97400, 97860, 97650, 98100, 98420, 98210, 98650,
+      98900, 98560, 98120, 97640, 97230, 96950, 96880, 96720
+    ],
+    "future": [
+      96580, 96840, 96760, 97010, 96890, 97150, 97060, 97240, 97180, 97510
+    ]
+  },
+  "trade": { "direction": "short", "sl": 97320, "tp": 95220 },
+  "expectedOutcome": "sl",
+  "debrief": {
+    "happened": "The drop hit old support, buyers stepped in, and price ripped back up.",
+    "rule": "Before you short, check that the trend has actually broken."
+  }
+}

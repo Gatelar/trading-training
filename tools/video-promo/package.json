@@ -1,0 +1,22 @@
+{
+  "name": "tapesense-video-promo",
+  "private": true,
+  "scripts": {
+    "studio": "remotion studio",
+    "render:a": "remotion render AdA-Controle out/ads-test-01/A-controle.mp4",
+    "render:a2": "remotion render AdA2-ControleAmorce out/ads-test-01/A2-controle-amorce.mp4",
+    "render:b": "remotion render AdB-Defi out/ads-test-01/B-defi.mp4",
+    "render:c": "remotion render AdC-AntiSignaux out/ads-test-01/C-anti-signaux.mp4",
+    "audio": "python make_audio.py",
+    "drills:sfx": "python make_drill_sfx.py",
+    "drills:check": "node --disable-warning=MODULE_TYPELESS_PACKAGE_JSON scripts/check-drills.mjs",
+    "drills:render": "node scripts/render-drills.mjs"
+  },
+  "dependencies": {
+    "@remotion/cli": "^4.0.532",
+    "@remotion/google-fonts": "^4.0.532",
+    "react": "^19.3.0",
+    "react-dom": "^19.3.0",
+    "remotion": "^4.0.532"
+  }
+}

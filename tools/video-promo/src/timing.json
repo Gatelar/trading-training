@@ -1,0 +1,38 @@
+{
+  "fps": 30,
+  "duration": 540,
+  "beatStart": 60,
+  "beatEnd": 400,
+
+  "histStart": 4,
+  "histStep": 1.7,
+  "slam": 56,
+
+  "shot2": 88,
+  "buttonsIn": 104,
+  "cursorIn": 112,
+  "tap": 132,
+  "entry": 136,
+  "sl": 142,
+  "tp": 150,
+  "rStart": 152,
+  "rEnd": 172,
+
+  "shot3": 178,
+  "futStart": 194,
+  "futStep": 3.3,
+  "brushIdx": 5,
+  "tpHit": 254,
+  "lines": [266, 274, 282],
+
+  "shot4": 298,
+  "cardsIn": 312,
+  "cardStep": 9,
+
+  "collapse": 380,
+  "wordmark": 398,
+  "subtitle": 414,
+
+  "cta": 448,
+  "disclaimer": 462
+}

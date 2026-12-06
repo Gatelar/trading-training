@@ -1,0 +1,27 @@
+{
+  "id": "eurusd-retest-long",
+  "ticker": "EUR/USD",
+  "timeframe": "M15",
+  "hook": {
+    "lines": ["Euro pulls back after a rally.", "*Reversal or reload?*"]
+  },
+  "candles": {
+    "open": 1.0842,
+    "history": [
+      1.08455, 1.08498, 1.08470, 1.08532, 1.08575, 1.08551, 1.08610, 1.08664,
+      1.08642, 1.08701, 1.08745, 1.08722, 1.08690, 1.08668, 1.08641, 1.08652,
+      1.08629, 1.08646, 1.08671, 1.08660, 1.08684, 1.08702
+    ],
+    "future": [
+      1.08690, 1.08735, 1.08720, 1.08768, 1.08805, 1.08790,
+      1.08842, 1.08880, 1.08866, 1.08915, 1.08938, 1.08960
+    ]
+  },
+  "trade": { "direction": "long", "sl": 1.08602, "tp": 1.08952 },
+  "expectedOutcome": "tp",
+  "labels": { "pick": "THE PATIENT PICK" },
+  "debrief": {
+    "happened": "Price retested the old high, held it, and rallied straight to target.",
+    "rule": "Wait for the retest. Let the market show its hand first."
+  }
+}

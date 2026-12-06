@@ -1,0 +1,26 @@
+{
+  "id": "xauusd-breakout-chase",
+  "ticker": "XAU/USD",
+  "timeframe": "M15",
+  "hook": {
+    "lines": ["Gold just broke out.", "*Long or short?*"]
+  },
+  "candles": {
+    "open": 2621.0,
+    "history": [
+      2622.1, 2621.4, 2622.8, 2624.0, 2623.2, 2624.9, 2626.3, 2625.5,
+      2627.0, 2628.4, 2629.6, 2628.7, 2627.5, 2628.9, 2630.1, 2629.0,
+      2628.2, 2629.5, 2630.4, 2631.6, 2633.2, 2634.7, 2636.4, 2638.0
+    ],
+    "future": [
+      2638.9, 2637.8, 2639.2, 2637.1, 2635.8, 2636.9,
+      2635.2, 2636.3, 2634.6, 2635.4, 2634.1, 2631.9
+    ]
+  },
+  "trade": { "direction": "long", "sl": 2633.0, "tp": 2650.5 },
+  "expectedOutcome": "sl",
+  "debrief": {
+    "happened": "Price broke the range high, stalled, and slid back into your stop.",
+    "rule": "Don't chase the fifth green candle. Enter on the retest."
+  }
+}

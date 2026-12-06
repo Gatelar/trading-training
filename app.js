@@ -239,29 +239,22 @@ setInterval(fetchEurUsd, 60000);
     const tabContainer = document.getElementById('progressTabs');
     if (!tabContainer) return;
 
+    // Exemple illustratif : des métriques de pratique (plan de risque, modules, biais),
+    // jamais un montant ni un rendement. Les textes viennent d'i18n.js.
     const goals = {
-        portfolio: {
-            title: 'Portfolio Challenge Target',
-            valueFormatted: '$7,420',
-            targetFormatted: 'Goal: $10,000',
-            percent: 74,
-            remaining: '$2,580 REMAINING TO PHASE 2'
-        },
-        curriculum: {
-            title: 'Price Action & Candlestick Mastery',
-            valueFormatted: '18 / 24 Modules',
-            targetFormatted: 'Goal: 24 Modules',
-            percent: 75,
-            remaining: '6 MODULES TO CERTIFICATION'
-        },
-        winrate: {
-            title: 'Monthly Win Rate & Edge Target',
-            valueFormatted: '68%',
-            targetFormatted: 'Target Edge: >60%',
-            percent: 68,
-            remaining: 'EDGE CONFIRMED (PROFITABLE)'
-        }
+        portfolio: { key: 'Discipline', percent: 85 },
+        curriculum: { key: 'Curriculum', percent: 67 },
+        winrate: { key: 'Bias', percent: 63 }
     };
+
+    function goalText(goal, field) {
+        const entry = typeof I18N_DICT !== 'undefined' && I18N_DICT['home.goal' + goal.key + field];
+        if (!entry) return '';
+        const lang = typeof ttGetLang === 'function' ? ttGetLang() : 'en';
+        return entry[lang] || entry.fr;
+    }
+
+    let activeGoalKey = 'portfolio';
 
     let currentPercent = 0;
     let animationInterval = null;
@@ -307,10 +300,11 @@ setInterval(fetchEurUsd, 60000);
         const targetEl = document.getElementById('progressMetricTarget');
         const remainingEl = document.getElementById('progressRemainingLabel');
 
-        if (titleEl) titleEl.textContent = goal.title;
-        if (valueEl) valueEl.textContent = goal.valueFormatted;
-        if (targetEl) targetEl.textContent = goal.targetFormatted;
-        if (remainingEl) remainingEl.textContent = goal.remaining;
+        activeGoalKey = goalKey;
+        if (titleEl) titleEl.textContent = goalText(goal, 'Title');
+        if (valueEl) valueEl.textContent = goalText(goal, 'Value');
+        if (targetEl) targetEl.textContent = goalText(goal, 'Target');
+        if (remainingEl) remainingEl.textContent = goalText(goal, 'Remaining');
 
         animatePercentCounter(currentPercent, goal.percent);
     }
@@ -323,6 +317,9 @@ setInterval(fetchEurUsd, 60000);
             setGoal(goalKey);
         });
     });
+
+    // Les textes du widget suivent la langue choisie.
+    window.addEventListener('tt:langchange', () => setGoal(activeGoalKey));
 
     // Observer pour démarrer l'animation de jauge dès son apparition à l'écran
     const widgetCard = document.querySelector('.progress-widget-card');

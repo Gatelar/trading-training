@@ -14,6 +14,10 @@
 //   AI_DAILY_LIMIT   debriefs par utilisateur et par jour (defaut 5)
 // SUPABASE_URL, SUPABASE_ANON_KEY et SUPABASE_SERVICE_ROLE_KEY sont injectes
 // par Supabase. Requiert la migration 013_coach_debrief_usage.sql.
+//
+// Acces : reserve au plan Illimite (has_active_subscription) et au staff.
+// Un compte gratuit recoit 403 { error: "premium" } avant tout appel au modele
+// et avant de consommer le quota du jour.
 
 import { createClient } from "https://esm.sh/@supabase/supabase-js@2";
 
@@ -95,6 +99,15 @@ Deno.serve(async (req) => {
     );
     const { data: { user }, error: authError } = await userClient.auth.getUser();
     if (authError || !user) return json({ error: "Non authentifie." }, 401);
+
+    // Regle d'acces : la meme fonction SQL que la formation (008). Appelee avec le
+    // jeton de l'utilisateur, donc auth.uid() est le sien.
+    const { data: abonne, error: abonneError } = await userClient.rpc("has_active_subscription");
+    const { data: role, error: roleError } = await userClient.rpc("current_user_role");
+    if (abonneError || roleError) return json({ error: "Service indisponible." }, 503);
+    if (abonne !== true && role !== "MANAGER" && role !== "SUPER_ADMIN") {
+      return json({ error: "premium" }, 403);
+    }
 
     const b = await req.json();
     const level = texte(b.level, 20);

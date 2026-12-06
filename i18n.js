@@ -34,9 +34,9 @@ const I18N_DICT = {
   "fo.lockTitle": { fr: "Réservé aux abonnés.", en: "Subscribers only." },
   "fo.lockAnon": { fr: "Connecte-toi pour vérifier ton accès.", en: "Log in to check your access." },
   "fo.lockNone": { fr: "Le sommaire reste visible. Le contenu des chapitres, non.", en: "The outline stays visible. The chapter content does not." },
-  "fo.wallTitle": { fr: "Cette partie est réservée aux abonnés.", en: "This section is for subscribers only." },
-  "fo.wallAnon": { fr: "Connecte-toi pour vérifier ton accès. Si ton abonnement est actif, tout s'ouvre ici même.", en: "Log in to check your access. If your subscription is active, everything opens right here." },
-  "fo.wallNone": { fr: "Ton compte n'a pas d'abonnement actif. Les trois parcours restent fermés tant qu'il ne l'est pas.", en: "Your account has no active subscription. The three tracks stay closed until it is." },
+  "fo.wallTitle": { fr: "Connecte-toi pour ouvrir l'aperçu.", en: "Log in to open the preview." },
+  "fo.wallAnon": { fr: "Le Module 1 du parcours Débutant est offert avec un compte gratuit. Le reste du parcours fait partie du plan Illimité.", en: "Module 1 of the Beginner track is free with an account. The rest of the curriculum is part of the Unlimited plan." },
+  "fo.wallNone": { fr: "Le Module 1 du parcours Débutant est ouvert avec ton compte gratuit. Les autres modules font partie du plan Illimité.", en: "Module 1 of the Beginner track is open with your free account. The other modules are part of the Unlimited plan." },
   "fo.tracks": { fr: "parcours", en: "tracks" },
   "fo.reading": { fr: "de lecture", en: "of reading" },
   "fo.searchHint": { fr: "Tape pour filtrer les dix-huit modules.", en: "Type to filter the eighteen modules." },
@@ -205,10 +205,35 @@ const I18N_DICT = {
   "nav.formation": { fr: "Formation", en: "Training" },
 
   // ---- Accueil ----
-  "home.liveBadge": { fr: "Marché en direct · Données réelles", en: "Live Market · Real Data" },
+  "home.liveBadge": { fr: "Données historiques · Simulation", en: "Historical data · Simulation" },
   "home.eyebrow": { fr: "TapeSense", en: "TapeSense" },
-  "home.heroTitle": { fr: "Le marché ne t'attendra pas.<br>Prépare-toi avant d'y entrer.", en: "The market won't wait for you.<br>Get ready before you step in." },
-  "home.heroSubtitle": { fr: "Des scénarios de marché réalistes, générés pour ton niveau. Lis un graphique comme un pro, sans risquer un centime.", en: "Realistic market scenarios, generated for your level. Read a chart like a pro, without risking a cent." },
+  "home.heroTitle": { fr: "Entraîne-toi comme un pilote<br><span class=\"highlight-text\">avant de risquer un euro.</span>", en: "Train like a pilot<br><span class=\"highlight-text\">before you risk a dollar.</span>" },
+  "home.heroSubtitle": { fr: "Travaille sur des scénarios de marché historiques, mesure tes multiples de risque (R) et corrige tes biais cognitifs dans un simulateur sans risque.", en: "Practice real historical market scenarios, measure your R-multiples, and eliminate cognitive biases in a zero-risk simulator." },
+  "home.reassure": { fr: "Aucun signal. Aucun courtier. Aucune promesse de gains. Uniquement de la pratique structurée.", en: "No signals. No broker links. No get-rich-quick promises. Just structured reps." },
+  "disclaimer": { fr: "Simulation éducative uniquement. Données historiques, aucun capital réel, aucun conseil en investissement. Le trading comporte un risque élevé de perte en capital.", en: "Educational simulation only. Historical data, no real capital, not financial advice. Trading involves substantial risk of loss." },
+  "home.footerNote": { fr: "Le simulateur de vol du trading : s'entraîner avec discipline avant de risquer de l'argent réel.", en: "The flight simulator for trading: train with discipline before risking real money." },
+  "meta.homeTitle": { fr: "TapeSense — Le simulateur de vol du trading", en: "TapeSense — The flight simulator for trading" },
+  "meta.homeDesc": { fr: "Entraîne-toi sur des scénarios de marché historiques, mesure tes multiples de risque (R) et corrige tes biais cognitifs. Simulation éducative, aucun capital réel.", en: "Practice historical market scenarios, measure your R-multiples and correct cognitive biases. Educational simulation, no real capital." },
+  "meta.planTitle": { fr: "TapeSense — Abonnement", en: "TapeSense — Subscription" },
+  "meta.trainerTitle": { fr: "TapeSense — Simulateur", en: "TapeSense — Simulator" },
+  "home.widgetEyebrow": { fr: "EXEMPLE ILLUSTRATIF", en: "ILLUSTRATIVE EXAMPLE" },
+  "home.widgetProgress": { fr: "PROGRESSION", en: "PROGRESS" },
+  "home.widgetEngine": { fr: "MOTEUR DE SIMULATION", en: "SIMULATION ENGINE" },
+  "home.tabDiscipline": { fr: "⚡ Discipline du risque", en: "⚡ Risk discipline" },
+  "home.tabCurriculum": { fr: "🏆 Lecture du prix", en: "🏆 Price action" },
+  "home.tabBias": { fr: "🛡️ Biais corrigés", en: "🛡️ Biases corrected" },
+  "home.goalDisciplineTitle": { fr: "Trades respectant le plan de risque", en: "Trades that respected the risk plan" },
+  "home.goalDisciplineValue": { fr: "17 / 20 trades", en: "17 / 20 trades" },
+  "home.goalDisciplineTarget": { fr: "Objectif : 18 / 20", en: "Target: 18 / 20" },
+  "home.goalDisciplineRemaining": { fr: "1 TRADE DE PLUS POUR L'OBJECTIF", en: "1 MORE TRADE TO REACH THE TARGET" },
+  "home.goalCurriculumTitle": { fr: "Modules de formation parcourus", en: "Training modules completed" },
+  "home.goalCurriculumValue": { fr: "12 / 18 modules", en: "12 / 18 modules" },
+  "home.goalCurriculumTarget": { fr: "Objectif : 18 modules", en: "Target: 18 modules" },
+  "home.goalCurriculumRemaining": { fr: "6 MODULES RESTANTS", en: "6 MODULES REMAINING" },
+  "home.goalBiasTitle": { fr: "Biais identifiés dans tes débriefs", en: "Biases identified in your debriefs" },
+  "home.goalBiasValue": { fr: "5 / 8 biais", en: "5 / 8 biases" },
+  "home.goalBiasTarget": { fr: "Objectif : les 8 biais repérés", en: "Target: all 8 biases spotted" },
+  "home.goalBiasRemaining": { fr: "3 BIAIS ENCORE À TRAVAILLER", en: "3 BIASES STILL TO WORK ON" },
   "home.startTraining": { fr: "Commencer l'entraînement", en: "Start training" },
   "home.seeLevels": { fr: "Voir les niveaux", en: "See the levels" },
   "home.conceptEyebrow": { fr: "Le concept", en: "The concept" },
@@ -273,33 +298,66 @@ const I18N_DICT = {
   // ---- Abonnement ----
   "plan.eyebrow": { fr: "Abonnement", en: "Subscription" },
   "plan.title": { fr: "Passe à l'entraînement illimité", en: "Go unlimited on training" },
-  "plan.subtitle": { fr: "Pour l'instant, seule la partie <strong>entraînement</strong> est disponible sur TapeSense — la formation complète arrive plus tard.", en: "For now, only the <strong>training</strong> part is available on TapeSense — full coursework is coming later." },
+  "plan.subtitle": { fr: "Le plan Découverte te lance. <strong>Illimité</strong> supprime la limite quotidienne et ouvre les trois niveaux, le débrief complet et tout le parcours de formation.", en: "Discovery gets you started. <strong>Unlimited</strong> removes the daily cap and opens all three levels, the full debrief and the entire written curriculum." },
   "plan.freeBadge": { fr: "Gratuit", en: "Free" },
   "plan.freeTitle": { fr: "Découverte", en: "Discovery" },
+  "plan.freePrice": { fr: "0 €", en: "$0" },
   "plan.freeFeature1": { fr: "3 exercices par jour", en: "3 exercises per day" },
-  "plan.featureLevels": { fr: "Accès aux 3 niveaux", en: "Access to all 3 levels" },
-  "plan.featureFormation": { fr: "Formation complète (à venir)", en: "Full coursework (coming soon)" },
+  "plan.freeFeatureLevels": { fr: "Niveau Débutant uniquement", en: "Beginner level only" },
+  "plan.freeFeatureDebrief": { fr: "Débriefing basique (résultat + R)", en: "Basic debrief (result + R)" },
+  "plan.freeFeatureFormation": { fr: "Formation : aperçu du Module 1", en: "Curriculum: Module 1 preview" },
   "plan.currentPlan": { fr: "Ton offre actuelle", en: "Your current plan" },
   "plan.proBadge": { fr: "Illimité", en: "Unlimited" },
-  "plan.proTitle": { fr: "Trader actif", en: "Active trader" },
+  "plan.proTitle": { fr: "TapeSense Illimité", en: "TapeSense Unlimited" },
   "plan.toggleMonthly": { fr: "Mensuel", en: "Monthly" },
   "plan.toggleAnnual": { fr: "Annuel", en: "Annual" },
+  "plan.toggleAnnualBadge": { fr: "2 mois offerts", en: "2 months free" },
   "plan.featureUnlimited": { fr: "Exercices illimités", en: "Unlimited exercises" },
-  "plan.testNote": { fr: "Tarif de test (mode Stripe Test) — le prix définitif n'est pas encore fixé.", en: "Test price (Stripe Test mode) — the final price is not yet set." },
-  "plan.subscribeButton": { fr: "S'abonner (mode test)", en: "Subscribe (test mode)" },
+  "plan.featureLevels": { fr: "Les 3 niveaux : Débutant, Intermédiaire, Expérimenté", en: "All 3 levels: Beginner, Intermediate, Experienced" },
+  "plan.featureDebrief": { fr: "Débriefing complet avec analyse des biais cognitifs", en: "Full debrief with cognitive-bias analysis" },
+  "plan.featureFormation": { fr: "Parcours de formation complet + PDF téléchargeables (mises à jour incluses)", en: "Full structured curriculum + downloadable PDFs (plus ongoing updates)" },
+  "plan.annualNote": { fr: "soit 2 mois offerts par rapport au tarif mensuel", en: "that is 2 months free compared with monthly billing" },
+  "plan.subscribeButton": { fr: "Passer à Illimité", en: "Go Unlimited" },
   "plan.perMonth": { fr: "/mois", en: "/month" },
   "plan.perYear": { fr: "/an", en: "/year" },
   "plan.redirecting": { fr: "Redirection...", en: "Redirecting..." },
   "plan.genericError": { fr: "Erreur lors de la création de la session de paiement.", en: "Error creating the payment session." },
-  "plan.footnote": { fr: "Seul l'entraînement est proposé actuellement. La formation (cours, coaching) n'est pas encore disponible et sera ajoutée plus tard. Le paiement est actuellement en mode test Stripe — aucune carte réelle n'est débitée.", en: "Only training is currently offered. Coursework (lessons, coaching) is not yet available and will be added later. Payment is currently in Stripe test mode — no real card is charged." },
+  "plan.cmpTitle": { fr: "Comparatif des offres", en: "Plan comparison" },
+  "plan.cmpFeature": { fr: "Fonctionnalité", en: "Feature" },
+  "plan.cmpFree": { fr: "Découverte", en: "Discovery" },
+  "plan.cmpPro": { fr: "Illimité", en: "Unlimited" },
+  "plan.cmpExercises": { fr: "Exercices", en: "Exercises" },
+  "plan.cmpExercisesFree": { fr: "3 par jour", en: "3 per day" },
+  "plan.cmpExercisesPro": { fr: "Illimités", en: "Unlimited" },
+  "plan.cmpLevels": { fr: "Niveaux", en: "Levels" },
+  "plan.cmpLevelsFree": { fr: "Débutant", en: "Beginner" },
+  "plan.cmpLevelsPro": { fr: "Débutant, Intermédiaire, Expérimenté", en: "Beginner, Intermediate, Experienced" },
+  "plan.cmpDebrief": { fr: "Débriefing", en: "Debrief" },
+  "plan.cmpDebriefFree": { fr: "Basique : résultat + R", en: "Basic: result + R" },
+  "plan.cmpDebriefPro": { fr: "Complet + analyse des biais cognitifs", en: "Full + cognitive-bias analysis" },
+  "plan.cmpFormation": { fr: "Formation écrite", en: "Written curriculum" },
+  "plan.cmpFormationFree": { fr: "Aperçu du Module 1", en: "Module 1 preview" },
+  "plan.cmpFormationPro": { fr: "Tous les modules", en: "All modules" },
+  "plan.cmpPdf": { fr: "PDF téléchargeables", en: "Downloadable PDFs" },
+  "plan.cmpPdfFree": { fr: "Non inclus", en: "Not included" },
+  "plan.cmpPdfPro": { fr: "Inclus", en: "Included" },
+  "plan.footnote": { fr: "Résiliable à tout moment. Le paiement est actuellement en mode test Stripe : aucune carte réelle n'est débitée.", en: "Cancel any time. Payment is currently in Stripe test mode: no real card is charged." },
+
+  // ---- Paywall (verrous, aperçus) ----
+  "lock.upgrade": { fr: "Passer à Illimité", en: "Go Unlimited" },
+  "lock.unlockedWith": { fr: "Disponible avec Illimité", en: "Available with Unlimited" },
+  "lock.previewBadge": { fr: "Aperçu gratuit", en: "Free preview" },
+  "lock.moduleLocked": { fr: "Module réservé au plan Illimité", en: "Module reserved for the Unlimited plan" },
+  "lock.moduleBody": { fr: "Le plan Découverte donne accès à l'aperçu du Module 1 du parcours Débutant. Les modules suivants et les PDF font partie du plan Illimité.", en: "The Discovery plan includes the Module 1 preview of the Beginner track. The following modules and the PDFs are part of the Unlimited plan." },
+  "lock.chaptersEnd": { fr: "Fin de l'aperçu gratuit.", en: "End of the free preview." },
 
   // ---- Mon compte ----
   "account.eyebrow": { fr: "Mon compte", en: "My account" },
-  "account.checkoutSuccess": { fr: "✓ Abonnement activé, bienvenue chez les traders actifs !", en: "✓ Subscription activated, welcome to the active traders!" },
+  "account.checkoutSuccess": { fr: "✓ Abonnement activé. Bienvenue dans TapeSense Illimité.", en: "✓ Subscription activated. Welcome to TapeSense Unlimited." },
   "account.currentPlanLabel": { fr: "Offre actuelle", en: "Current plan" },
   "account.viewSubscription": { fr: "Voir l'abonnement →", en: "View subscription →" },
   "account.exercisesToday": { fr: "Exercices aujourd'hui", en: "Exercises today" },
-  "account.resetNote": { fr: "Réinitialisé chaque jour à minuit.", en: "Resets every day at midnight." },
+  "account.resetNote": { fr: "Remis à zéro chaque jour à minuit UTC.", en: "Resets every day at midnight UTC." },
   "account.logout": { fr: "Se déconnecter", en: "Log out" },
 
   // ---- Pages niveaux ----
@@ -411,8 +469,20 @@ const I18N_DICT = {
 
 const I18N_STORAGE_KEY = "tt_lang";
 
+// Langue par défaut : celle du navigateur (FR si elle commence par "fr"), sinon EN.
+// Un choix déjà enregistré par l'utilisateur prime toujours.
+function ttDefaultLang() {
+  try {
+    const nav = (navigator.language || "").toLowerCase();
+    return nav.indexOf("fr") === 0 ? "fr" : "en";
+  } catch (e) {
+    return "en";
+  }
+}
+
 function ttGetLang() {
-  return localStorage.getItem(I18N_STORAGE_KEY) || "fr";
+  const stored = localStorage.getItem(I18N_STORAGE_KEY);
+  return stored === "fr" || stored === "en" ? stored : ttDefaultLang();
 }
 
 function ttSetLang(lang) {
@@ -435,6 +505,15 @@ function ttApplyTranslations(lang) {
     } else {
       el.textContent = text;
     }
+  });
+  // <title> et <meta> ne sont pas dans le corps : data-i18n-title / data-i18n-content.
+  document.querySelectorAll("[data-i18n-title]").forEach((el) => {
+    const entry = I18N_DICT[el.getAttribute("data-i18n-title")];
+    if (entry) document.title = entry[lang] || entry.fr;
+  });
+  document.querySelectorAll("[data-i18n-content]").forEach((el) => {
+    const entry = I18N_DICT[el.getAttribute("data-i18n-content")];
+    if (entry) el.setAttribute("content", entry[lang] || entry.fr);
   });
 }
 

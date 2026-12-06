@@ -1059,6 +1059,62 @@ a {
     color: var(--accent);
 }
 
+/* ============ RÉASSURANCE + DISCLAIMER ============ */
+.reassure-strip {
+    text-align: center;
+    padding: 14px 24px;
+    background-color: var(--accent-subtle);
+    border-top: 1px solid var(--border);
+    border-bottom: 1px solid var(--border);
+}
+
+.reassure-strip p {
+    margin: 0 auto;
+    max-width: 920px;
+    font-family: 'IBM Plex Mono', ui-monospace, monospace;
+    font-size: 0.8rem;
+    letter-spacing: 0.4px;
+    color: var(--text-muted);
+    line-height: 1.6;
+}
+
+.site-disclaimer {
+    max-width: 640px;
+    margin: 14px auto 0;
+    color: var(--text-dim);
+    font-size: 0.74rem;
+    line-height: 1.6;
+}
+
+/* ============ ÉTATS VERROUILLÉS (PAYWALL) ============ */
+.lock-note {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 0.8rem;
+    color: var(--text-muted);
+}
+
+.lock-note a {
+    color: var(--accent);
+    text-decoration: none;
+    border-bottom: 1px solid transparent;
+}
+
+.lock-note a:hover { border-bottom-color: var(--accent); }
+
+.badge-preview {
+    display: inline-block;
+    font-family: 'IBM Plex Mono', ui-monospace, monospace;
+    font-size: 0.66rem;
+    letter-spacing: 1.2px;
+    text-transform: uppercase;
+    color: var(--accent);
+    border: 1px solid var(--border-bright);
+    border-radius: 999px;
+    padding: 2px 10px;
+}
+
 /* ============ SÉLECTEUR DE LANGUE (FR/EN) ============ */
 .lang-toggle {
     display: flex;

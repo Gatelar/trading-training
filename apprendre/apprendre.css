@@ -288,3 +288,8 @@
 .fo-mod-lien::after { content: ""; position: absolute; inset: 0; }
 .fo-mod:hover .fo-mod-lien { color: var(--accent); }
 .fo-mod-toggle, .fo-chaps { position: relative; z-index: 1; }
+
+/* module verrouillé (compte gratuit) : visible, atténué, mène à l'abonnement */
+.fo-mod.is-locked { opacity: .72; }
+.fo-mod.is-locked:hover { opacity: 1; }
+.fo-mod .badge-preview, .fo-mod .lock-note { margin: 10px 0 0; }

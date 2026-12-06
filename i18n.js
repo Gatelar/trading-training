@@ -206,7 +206,7 @@ const I18N_DICT = {
 
   // ---- Accueil ----
   "home.liveBadge": { fr: "Marché en direct · Données réelles", en: "Live Market · Real Data" },
-  "home.eyebrow": { fr: "Entraînement au trading", en: "TapeSense" },
+  "home.eyebrow": { fr: "TapeSense", en: "TapeSense" },
   "home.heroTitle": { fr: "Le marché ne t'attendra pas.<br>Prépare-toi avant d'y entrer.", en: "The market won't wait for you.<br>Get ready before you step in." },
   "home.heroSubtitle": { fr: "Des scénarios de marché réalistes, générés pour ton niveau. Lis un graphique comme un pro, sans risquer un centime.", en: "Realistic market scenarios, generated for your level. Read a chart like a pro, without risking a cent." },
   "home.startTraining": { fr: "Commencer l'entraînement", en: "Start training" },

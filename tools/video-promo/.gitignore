@@ -1,0 +1,5 @@
+node_modules/
+out/
+# Sons des drills : régénérés à l'identique par make_drill_sfx.py
+# (npm run drills:sfx, lancé automatiquement par drills:render s'il en manque).
+public/drills/sfx/

@@ -11,6 +11,24 @@ toggleToSignIn.addEventListener('click', () => {
     authCard.classList.remove('right-panel-active');
 });
 
+// ============ PARAMÈTRES D'URL : ?mode=signup ET ?next=... ============
+// ?mode=signup ouvre directement le panneau d'inscription (lien depuis drill.html).
+// ?next=<chemin> ramène l'utilisateur sur la page d'où il vient une fois connecté.
+const authParams = new URLSearchParams(window.location.search);
+if (authParams.get('mode') === 'signup') {
+    authCard.classList.add('right-panel-active');
+}
+
+// Chemin relatif au site uniquement : pas de schéma ni de ":", pas de "//" ni de "/" initial,
+// pas de "..". Tout le reste retombe sur l'accueil (évite la redirection ouverte).
+function postAuthUrl() {
+    const next = authParams.get('next');
+    const safe = next
+        && /^[A-Za-z0-9_-][A-Za-z0-9_\-./]*(\?[A-Za-z0-9_\-=&%.]*)?$/.test(next)
+        && next.indexOf('..') === -1;
+    return new URL(safe ? '../' + next : '../index.html', window.location.href).href;
+}
+
 // ============ AFFICHAGE DES MESSAGES ============
 function showMessage(elementId, text, isError) {
     const el = document.getElementById(elementId);
@@ -29,7 +47,7 @@ document.querySelectorAll('[data-oauth-for]').forEach((btn) => {
 
         const { error } = await supabaseClient.auth.signInWithOAuth({
             provider: 'google',
-            options: { redirectTo: new URL('../index.html', window.location.href).href }
+            options: { redirectTo: postAuthUrl() }
         });
 
         if (error) {
@@ -212,7 +230,7 @@ async function verifyOtp(formKey) {
     }
 
     showMessage(messageId, 'Connecté !', false);
-    window.location.href = '../index.html';
+    window.location.href = postAuthUrl();
 }
 
 document.getElementById('signInResendOtp').addEventListener('click', () => requestOtp('signIn'));
@@ -322,5 +340,5 @@ document.getElementById('signInForm').addEventListener('submit', async function 
     }
 
     showMessage('signInMessage', 'Connecté !', false);
-    window.location.href = '../index.html';
+    window.location.href = postAuthUrl();
 });

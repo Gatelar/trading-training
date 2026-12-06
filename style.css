@@ -520,6 +520,14 @@ a {
     flex-wrap: wrap;
 }
 
+.hero-note {
+    margin: 14px 0 0;
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 0.74rem;
+    letter-spacing: 0.04em;
+    color: var(--text-dim);
+}
+
 /* ============ TICKER ============ */
 .ticker-wrap {
     position: relative;

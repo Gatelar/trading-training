@@ -67,17 +67,28 @@ Positionnement : « le simulateur de vol du trading ». Aucune promesse de gain,
 - Règle faisant foi : `supabase/sql/014_free_tier.sql` (trigger sur `exercise_logs`, politique de lecture du Module 1). Le contenu de la formation et le débrief IA (`coach-debrief`) sont protégés côté serveur. Le simulateur lui-même tourne dans le navigateur : son quota borne le journal, pas l'exécution du code.
 - Langue par défaut : celle du navigateur (FR si `fr`, sinon EN) ; un choix enregistré prime.
 
+## Exercice gratuit : « Try a free drill » (`drill.html`)
+
+Le CTA principal de l'accueil mène ici, pas au simulateur : un clic, un graphique déjà affiché, une décision (achat ou vente, stop et objectif fixés à 1R / 2R), le résultat en R, le débrief, puis l'invitation à créer un compte. Pas de quiz, pas de choix de marché, pas de compte requis, et il ne consomme pas le quota du visiteur.
+
+- **Page autonome** : HTML, CSS et JS en ligne, graphique en canvas 2D. Elle n'attend ni Babel, ni React, ni Supabase, ni aucune API ; seul `data/demo-scenario.js` (6 Ko) est chargé avant l'affichage. Les polices Google sont non bloquantes.
+- **Scénario embarqué** : `data/demo-scenario.js` pose `window.TT_DEMO_SCENARIO` (JSON pur : bougies `[open, high, low, close]`, niveaux, textes FR/EN). C'est une donnée **illustrative**, écrite pour l'exercice, pas une cotation réelle ; l'interface l'affiche. Si tu modifies les bougies ou les niveaux, revérifie l'issue de chaque côté (le fichier indique les attendues).
+- **Repli du simulateur** : si l'API d'un marché échoue ou dépasse 6 s (`FETCH_TIMEOUT_MS` dans le `.jsx`), l'exercice bascule tout seul sur ce scénario (marché caché `demo` dans `DOMAINS`) avec un bandeau d'information.
+- **Après l'exercice** : « Créer mon compte gratuit » ouvre `authentification.html?mode=signup&next=trading-trainer.html?level=debutant`. `next` n'accepte qu'un chemin relatif au site (voir `postAuthUrl()`).
+
 ## Structure du projet
 
 ```
 tapesense/
 ├── index.html                      # Page d'accueil (hero, ticker live, niveaux, CTA)
+├── drill.html                      # Exercice gratuit autonome (canvas, sans API, sans compte)
 ├── style.css / app.js               # Styles et animations de la page d'accueil
 ├── auth-state.js                    # Affiche l'état de connexion dans la top-bar (partout)
 ├── supabase-client.js               # Config Supabase partagée (URL + clé publique)
 ├── trading-trainer.html             # Prototype jouable (bundle React compilé)
 ├── trading-trainer-prototype.jsx    # Code source React du simulateur (à recompiler avec esbuild)
 ├── data/
+│   ├── demo-scenario.js             # Scénario embarqué (drill.html + repli du simulateur)
 │   └── macro-events-eurusd.js       # Vraies dates de décisions BCE pour le contexte EUR/USD
 ├── authentification/                # Connexion / inscription (panneau coulissant, Supabase Auth)
 ├── abonnement/                      # Page abonnement (offres, tableau comparatif, Stripe)

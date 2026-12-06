@@ -134,6 +134,10 @@ const T = {
   optionalPlaceholder: { fr: "Facultatif...", en: "Optional..." },
   loadErrorPrefix: { fr: "Impossible de charger les données réelles de", en: "Unable to load real data for" },
   loadErrorSuffix: { fr: "pour le moment.", en: "at the moment." },
+  demoFallbackNotice: {
+    fr: "Données de marché indisponibles pour le moment : cet exercice utilise le scénario embarqué (illustratif).",
+    en: "Live market data is unavailable right now: this exercise uses the built-in scenario (illustrative).",
+  },
   disclaimer: {
     fr: "Simulation éducative uniquement. Données historiques, aucun capital réel, aucun conseil en investissement. Le trading comporte un risque élevé de perte en capital.",
     en: "Educational simulation only. Historical data, no real capital, not financial advice. Trading involves substantial risk of loss.",
@@ -382,6 +386,50 @@ async function fetchCoinGeckoOhlc(cacheKey) {
   return series;
 }
 
+// Une API de marché lente ne doit pas bloquer l'exercice : au-delà de ce délai, on bascule
+// sur le scénario embarqué (data/demo-scenario.js). La requête en cours continue en arrière-plan
+// et remplit le cache, donc l'essai suivant est instantané si elle aboutit.
+const FETCH_TIMEOUT_MS = 6000;
+
+function withTimeout(promise, ms) {
+  return new Promise((resolve, reject) => {
+    const timer = setTimeout(() => reject(new Error("timeout")), ms);
+    promise.then(
+      (v) => {
+        clearTimeout(timer);
+        resolve(v);
+      },
+      (e) => {
+        clearTimeout(timer);
+        reject(e);
+      }
+    );
+  });
+}
+
+// ============ SCÉNARIO EMBARQUÉ (repli hors-ligne) ============
+// [source: data/demo-scenario.js, window.TT_DEMO_SCENARIO] Bougies illustratives, sans réseau.
+function hasDemoScenario() {
+  const s = window.TT_DEMO_SCENARIO;
+  return !!(s && Array.isArray(s.history) && s.history.length > 8 && Array.isArray(s.future) && s.future.length > 0);
+}
+
+function buildDemoCandles() {
+  const s = window.TT_DEMO_SCENARIO;
+  const raw = s.history.concat(s.future);
+  // Dates fabriquées (jours ouvrés consécutifs) pour l'axe uniquement, comme generateScenario.
+  const days = [];
+  let cursor = new Date();
+  while (days.length < raw.length) {
+    cursor = new Date(cursor.getTime() - 24 * 60 * 60 * 1000);
+    const dow = cursor.getDay();
+    if (dow !== 0 && dow !== 6) days.push(new Date(cursor));
+  }
+  days.reverse();
+  const candles = raw.map((c, i) => ({ i, date: days[i].toISOString().slice(0, 10), open: c[0], high: c[1], low: c[2], close: c[3] }));
+  return { candles, visibleCount: s.history.length };
+}
+
 function pickRealWindow(fullSeries, rng, windowLen, constrainToMacroRange) {
   let pool = fullSeries;
   if (constrainToMacroRange && typeof MACRO_EVENTS_EURUSD !== "undefined" && MACRO_EVENTS_EURUSD.length > 0) {
@@ -532,6 +580,20 @@ const DOMAINS = [
       en: "Real Bitcoin price in 4-day candles (CoinGecko) — no free daily granularity available over a long history.",
     },
   },
+  {
+    // Marché de repli, jamais proposé dans la liste (hidden) : l'application y bascule seule
+    // quand l'API d'un marché échoue ou dépasse le délai. Données : data/demo-scenario.js.
+    id: "demo",
+    hidden: true,
+    demo: true,
+    label: { fr: "Scénario embarqué", en: "Built-in scenario" },
+    code: "DEMO",
+    base: 2649,
+    Icon: Gem,
+    format: (v) => `$${v.toLocaleString("en-US", { minimumFractionDigits: 2, maximumFractionDigits: 2 })}`,
+    real: false,
+    timeframe: "1D",
+  },
 ];
 
 const NEWS = {
@@ -576,6 +638,8 @@ const NEWS = {
     },
   },
 };
+
+NEWS.demo = NEWS.or; // le scénario embarqué est un graphique d'or
 
 // ============ RESSOURCES EXTERNES PAR MARCHÉ ============
 // Pour l'accompagnement dégressif : intermédiaire = piste + lien, expérimenté = lien seul.
@@ -624,6 +688,8 @@ const DOMAIN_LINKS = {
     ],
   },
 };
+
+DOMAIN_LINKS.demo = DOMAIN_LINKS.or;
 
 // ============ INDICATEURS CALCULÉS (pour le niveau débutant) ============
 function computeVolatility(candles, visibleCount) {
@@ -1636,7 +1702,7 @@ function DomainScreen({ level, onSelect, onBack, lang }) {
         {t("chooseMarketSubtitle", lang)}
       </p>
       <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
-        {DOMAINS.map((d) => {
+        {DOMAINS.filter((d) => !d.hidden).map((d) => {
           const Icon = d.Icon;
           return (
             <button
@@ -2104,6 +2170,12 @@ function ExerciseScreen({
           <RefreshCw className="w-3.5 h-3.5" /> {t("newExercise", lang)}
         </button>
       </div>
+
+      {d.demo && (
+        <p className="text-xs mb-4 rounded-lg px-3 py-2 border" style={{ backgroundColor: C_BG_SOFT, borderColor: "#5a4a1a", color: "#f0b429" }}>
+          {t("demoFallbackNotice", lang)}
+        </p>
+      )}
 
       <div className="grid grid-cols-1 lg:grid-cols-[1fr_320px] gap-4">
         <div className="rounded-xl p-4 border flex flex-col" style={{ ...cardStyle, height: chartHeight }}>
@@ -2816,13 +2888,20 @@ export default function App() {
     if (activeDomainCfg && activeDomainCfg.real && !realSeries && !realLoading) {
       setRealLoading(true);
       setRealError(null);
-      activeDomainCfg
-        .fetchSeries()
+      const requestedDomain = domain;
+      withTimeout(activeDomainCfg.fetchSeries(), FETCH_TIMEOUT_MS)
         .then((series) => {
           setRealSeries(series);
           setRealLoading(false);
         })
         .catch(() => {
+          // Échec ou délai dépassé : l'exercice continue sur le scénario embarqué plutôt que
+          // de s'arrêter sur une erreur. Seulement si l'utilisateur est encore sur ce marché.
+          if (hasDemoScenario()) {
+            setDomain((cur) => (cur === requestedDomain ? "demo" : cur));
+            setRealLoading(false);
+            return;
+          }
           const label = activeDomainCfg.label[lang] || activeDomainCfg.label.fr;
           setRealError(`${t("loadErrorPrefix", lang)} ${label} ${t("loadErrorSuffix", lang)}`);
           setRealLoading(false);
@@ -2833,6 +2912,8 @@ export default function App() {
   const { candles, visibleCount } = useMemo(() => {
     if (!domain || !level) return { candles: [], visibleCount: 0 };
     const d = DOMAINS.find((x) => x.id === domain);
+
+    if (d.demo) return buildDemoCandles();
 
     if (d.real) {
       if (!realSeries) return { candles: [], visibleCount: 0 };

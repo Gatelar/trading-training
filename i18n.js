@@ -234,7 +234,8 @@ const I18N_DICT = {
   "home.goalBiasValue": { fr: "5 / 8 biais", en: "5 / 8 biases" },
   "home.goalBiasTarget": { fr: "Objectif : les 8 biais repérés", en: "Target: all 8 biases spotted" },
   "home.goalBiasRemaining": { fr: "3 BIAIS ENCORE À TRAVAILLER", en: "3 BIASES STILL TO WORK ON" },
-  "home.startTraining": { fr: "Commencer l'entraînement", en: "Start training" },
+  "home.startTraining": { fr: "Essayer un exercice gratuit", en: "Try a free drill" },
+  "home.startTrainingNote": { fr: "Sans compte · environ 30 secondes", en: "No account needed · about 30 seconds" },
   "home.seeLevels": { fr: "Voir les niveaux", en: "See the levels" },
   "home.conceptEyebrow": { fr: "Le concept", en: "The concept" },
   "home.conceptTitle": { fr: "Un graphique. Une décision. Un résultat.", en: "One chart. One decision. One outcome." },
@@ -256,7 +257,7 @@ const I18N_DICT = {
   "home.exploreLevel": { fr: "Explorer le niveau", en: "Explore level" },
   "home.ctaTitle": { fr: "Prêt à tester ton œil ?", en: "Ready to test your eye?" },
   "home.ctaSubtitle": { fr: "Des milliers de scénarios historiques t'attendent. Développe une véritable intuition de trader sans risque financier.", en: "Thousands of historical setups await you. Build genuine trader intuition without financial risk." },
-  "home.ctaButton": { fr: "Lancer un exercice", en: "Start an exercise" },
+  "home.ctaButton": { fr: "Essayer un exercice gratuit", en: "Try a free drill" },
   "home.footerTag": { fr: "TapeSense", en: "TapeSense" },
 
   // ---- Authentification ----

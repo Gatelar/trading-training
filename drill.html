@@ -1,0 +1,690 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>TapeSense — Try a free drill</title>
+<meta name="description" content="One chart. One trade decision. Instant debrief. Free, no account, no real capital. Educational simulation.">
+<meta name="theme-color" content="#10140f">
+<link rel="icon" href="logott.png">
+<!-- Polices en chargement non bloquant : si le réseau est lent ou absent, la pile système prend le relais. -->
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap" media="print" onload="this.media='all'">
+<style>
+/* Page autonome : tout est en ligne (HTML + CSS + JS) pour que le graphique s'affiche
+   sans attendre ni Babel, ni React, ni Supabase, ni aucune API. Même palette que style.css. */
+:root {
+  --bg: #10140f;
+  --bg-soft: #0c0f0c;
+  --accent: #CDFC8A;
+  --accent-dim: #8fbf5a;
+  --up: #CDFC8A;
+  --down: #EF4444;
+  --text: #f4f6f2;
+  --muted: #8A938B;
+  --dim: #5c655c;
+  --border: #1c211c;
+  --font-display: 'Space Grotesk', system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+  --font-data: 'IBM Plex Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+}
+* { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; text-size-adjust: 100%; }
+html, body {
+  margin: 0;
+  background-color: var(--bg);
+  background-image:
+    radial-gradient(circle at 50% 12%, rgba(205, 252, 138, 0.08) 0%, transparent 60%),
+    linear-gradient(rgba(205, 252, 138, 0.018) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(205, 252, 138, 0.018) 1px, transparent 1px);
+  background-size: 100% 100%, 36px 36px, 36px 36px;
+  color: var(--text);
+  font-family: Inter, system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+  -webkit-tap-highlight-color: transparent;
+}
+button { font: inherit; color: inherit; touch-action: manipulation; cursor: pointer; }
+a { color: inherit; }
+
+.app {
+  min-height: 100vh;
+  min-height: 100dvh;
+  max-width: 760px;
+  margin: 0 auto;
+  display: flex;
+  flex-direction: column;
+  padding: 0 14px env(safe-area-inset-bottom);
+}
+
+/* ---- barre du haut ---- */
+.bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  padding: max(10px, env(safe-area-inset-top)) 0 8px;
+}
+.bar-left { display: flex; align-items: center; gap: 10px; min-width: 0; }
+.bar img { height: 26px; width: auto; display: block; }
+.badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-family: var(--font-data);
+  font-size: 10.5px;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--accent);
+  border: 1px solid rgba(205, 252, 138, 0.28);
+  border-radius: 999px;
+  padding: 4px 9px;
+  white-space: nowrap;
+}
+.badge i { width: 6px; height: 6px; border-radius: 50%; background: var(--accent); box-shadow: 0 0 8px var(--accent); animation: blink 1.6s ease-in-out infinite; }
+@keyframes blink { 0%, 100% { opacity: 1; } 50% { opacity: 0.25; } }
+.lang { display: flex; gap: 2px; padding: 2px; border: 1px solid var(--border); border-radius: 8px; background: var(--bg); }
+.lang button { background: none; border: 0; border-radius: 6px; min-width: 34px; height: 28px; font-family: var(--font-data); font-size: 11px; color: var(--muted); }
+.lang button[aria-pressed="true"] { background: var(--accent); color: var(--bg); }
+
+/* ---- accroche + contexte ---- */
+.hook { padding: 6px 0 10px; }
+.hook h1 {
+  margin: 0;
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: clamp(1.45rem, 6.4vw, 2.1rem);
+  line-height: 1.12;
+  letter-spacing: -0.01em;
+}
+.hook h1 span { color: var(--accent); display: block; }
+.hook p { margin: 8px 0 0; font-size: 0.86rem; line-height: 1.45; color: var(--muted); }
+
+/* ---- graphique ---- */
+.chartcard {
+  display: flex;
+  flex-direction: column;
+  flex: 1 1 auto;
+  min-height: 300px;
+  border: 1px solid var(--border);
+  background: var(--bg-soft);
+  border-radius: 14px;
+  padding: 10px 10px 6px;
+}
+.chart-head { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; margin-bottom: 6px; font-family: var(--font-data); font-size: 11px; }
+.chart-head .tk { color: var(--text); font-weight: 600; }
+.chart-head .tf { color: var(--muted); border: 1px solid var(--border); border-radius: 4px; padding: 1px 6px; }
+.chart-head .ill { color: var(--dim); margin-left: auto; }
+.chartbox { position: relative; flex: 1 1 auto; min-height: 240px; }
+.chartbox canvas { position: absolute; inset: 0; width: 100%; height: 100%; display: block; touch-action: manipulation; }
+
+/* ---- dock : décision, révélation, résultat ---- */
+.dock { padding: 12px 0 14px; }
+.dock[hidden], [hidden] { display: none !important; }
+.ask { margin: 0 0 4px; font-size: 0.92rem; font-weight: 600; }
+.ask b { font-family: var(--font-data); color: var(--accent); font-weight: 600; }
+.meta { margin: 0 0 12px; font-size: 0.76rem; color: var(--muted); }
+.choices { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+.choice {
+  min-height: 64px;
+  border-radius: 12px;
+  border: 1.5px solid;
+  background: var(--bg);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 2px;
+  padding: 8px 6px;
+  transition: transform .08s ease, background-color .15s ease;
+}
+.choice:active { transform: scale(0.97); }
+.choice .main { font-family: var(--font-display); font-weight: 700; font-size: 1.12rem; letter-spacing: 0.04em; }
+.choice .sub { font-size: 0.72rem; opacity: 0.8; }
+.choice.long { border-color: var(--up); color: var(--up); background: rgba(205, 252, 138, 0.07); }
+.choice.short { border-color: var(--down); color: #ff7b7b; background: rgba(239, 68, 68, 0.08); }
+.choice:focus-visible, .cta:focus-visible, .ghost:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+.playing { display: flex; align-items: center; justify-content: space-between; gap: 10px; min-height: 64px; font-family: var(--font-data); font-size: 0.8rem; color: var(--muted); }
+.playing b { color: var(--accent); font-weight: 600; }
+
+/* ---- résultat ---- */
+.result { animation: rise .35s ease-out; }
+@keyframes rise { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: none; } }
+.score { display: flex; align-items: baseline; gap: 12px; flex-wrap: wrap; }
+.score .r { font-family: var(--font-display); font-weight: 700; font-size: 2.6rem; line-height: 1; }
+.score .r.win { color: var(--up); }
+.score .r.loss { color: #ff7b7b; }
+.score .what { font-family: var(--font-data); font-size: 0.8rem; color: var(--muted); }
+.sides { display: flex; gap: 14px; margin: 8px 0 0; font-family: var(--font-data); font-size: 0.74rem; color: var(--dim); flex-wrap: wrap; }
+.sides b { font-weight: 600; color: var(--muted); }
+.blocks { display: grid; gap: 8px; margin-top: 12px; }
+.block { border: 1px solid var(--border); background: var(--bg-soft); border-radius: 12px; padding: 10px 12px; }
+.block h2 { margin: 0 0 4px; font-family: var(--font-data); font-size: 10px; letter-spacing: 0.16em; color: var(--accent); font-weight: 600; }
+.block p { margin: 0; font-size: 0.88rem; line-height: 1.45; }
+.block p + p { margin-top: 6px; color: var(--muted); font-size: 0.8rem; }
+.save {
+  margin-top: 12px;
+  border: 1px solid rgba(205, 252, 138, 0.28);
+  background: linear-gradient(180deg, rgba(205, 252, 138, 0.08), rgba(205, 252, 138, 0.02));
+  border-radius: 14px;
+  padding: 14px;
+}
+.save h2 { margin: 0; font-family: var(--font-display); font-size: 1.15rem; line-height: 1.2; }
+.save p { margin: 6px 0 12px; font-size: 0.84rem; line-height: 1.45; color: var(--muted); }
+.cta {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 54px;
+  border-radius: 12px;
+  background: var(--accent);
+  color: var(--bg);
+  text-decoration: none;
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: 1.02rem;
+  box-shadow: 0 0 22px rgba(205, 252, 138, 0.28);
+}
+.cta:active { transform: scale(0.98); }
+.ghost { display: block; text-align: center; margin-top: 10px; padding: 10px; font-size: 0.84rem; color: var(--muted); text-decoration: underline; text-underline-offset: 3px; }
+.disclaimer { margin: 6px 0 16px; font-size: 0.68rem; line-height: 1.4; text-align: center; color: var(--dim); }
+
+.fail { padding: 40px 0; text-align: center; color: var(--muted); }
+.fail a { color: var(--accent); }
+
+@media (min-width: 700px) {
+  .chartcard { min-height: 380px; }
+  .chartbox { min-height: 320px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .badge i, .result { animation: none !important; }
+  .choice { transition: none; }
+}
+</style>
+<script src="data/demo-scenario.js"></script>
+</head>
+<body>
+<noscript><p class="fail">TapeSense needs JavaScript. / TapeSense a besoin de JavaScript.</p></noscript>
+<div class="app" id="app">
+  <header class="bar">
+    <div class="bar-left">
+      <a href="index.html" aria-label="TapeSense"><img src="logott.png" alt="TapeSense" height="26"></a>
+      <span class="badge"><i></i><span data-k="badge">Free drill</span></span>
+    </div>
+    <div class="lang" role="group" aria-label="Language / Langue">
+      <button type="button" id="langFr" aria-pressed="false">FR</button>
+      <button type="button" id="langEn" aria-pressed="true">EN</button>
+    </div>
+  </header>
+
+  <section class="hook">
+    <h1 id="hookTitle"></h1>
+    <p id="hookContext"></p>
+  </section>
+
+  <section class="chartcard" aria-label="Chart">
+    <div class="chart-head">
+      <span class="tk" id="tk"></span>
+      <span class="tf" id="tf"></span>
+      <span class="ill" data-k="illustrative">Illustrative scenario</span>
+    </div>
+    <div class="chartbox" id="chartBox"><canvas id="chart" role="img" aria-label="Candlestick chart"></canvas></div>
+  </section>
+
+  <section class="dock" id="dock" aria-live="polite">
+    <div id="viewDecide">
+      <p class="ask" id="ask"></p>
+      <p class="meta" data-k="presetMeta">Stop-loss and take-profit are preset: risk 1R, target 2R.</p>
+      <div class="choices">
+        <button type="button" class="choice long" id="btnLong"><span class="main" data-k="long">▲ LONG</span><span class="sub" data-k="longSub">Price goes up</span></button>
+        <button type="button" class="choice short" id="btnShort"><span class="main" data-k="short">▼ SHORT</span><span class="sub" data-k="shortSub">Price goes down</span></button>
+      </div>
+    </div>
+
+    <div id="viewPlaying" class="playing" hidden>
+      <span><b data-k="playing">Playing out…</b></span>
+      <span data-k="skip">Tap the chart to skip</span>
+    </div>
+
+    <div id="viewResult" class="result" hidden>
+      <div class="score"><span class="r" id="rValue"></span><span class="what" id="rWhat"></span></div>
+      <div class="sides" id="sides"></div>
+      <div class="blocks">
+        <div class="block"><h2 data-k="happened">WHAT HAPPENED</h2><p id="txtHappened"></p><p id="txtNote"></p></div>
+        <div class="block"><h2 data-k="rule">THE RULE</h2><p id="txtRule"></p></div>
+      </div>
+      <div class="save">
+        <h2 data-k="saveTitle">Save this result. Keep training.</h2>
+        <p data-k="saveBody">Create a free account to keep your results and play more exercises.</p>
+        <a class="cta" id="ctaSignup" href="authentification/authentification.html?mode=signup" data-k="signup">Create my free account</a>
+        <a class="ghost" id="ctaContinue" href="trading-trainer.html?level=debutant" data-k="continue">Keep practising without an account</a>
+      </div>
+    </div>
+    <p class="disclaimer" data-k="disclaimer">Educational simulation. Illustrative data, no real capital, not financial advice.</p>
+  </section>
+</div>
+
+<script>
+(function () {
+  'use strict';
+
+  var S = window.TT_DEMO_SCENARIO;
+  var app = document.getElementById('app');
+  if (!S || !S.history || !S.future) {
+    // Le scénario est un fichier statique du même site ; s'il manque, on ne laisse pas une page vide.
+    app.innerHTML = '<p class="fail">Drill unavailable. <a href="trading-trainer.html">Open the simulator</a></p>';
+    return;
+  }
+
+  function $(id) { return document.getElementById(id); }
+
+  // ============ TEXTES (FR/EN) ============
+  var STR = {
+    en: {
+      badge: 'Free drill', illustrative: 'Illustrative scenario',
+      presetMeta: 'Stop-loss and take-profit are preset: risk 1R, target 2R.',
+      long: '▲ LONG', short: '▼ SHORT', longSub: 'Price goes up', shortSub: 'Price goes down',
+      playing: 'Playing out…', skip: 'Tap the chart to skip',
+      happened: 'WHAT HAPPENED', rule: 'THE RULE',
+      ask: 'Your call at ', tp: 'Take-profit hit', sl: 'Stop-loss hit', none: 'Closed at the last price',
+      youLong: 'You went long', youShort: 'You went short',
+      saveTitle: 'Save this result. Keep training.',
+      saveBody: 'Create a free account to keep your results and play more exercises.',
+      signup: 'Create my free account', 'continue': 'Keep practising without an account',
+      disclaimer: 'Educational simulation. Illustrative data, no real capital, not financial advice.',
+      sideLong: 'Long', sideShort: 'Short'
+    },
+    fr: {
+      badge: 'Exercice gratuit', illustrative: 'Scénario illustratif',
+      presetMeta: 'Stop-loss et take-profit sont fixés : risque 1R, objectif 2R.',
+      long: '▲ ACHAT', short: '▼ VENTE', longSub: 'Le prix monte', shortSub: 'Le prix baisse',
+      playing: 'En cours…', skip: 'Touche le graphique pour passer',
+      happened: 'CE QUI S’EST PASSÉ', rule: 'LA RÈGLE',
+      ask: 'Ta décision à ', tp: 'Objectif atteint', sl: 'Stop touché', none: 'Clôturé au dernier prix',
+      youLong: 'Tu as pris un achat', youShort: 'Tu as pris une vente',
+      saveTitle: 'Sauvegarde ce résultat. Continue de t’entraîner.',
+      saveBody: 'Crée un compte gratuit pour garder tes résultats et jouer d’autres exercices.',
+      signup: 'Créer mon compte gratuit', 'continue': 'Continuer sans compte',
+      disclaimer: 'Simulation éducative. Données illustratives, aucun capital réel, pas un conseil financier.',
+      sideLong: 'Achat', sideShort: 'Vente'
+    }
+  };
+
+  // Même clé et même règle que i18n.js : choix enregistré, sinon langue du navigateur.
+  function readLang() {
+    try {
+      var v = localStorage.getItem('tt_lang');
+      if (v === 'fr' || v === 'en') return v;
+    } catch (e) {}
+    return (navigator.language || '').toLowerCase().indexOf('fr') === 0 ? 'fr' : 'en';
+  }
+  var lang = readLang();
+
+  // ============ SCÉNARIO ============
+  var hist = S.history;
+  var fut = S.future;
+  var all = hist.concat(fut);
+  var VC = hist.length; // nombre de bougies visibles avant la décision
+  var entry = S.decision.entry;
+  var res = S.decision.resistance || null;
+  var levels = { long: S.decision.long, short: S.decision.short };
+
+  function fmt(v) { return v.toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 }); }
+  function fmtR(r) { return (r >= 0 ? '+' : '−') + Math.abs(r).toFixed(1) + 'R'; }
+
+  // Même règle que simulateRiskOutcome (trading-trainer-prototype.jsx) : bougie par bougie,
+  // mèches comprises, stop d'abord si les deux niveaux sont touchés dans la même bougie.
+  function outcomeFor(side) {
+    var lv = levels[side];
+    var risk = Math.abs(entry - lv.sl);
+    for (var k = 0; k < fut.length; k++) {
+      var h = fut[k][1], l = fut[k][2];
+      var stop = side === 'long' ? l <= lv.sl : h >= lv.sl;
+      var tp = side === 'long' ? h >= lv.tp : l <= lv.tp;
+      if (stop) return { kind: 'sl', index: k, r: -1 };
+      if (tp) return { kind: 'tp', index: k, r: Math.abs(lv.tp - entry) / risk };
+    }
+    var last = fut[fut.length - 1][3];
+    var move = side === 'long' ? last - entry : entry - last;
+    return { kind: 'none', index: fut.length - 1, r: move / risk };
+  }
+
+  // ============ ÉTAT ============
+  var side = null;      // 'long' | 'short'
+  var phase = 'idle';   // idle | playing | done
+  var revealed = 0;     // bougies futures montrées
+  var stopAt = 0;       // nombre de bougies futures à montrer en tout
+  var outcome = null;
+  var stepTimer = null;
+  var STEP_MS = 300;
+  var reduceMotion = !!(window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches);
+
+  // ============ TEXTE DE LA PAGE ============
+  function pick(o) { return o[lang] || o.en; }
+
+  function renderText() {
+    var tr = STR[lang];
+    document.documentElement.lang = lang;
+    document.title = lang === 'fr' ? 'TapeSense — Essaie un exercice gratuit' : 'TapeSense — Try a free drill';
+    var nodes = document.querySelectorAll('[data-k]');
+    for (var i = 0; i < nodes.length; i++) {
+      var key = nodes[i].getAttribute('data-k');
+      if (tr[key] !== undefined) nodes[i].textContent = tr[key];
+    }
+    var hook = pick(S.text.hook);
+    $('hookTitle').innerHTML = '';
+    $('hookTitle').appendChild(document.createTextNode(hook[0]));
+    var accent = document.createElement('span');
+    accent.textContent = hook[1];
+    $('hookTitle').appendChild(accent);
+    $('hookContext').textContent = pick(S.text.context);
+    $('tk').textContent = S.ticker;
+    $('tf').textContent = S.timeframe;
+    $('ask').innerHTML = '';
+    $('ask').appendChild(document.createTextNode(tr.ask));
+    var b = document.createElement('b');
+    b.textContent = fmt(entry);
+    $('ask').appendChild(b);
+    $('langFr').setAttribute('aria-pressed', lang === 'fr');
+    $('langEn').setAttribute('aria-pressed', lang === 'en');
+    if (phase === 'done') renderResult();
+  }
+
+  function setLang(l) {
+    lang = l;
+    try { localStorage.setItem('tt_lang', l); } catch (e) {}
+    renderText();
+  }
+  $('langFr').addEventListener('click', function () { setLang('fr'); });
+  $('langEn').addEventListener('click', function () { setLang('en'); });
+
+  // ============ GRAPHIQUE (canvas 2D, aucune bibliothèque) ============
+  var cv = $('chart');
+  var ctx = cv.getContext('2d');
+  var box = $('chartBox');
+  var cw = 0, ch = 0, dpr = 1;
+  var PAD_R = 62, PAD_L = 6, PAD_T = 12, PAD_B = 10;
+  var FONT = '10.5px "IBM Plex Mono", ui-monospace, Menlo, Consolas, monospace';
+  var lo = null, hi = null; // échelle de prix affichée (animée)
+  var raf = 0;
+
+  var hatch = (function () {
+    var p = document.createElement('canvas');
+    p.width = 10; p.height = 10;
+    var g = p.getContext('2d');
+    g.strokeStyle = 'rgba(205,252,138,0.10)';
+    g.lineWidth = 1;
+    g.beginPath();
+    g.moveTo(-1, 11); g.lineTo(11, -1);
+    g.moveTo(4, 11); g.lineTo(11, 4);
+    g.moveTo(-1, 6); g.lineTo(6, -1);
+    g.stroke();
+    return p;
+  })();
+
+  function resize() {
+    var r = box.getBoundingClientRect();
+    if (r.width < 2 || r.height < 2) return;
+    dpr = Math.min(window.devicePixelRatio || 1, 2);
+    cw = Math.round(r.width);
+    ch = Math.round(r.height);
+    cv.width = Math.round(cw * dpr);
+    cv.height = Math.round(ch * dpr);
+    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    schedule();
+  }
+
+  function geometry() {
+    var slots = cw < 520 ? 42 : 64;
+    var futureSlots = Math.round(slots * 0.26);
+    var end = VC + revealed;
+    var pad = Math.max(0, futureSlots - revealed);
+    var start = Math.max(0, end + pad - slots);
+    if (phase === 'done') start = Math.max(0, end - slots + 1);
+    return { slots: slots, start: start, end: end, slotW: (cw - PAD_L - PAD_R) / slots };
+  }
+
+  function targetRange(g) {
+    var mn = Infinity, mx = -Infinity;
+    for (var i = g.start; i < g.end; i++) {
+      if (all[i][2] < mn) mn = all[i][2];
+      if (all[i][1] > mx) mx = all[i][1];
+    }
+    if (res) { mn = Math.min(mn, res); mx = Math.max(mx, res); }
+    if (side) {
+      var lv = levels[side];
+      mn = Math.min(mn, lv.sl, lv.tp, entry);
+      mx = Math.max(mx, lv.sl, lv.tp, entry);
+    }
+    var span = (mx - mn) || 1;
+    return { lo: mn - span * 0.07, hi: mx + span * 0.07 };
+  }
+
+  function draw() {
+    raf = 0;
+    if (!cw || !ch) return false;
+    var g = geometry();
+    var tgt = targetRange(g);
+    var moving = false;
+    if (lo === null) { lo = tgt.lo; hi = tgt.hi; }
+    else {
+      var span = tgt.hi - tgt.lo;
+      var eps = span * 0.002;
+      if (Math.abs(lo - tgt.lo) > eps || Math.abs(hi - tgt.hi) > eps) {
+        lo += (tgt.lo - lo) * 0.22;
+        hi += (tgt.hi - hi) * 0.22;
+        moving = true;
+      } else { lo = tgt.lo; hi = tgt.hi; }
+    }
+
+    var plotW = cw - PAD_L - PAD_R;
+    var plotH = ch - PAD_T - PAD_B;
+    function y(p) { return PAD_T + (hi - p) / (hi - lo) * plotH; }
+    function x(i) { return PAD_L + (i - g.start + 0.5) * g.slotW; }
+
+    ctx.clearRect(0, 0, cw, ch);
+    ctx.font = FONT;
+    ctx.textBaseline = 'middle';
+
+    // Grille + axe des prix
+    var rows = 5;
+    ctx.lineWidth = 1;
+    for (var r = 0; r <= rows; r++) {
+      var p = lo + (hi - lo) * (r / rows);
+      var yy = Math.round(y(p)) + 0.5;
+      ctx.strokeStyle = 'rgba(205,252,138,0.06)';
+      ctx.beginPath(); ctx.moveTo(PAD_L, yy); ctx.lineTo(cw - PAD_R, yy); ctx.stroke();
+      ctx.fillStyle = '#5c655c';
+      ctx.textAlign = 'left';
+      ctx.fillText(fmt(p), cw - PAD_R + 6, yy);
+    }
+
+    // Zone future masquée
+    if (phase !== 'done') {
+      var fx = PAD_L + (g.end - g.start) * g.slotW;
+      if (fx < cw - PAD_R - 2) {
+        ctx.fillStyle = ctx.createPattern(hatch, 'repeat');
+        ctx.fillRect(fx, PAD_T, cw - PAD_R - fx, plotH);
+        ctx.strokeStyle = 'rgba(205,252,138,0.25)';
+        ctx.setLineDash([4, 4]);
+        ctx.beginPath(); ctx.moveTo(Math.round(fx) + 0.5, PAD_T); ctx.lineTo(Math.round(fx) + 0.5, PAD_T + plotH); ctx.stroke();
+        ctx.setLineDash([]);
+        if (revealed === 0) {
+          ctx.fillStyle = 'rgba(205,252,138,0.85)';
+          ctx.textAlign = 'center';
+          ctx.font = '700 ' + Math.min(34, Math.max(22, (cw - PAD_R - fx) * 0.5)) + 'px "Space Grotesk", system-ui, sans-serif';
+          ctx.fillText('?', (fx + cw - PAD_R) / 2, PAD_T + plotH / 2);
+          ctx.font = FONT;
+        }
+      }
+    }
+
+    // Résistance du contexte, tracée avant les bougies pour rester derrière elles
+    if (res) {
+      var ry = Math.round(y(res)) + 0.5;
+      ctx.strokeStyle = 'rgba(245,166,35,0.75)';
+      ctx.setLineDash([6, 4]);
+      ctx.beginPath(); ctx.moveTo(PAD_L, ry); ctx.lineTo(cw - PAD_R, ry); ctx.stroke();
+      ctx.setLineDash([]);
+      ctx.fillStyle = 'rgba(245,166,35,0.95)';
+      ctx.textAlign = 'left';
+      ctx.fillText((lang === 'fr' ? 'RÉSISTANCE ' : 'RESISTANCE ') + fmt(res), PAD_L + 4, ry - 8);
+    }
+
+    // Zones risque / objectif + niveaux (après le choix)
+    if (side) {
+      var lv = levels[side];
+      var x0 = x(VC - 1);
+      var xr = cw - PAD_R;
+      ctx.fillStyle = 'rgba(239,68,68,0.07)';
+      ctx.fillRect(x0, Math.min(y(entry), y(lv.sl)), xr - x0, Math.abs(y(lv.sl) - y(entry)));
+      ctx.fillStyle = 'rgba(205,252,138,0.07)';
+      ctx.fillRect(x0, Math.min(y(entry), y(lv.tp)), xr - x0, Math.abs(y(lv.tp) - y(entry)));
+      line(y(lv.sl), '#EF4444', 'SL −1R', lv.sl);
+      line(y(lv.tp), '#CDFC8A', 'TP +2R', lv.tp);
+      line(y(entry), '#f4f6f2', side === 'long' ? 'LONG' : 'SHORT', entry);
+    }
+    function line(yv, color, tag, price) {
+      var yr = Math.round(yv) + 0.5;
+      ctx.strokeStyle = color;
+      ctx.globalAlpha = 0.85;
+      ctx.setLineDash([5, 4]);
+      ctx.beginPath(); ctx.moveTo(PAD_L, yr); ctx.lineTo(cw - PAD_R, yr); ctx.stroke();
+      ctx.setLineDash([]);
+      ctx.globalAlpha = 1;
+      // étiquette de prix sur l'axe
+      ctx.fillStyle = color;
+      ctx.fillRect(cw - PAD_R + 1, yr - 8, PAD_R - 2, 16);
+      ctx.fillStyle = '#10140f';
+      ctx.textAlign = 'left';
+      ctx.fillText(fmt(price), cw - PAD_R + 4, yr + 0.5);
+      // étiquette de rôle, à gauche du plot
+      ctx.fillStyle = color;
+      ctx.textAlign = 'left';
+      ctx.fillText(tag, PAD_L + 4, yr - 8);
+    }
+
+    // Bougies
+    var bw = Math.max(2, Math.min(14, g.slotW * 0.62));
+    for (var i = g.start; i < g.end; i++) {
+      var c = all[i];
+      var up = c[3] >= c[0];
+      var col = up ? '#CDFC8A' : '#EF4444';
+      var cx = Math.round(x(i)) + 0.5;
+      ctx.strokeStyle = col;
+      ctx.fillStyle = col;
+      ctx.lineWidth = 1;
+      ctx.beginPath(); ctx.moveTo(cx, y(c[1])); ctx.lineTo(cx, y(c[2])); ctx.stroke();
+      var top = y(Math.max(c[0], c[3]));
+      var bh = Math.max(1.5, Math.abs(y(c[0]) - y(c[3])));
+      ctx.fillRect(Math.round(cx - bw / 2), top, Math.round(bw), bh);
+    }
+
+    // Repère de décision (dernière bougie visible)
+    if (phase === 'idle') {
+      var dy = y(entry);
+      ctx.strokeStyle = 'rgba(205,252,138,0.55)';
+      ctx.setLineDash([2, 4]);
+      ctx.beginPath(); ctx.moveTo(x(VC - 1), dy); ctx.lineTo(cw - PAD_R, dy); ctx.stroke();
+      ctx.setLineDash([]);
+      ctx.fillStyle = '#CDFC8A';
+      ctx.beginPath(); ctx.arc(x(VC - 1), dy, 3.5, 0, Math.PI * 2); ctx.fill();
+      ctx.fillStyle = '#CDFC8A';
+      ctx.fillRect(cw - PAD_R + 1, Math.round(dy) - 8, PAD_R - 2, 16);
+      ctx.fillStyle = '#10140f';
+      ctx.textAlign = 'left';
+      ctx.fillText(fmt(entry), cw - PAD_R + 4, Math.round(dy) + 0.5);
+    }
+
+    // Point de sortie
+    if (phase === 'done' && outcome && outcome.kind !== 'none') {
+      var lvl = levels[side][outcome.kind];
+      var ex = x(VC + outcome.index);
+      ctx.fillStyle = outcome.kind === 'tp' ? '#CDFC8A' : '#EF4444';
+      ctx.strokeStyle = '#10140f';
+      ctx.lineWidth = 2;
+      ctx.beginPath(); ctx.arc(ex, y(lvl), 5, 0, Math.PI * 2); ctx.fill(); ctx.stroke();
+    }
+    return moving;
+  }
+
+  function loop() {
+    var moving = draw();
+    if (moving) raf = requestAnimationFrame(loop);
+  }
+  function schedule() { if (!raf) raf = requestAnimationFrame(loop); }
+
+  if (window.ResizeObserver) new ResizeObserver(resize).observe(box);
+  window.addEventListener('resize', resize);
+  window.addEventListener('orientationchange', resize);
+
+  // ============ PARCOURS : décision -> révélation -> débrief ============
+  function choose(s) {
+    if (phase !== 'idle') return;
+    side = s;
+    outcome = outcomeFor(s);
+    stopAt = outcome.index + 1;
+    phase = 'playing';
+    $('viewDecide').hidden = true;
+    $('viewPlaying').hidden = false;
+    if (reduceMotion) { revealed = stopAt; finish(); return; }
+    schedule();
+    stepTimer = setTimeout(step, 450);
+  }
+
+  function step() {
+    if (revealed >= stopAt) { finish(); return; }
+    revealed++;
+    schedule();
+    stepTimer = setTimeout(step, revealed >= stopAt ? 650 : STEP_MS);
+  }
+
+  function finish() {
+    if (phase === 'done') return;
+    clearTimeout(stepTimer);
+    revealed = stopAt;
+    phase = 'done';
+    $('viewPlaying').hidden = true;
+    $('viewResult').hidden = false;
+    renderResult();
+    schedule();
+    // Le résultat s'affiche sous le graphique : on le ramène à l'écran sur un petit téléphone.
+    var rect = $('viewResult').getBoundingClientRect();
+    if (rect.top > window.innerHeight * 0.62) {
+      window.scrollTo({ top: window.pageYOffset + rect.top - Math.round(window.innerHeight * 0.38), behavior: reduceMotion ? 'auto' : 'smooth' });
+    }
+  }
+
+  function renderResult() {
+    var tr = STR[lang];
+    var win = outcome.r >= 0;
+    var rv = $('rValue');
+    rv.textContent = fmtR(outcome.r);
+    rv.className = 'r ' + (win ? 'win' : 'loss');
+    $('rWhat').textContent = (side === 'long' ? tr.youLong : tr.youShort) + ' · ' + tr[outcome.kind];
+    var other = side === 'long' ? 'short' : 'long';
+    var o = outcomeFor(other);
+    $('sides').innerHTML = '';
+    [['long', side === 'long' ? outcome : o], ['short', side === 'short' ? outcome : o]].forEach(function (pair) {
+      var span = document.createElement('span');
+      span.appendChild(document.createTextNode((pair[0] === 'long' ? tr.sideLong : tr.sideShort) + ' '));
+      var b = document.createElement('b');
+      b.textContent = fmtR(pair[1].r);
+      span.appendChild(b);
+      $('sides').appendChild(span);
+    });
+    $('txtHappened').textContent = pick(S.text.happened);
+    $('txtNote').textContent = pick(side === 'long' ? S.text.longNote : S.text.shortNote);
+    $('txtRule').textContent = pick(S.text.rule);
+  }
+
+  $('btnLong').addEventListener('click', function () { choose('long'); });
+  $('btnShort').addEventListener('click', function () { choose('short'); });
+  cv.addEventListener('click', function () { if (phase === 'playing') finish(); });
+  $('viewPlaying').addEventListener('click', function () { if (phase === 'playing') finish(); });
+
+  // Le lien d'inscription revient sur le simulateur une fois le compte ouvert.
+  $('ctaSignup').href = 'authentification/authentification.html?mode=signup&next=' + encodeURIComponent('trading-trainer.html?level=debutant');
+
+  renderText();
+  resize();
+})();
+</script>
+</body>
+</html>

@@ -120,19 +120,204 @@ EX: What your statement really says
 EXF: Skill assessed
 Goals 13 and 14: determine whether a gap is variance or a real effect; segment a journal by a single criterion and compare the subsamples.
 
-EXF: Instructions
-**Step A.** You are given a journal of 60 trades. Calculate the average R and its standard error, then say whether the sign of the result is established.
-**Step B.** Segment that journal by one criterion of your choice out of three. Compare the two subsamples and express the gap in standard errors.
-**Step C.** Apply the same approach to your own journal from the Beginner track, then choose your conclusion from three set wordings.
+EXO: journal | Step A — sixty trades, one average
+CONSIGNE: A journal of 60 compliant trades is provided, with each position's side and session. Sort it however you like: the calculator gives the average R, the standard deviation and the standard error. It does the arithmetic; what the figures entitle you to say is your part.
+ETAT: signe
+JOURNAL: Journal provided — 60 compliant trades
+TRADE: 1 | 05/02 | EUR/USD | sell | day | 0.5
+TRADE: 2 | 07/02 | BTC/USD | buy | day | -1
+TRADE: 3 | 08/02 | EUR/USD | buy | day | 3
+TRADE: 4 | 09/02 | BTC/USD | sell | day | -1
+TRADE: 5 | 10/02 | EUR/USD | sell | evening | 3
+TRADE: 6 | 11/02 | EUR/USD | sell | day | -1
+TRADE: 7 | 12/02 | BTC/USD | buy | day | -1
+TRADE: 8 | 13/02 | EUR/USD | sell | day | -1
+TRADE: 9 | 14/02 | EUR/USD | sell | day | -1
+TRADE: 10 | 17/02 | EUR/USD | sell | evening | -1
+TRADE: 11 | 18/02 | BTC/USD | sell | day | 3
+TRADE: 12 | 20/02 | BTC/USD | buy | day | 3
+TRADE: 13 | 21/02 | BTC/USD | sell | day | -1
+TRADE: 14 | 23/02 | BTC/USD | buy | day | -0.5
+TRADE: 15 | 24/02 | BTC/USD | sell | day | -1
+TRADE: 16 | 27/02 | EUR/USD | buy | day | 3
+TRADE: 17 | 28/02 | EUR/USD | buy | day | -1
+TRADE: 18 | 02/03 | EUR/USD | sell | evening | -1
+TRADE: 19 | 03/03 | BTC/USD | buy | day | 3
+TRADE: 20 | 04/03 | EUR/USD | buy | day | -1
+TRADE: 21 | 06/03 | EUR/USD | sell | day | 3
+TRADE: 22 | 08/03 | BTC/USD | buy | day | -0.5
+TRADE: 23 | 10/03 | BTC/USD | sell | day | -1
+TRADE: 24 | 11/03 | BTC/USD | buy | evening | 3
+TRADE: 25 | 13/03 | BTC/USD | buy | day | -0.5
+TRADE: 26 | 15/03 | BTC/USD | sell | day | -1
+TRADE: 27 | 16/03 | EUR/USD | sell | evening | -1
+TRADE: 28 | 18/03 | EUR/USD | buy | day | 3
+TRADE: 29 | 21/03 | EUR/USD | sell | day | -1
+TRADE: 30 | 24/03 | BTC/USD | buy | day | -1
+TRADE: 31 | 26/03 | EUR/USD | sell | day | 3
+TRADE: 32 | 28/03 | BTC/USD | sell | evening | 3
+TRADE: 33 | 30/03 | BTC/USD | buy | day | 3
+TRADE: 34 | 01/04 | BTC/USD | buy | day | 3
+TRADE: 35 | 02/04 | EUR/USD | buy | evening | 3
+TRADE: 36 | 04/04 | EUR/USD | sell | day | -1
+TRADE: 37 | 07/04 | EUR/USD | sell | day | -1
+TRADE: 38 | 09/04 | BTC/USD | sell | evening | 3
+TRADE: 39 | 11/04 | BTC/USD | buy | day | -1
+TRADE: 40 | 14/04 | EUR/USD | sell | day | 3
+TRADE: 41 | 17/04 | BTC/USD | sell | day | 3
+TRADE: 42 | 18/04 | EUR/USD | sell | day | 3
+TRADE: 43 | 20/04 | BTC/USD | sell | day | -1
+TRADE: 44 | 22/04 | EUR/USD | sell | day | 3
+TRADE: 45 | 25/04 | EUR/USD | sell | day | -1
+TRADE: 46 | 26/04 | EUR/USD | buy | evening | -1
+TRADE: 47 | 28/04 | BTC/USD | sell | day | -1
+TRADE: 48 | 29/04 | BTC/USD | sell | day | -1
+TRADE: 49 | 30/04 | EUR/USD | sell | day | -1
+TRADE: 50 | 03/05 | EUR/USD | buy | day | 3
+TRADE: 51 | 05/05 | BTC/USD | buy | day | 3
+TRADE: 52 | 07/05 | EUR/USD | sell | day | -1
+TRADE: 53 | 09/05 | BTC/USD | sell | day | -1
+TRADE: 54 | 11/05 | EUR/USD | buy | day | -1
+TRADE: 55 | 13/05 | EUR/USD | sell | day | -1
+TRADE: 56 | 16/05 | EUR/USD | sell | day | -1
+TRADE: 57 | 18/05 | EUR/USD | buy | day | -1
+TRADE: 58 | 20/05 | EUR/USD | buy | day | -1
+TRADE: 59 | 21/05 | EUR/USD | sell | day | -1
+TRADE: 60 | 24/05 | BTC/USD | sell | day | -1
+QCM: Is the sign of the result established?
+- Yes: the average R is positive, and sixty trades seem like a lot. | That is the majority answer, and it confuses a positive figure with an established sign. With a dispersion of 1.9 R, sixty trades leave 0.25 R of uncertainty on the average.
+- > No: the interval at two standard errors contains zero. | Average R +0.45 R, standard error 0.25 R: the interval runs from −0.04 to +0.94 R. It contains zero. Sixty trades is not a lot.
+- Impossible to say until the journal has been segmented. | Segmentation answers a different question — where does the gap come from? Whether the overall sign is established is read on the whole journal, before any split.
 
-EXF: What the platform must provide
-- A supplied journal of 60 trades in a sortable table, carrying the seven fields from the Beginner track plus two columns: direction of the position and session.
-- A built-in calculator showing average R, standard deviation and standard error as soon as the selection changes. The user chooses the selection, the machine does the sums: the skill assessed is interpretation, not arithmetic.
-- Only one segmentation criterion active at a time. The interface **refuses** the second and says why.
-- Step C: import of the user's Beginner journal. **Fallback required** if that journal is unavailable or holds fewer than 30 compliant trades — a second supplied journal, presented as another user's, with the same mechanics. The exercise must stay complete in both cases.
-- Three selectable conclusion wordings — "established effect", "hypothesis to test", "nothing conclusive" — plus a 120-character free field.
+EXO: journal | Step B — one criterion, only one
+CONSIGNE: Choose one segmentation criterion out of three — side, asset, session — and switch it on. One at a time: the interface refuses the second. Compare the two sub-samples, read the gap in standard errors, then choose your conclusion.
+ETAT: segment
+JOURNAL: Journal provided — 60 compliant trades
+TRADE: 1 | 05/02 | EUR/USD | sell | day | 0.5
+TRADE: 2 | 07/02 | BTC/USD | buy | day | -1
+TRADE: 3 | 08/02 | EUR/USD | buy | day | 3
+TRADE: 4 | 09/02 | BTC/USD | sell | day | -1
+TRADE: 5 | 10/02 | EUR/USD | sell | evening | 3
+TRADE: 6 | 11/02 | EUR/USD | sell | day | -1
+TRADE: 7 | 12/02 | BTC/USD | buy | day | -1
+TRADE: 8 | 13/02 | EUR/USD | sell | day | -1
+TRADE: 9 | 14/02 | EUR/USD | sell | day | -1
+TRADE: 10 | 17/02 | EUR/USD | sell | evening | -1
+TRADE: 11 | 18/02 | BTC/USD | sell | day | 3
+TRADE: 12 | 20/02 | BTC/USD | buy | day | 3
+TRADE: 13 | 21/02 | BTC/USD | sell | day | -1
+TRADE: 14 | 23/02 | BTC/USD | buy | day | -0.5
+TRADE: 15 | 24/02 | BTC/USD | sell | day | -1
+TRADE: 16 | 27/02 | EUR/USD | buy | day | 3
+TRADE: 17 | 28/02 | EUR/USD | buy | day | -1
+TRADE: 18 | 02/03 | EUR/USD | sell | evening | -1
+TRADE: 19 | 03/03 | BTC/USD | buy | day | 3
+TRADE: 20 | 04/03 | EUR/USD | buy | day | -1
+TRADE: 21 | 06/03 | EUR/USD | sell | day | 3
+TRADE: 22 | 08/03 | BTC/USD | buy | day | -0.5
+TRADE: 23 | 10/03 | BTC/USD | sell | day | -1
+TRADE: 24 | 11/03 | BTC/USD | buy | evening | 3
+TRADE: 25 | 13/03 | BTC/USD | buy | day | -0.5
+TRADE: 26 | 15/03 | BTC/USD | sell | day | -1
+TRADE: 27 | 16/03 | EUR/USD | sell | evening | -1
+TRADE: 28 | 18/03 | EUR/USD | buy | day | 3
+TRADE: 29 | 21/03 | EUR/USD | sell | day | -1
+TRADE: 30 | 24/03 | BTC/USD | buy | day | -1
+TRADE: 31 | 26/03 | EUR/USD | sell | day | 3
+TRADE: 32 | 28/03 | BTC/USD | sell | evening | 3
+TRADE: 33 | 30/03 | BTC/USD | buy | day | 3
+TRADE: 34 | 01/04 | BTC/USD | buy | day | 3
+TRADE: 35 | 02/04 | EUR/USD | buy | evening | 3
+TRADE: 36 | 04/04 | EUR/USD | sell | day | -1
+TRADE: 37 | 07/04 | EUR/USD | sell | day | -1
+TRADE: 38 | 09/04 | BTC/USD | sell | evening | 3
+TRADE: 39 | 11/04 | BTC/USD | buy | day | -1
+TRADE: 40 | 14/04 | EUR/USD | sell | day | 3
+TRADE: 41 | 17/04 | BTC/USD | sell | day | 3
+TRADE: 42 | 18/04 | EUR/USD | sell | day | 3
+TRADE: 43 | 20/04 | BTC/USD | sell | day | -1
+TRADE: 44 | 22/04 | EUR/USD | sell | day | 3
+TRADE: 45 | 25/04 | EUR/USD | sell | day | -1
+TRADE: 46 | 26/04 | EUR/USD | buy | evening | -1
+TRADE: 47 | 28/04 | BTC/USD | sell | day | -1
+TRADE: 48 | 29/04 | BTC/USD | sell | day | -1
+TRADE: 49 | 30/04 | EUR/USD | sell | day | -1
+TRADE: 50 | 03/05 | EUR/USD | buy | day | 3
+TRADE: 51 | 05/05 | BTC/USD | buy | day | 3
+TRADE: 52 | 07/05 | EUR/USD | sell | day | -1
+TRADE: 53 | 09/05 | BTC/USD | sell | day | -1
+TRADE: 54 | 11/05 | EUR/USD | buy | day | -1
+TRADE: 55 | 13/05 | EUR/USD | sell | day | -1
+TRADE: 56 | 16/05 | EUR/USD | sell | day | -1
+TRADE: 57 | 18/05 | EUR/USD | buy | day | -1
+TRADE: 58 | 20/05 | EUR/USD | buy | day | -1
+TRADE: 59 | 21/05 | EUR/USD | sell | day | -1
+TRADE: 60 | 24/05 | BTC/USD | sell | day | -1
+SEGMENT: sens | Side of the position | buy | sell
+SEGMENT: actif | Asset | EUR/USD | BTC/USD
+SEGMENT: session | Session | evening | day
+CONCLUSIONS: established effect | hypothesis to test | nothing conclusive
+AVERTIR: 15
+REPONSE: sens | 2 | A gap of 1.5 standard error between buys (+0.90 R) and sells (+0.15 R): a hypothesis, not an effect. It is written down in one line and tested in the next module; it does not become a rule.
+REPONSE: actif | 3 | A gap of 0.3 standard error between the two assets: nothing conclusive. A gap that small happens with no cause, all the time.
+REPONSE: session | 3 | The "evening" sub-sample holds only 9 trades and its standard error exceeds 0.7 R: the gap of 1.2 standard error is not a hypothesis, it is the noise of a small sample. Nothing conclusive — and this is the criterion that looks strongest, because its two averages are the furthest apart.
 
-EXF: Worked correction
-**Step A.** Average R +0.45 R, standard error 0.25 R, interval from −0.04 to +0.94 R. The sign is **not** established. Most users answer that it is, because the number is positive and sixty trades feel like a lot. Sixty trades are not a lot.
-**Step B.** By direction, the gap is worth 1.5 standard errors: a hypothesis. By asset, the gap is small: nothing. By session, the trap is elsewhere — the "evening" subsample holds only 9 trades, and its standard error exceeds 0.6 R. Choosing that criterion and drawing a conclusion from it is the expected error, and the interface must display the count large enough that the user cannot claim not to have seen it.
-**Step C.** For almost every user, the only correct answers are "hypothesis to test" or "nothing conclusive". Ticking "established effect" on thirty to sixty trades is wrong whatever figure came out — and that holds even if the figure is excellent. Especially if it is excellent.
+EXO: journal | Step C — another user's journal
+CONSIGNE: The platform does not keep your Beginner-track journal, so the exercise runs on another user's journal, provided below, with the same mechanics. Segment it one criterion at a time, choose your conclusion among the three wordings, then write it in 120 characters or fewer.
+ETAT: libre
+JOURNAL: Another user's journal — 45 compliant trades
+TRADE: 1 | 12/05 | EUR/USD | sell | day | 3
+TRADE: 2 | 13/05 | EUR/USD | sell | day | 1.5
+TRADE: 3 | 14/05 | BTC/USD | sell | day | 3
+TRADE: 4 | 16/05 | BTC/USD | sell | day | 3
+TRADE: 5 | 18/05 | EUR/USD | sell | day | 1.5
+TRADE: 6 | 21/05 | BTC/USD | sell | day | -0.5
+TRADE: 7 | 24/05 | EUR/USD | buy | evening | 3
+TRADE: 8 | 25/05 | BTC/USD | sell | day | 3
+TRADE: 9 | 28/05 | BTC/USD | buy | evening | 3
+TRADE: 10 | 31/05 | BTC/USD | sell | day | -1
+TRADE: 11 | 02/06 | BTC/USD | buy | day | -1
+TRADE: 12 | 05/06 | EUR/USD | buy | evening | 3
+TRADE: 13 | 07/06 | BTC/USD | sell | day | -1
+TRADE: 14 | 09/06 | EUR/USD | buy | evening | 3
+TRADE: 15 | 11/06 | EUR/USD | sell | day | 0.5
+TRADE: 16 | 12/06 | EUR/USD | sell | day | -1
+TRADE: 17 | 14/06 | EUR/USD | buy | evening | -1
+TRADE: 18 | 16/06 | BTC/USD | buy | day | -0.5
+TRADE: 19 | 18/06 | EUR/USD | sell | day | -0.5
+TRADE: 20 | 21/06 | EUR/USD | sell | day | -0.5
+TRADE: 21 | 23/06 | EUR/USD | sell | day | -1
+TRADE: 22 | 24/06 | EUR/USD | sell | day | -1
+TRADE: 23 | 27/06 | BTC/USD | buy | evening | 3
+TRADE: 24 | 29/06 | EUR/USD | buy | day | -1
+TRADE: 25 | 01/07 | BTC/USD | buy | evening | 3
+TRADE: 26 | 03/07 | BTC/USD | sell | day | -0.5
+TRADE: 27 | 06/07 | BTC/USD | buy | day | 3
+TRADE: 28 | 07/07 | EUR/USD | sell | day | -1
+TRADE: 29 | 08/07 | BTC/USD | sell | day | 1.5
+TRADE: 30 | 09/07 | BTC/USD | buy | day | -1
+TRADE: 31 | 11/07 | BTC/USD | sell | evening | -1
+TRADE: 32 | 13/07 | EUR/USD | sell | evening | -1
+TRADE: 33 | 14/07 | BTC/USD | sell | day | 0.5
+TRADE: 34 | 15/07 | EUR/USD | buy | day | 3
+TRADE: 35 | 17/07 | EUR/USD | sell | day | -1
+TRADE: 36 | 18/07 | EUR/USD | buy | evening | -1
+TRADE: 37 | 20/07 | BTC/USD | buy | evening | -1
+TRADE: 38 | 21/07 | EUR/USD | buy | day | 0.5
+TRADE: 39 | 24/07 | EUR/USD | buy | day | 3
+TRADE: 40 | 26/07 | EUR/USD | sell | day | 3
+TRADE: 41 | 28/07 | EUR/USD | sell | day | -1
+TRADE: 42 | 29/07 | EUR/USD | buy | day | 3
+TRADE: 43 | 31/07 | BTC/USD | sell | day | 3
+TRADE: 44 | 03/08 | EUR/USD | sell | day | -1
+TRADE: 45 | 05/08 | BTC/USD | sell | day | -1
+SEGMENT: sens | Side of the position | buy | sell
+SEGMENT: actif | Asset | EUR/USD | BTC/USD
+SEGMENT: session | Session | evening | day
+CONCLUSIONS: established effect | hypothesis to test | nothing conclusive
+AVERTIR: 15
+REPONSE: * | 2,3 | Over 45 trades, with three criteria at your disposal, "established effect" is wrong whatever the figure — above all if it looks good: the best of three criteria is the best-looking by construction. "Hypothesis to test" and "nothing conclusive" are both right; the second is the more frequent.
+LIBRE: Your conclusion, in one sentence of 120 characters or fewer | 120
+
+EXF: What the exercise demonstrates
+A gap is read in standard errors before it is read in R. Over sixty trades, 1.5 standard error is written down as a hypothesis; the most spectacular criterion is the one resting on the smallest sample; and three criteria tried are three chances to find luck. Another user's journal, even an excellent one (+0.74 R on average over 45 trades), says no more.

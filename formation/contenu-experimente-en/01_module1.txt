@@ -109,18 +109,57 @@ EX: The same trade, two prices
 EXF: Skill assessed
 Goals 25 and 26: measure the gap between price asked and price obtained and express it in R; recalculate a system's expectancy with that cost included, and conclude.
 
-EXF: Instructions
-**Step A.** Twelve decisions are shown to you and executed in perfect simulation. Note the average R of the record.
-**Step B.** The same twelve decisions are replayed, identically, with degraded execution. For each, note the gap between price asked and price obtained, on entry then on exit, and convert it into R.
-**Step C.** Calculate the net expectancy, compare it to the supplied abandonment criterion, and choose your conclusion from three set wordings.
+EXO: execution | Step A — the perfect simulation
+CONSIGNE: Twelve decisions are shown, executed by a perfect simulation: the price obtained is the price requested. The prices are EUR/USD's, with a 20-pip stop, so 1 pip = 0.05 R. Read off the record's average R.
+ETAT: parfaite
+PIP: 0.0001 | 20
+FIXE: Stop | 20 pips | 1 pip = 0.05 R
+PRIX: 1 | long | 1.0850 | 1.0851 | 1.0830 | 1.0828
+PRIX: 2 | short | 1.0871 | 1.0871 | 1.0823 | 1.0823
+PRIX: 3 | long | 1.0843 | 1.0842 | 1.0823 | 1.0820
+PRIX: 4 | short | 1.0902 | 1.0902 | 1.0922 | 1.0924
+PRIX: 5 | long | 1.0866 | 1.0867 | 1.0926 | 1.0926
+PRIX: 6 | long | 1.0838 | 1.0838 | 1.0818 | 1.0816
+PRIX: 7 | short | 1.0889 | 1.0888 | 1.0857 | 1.0858
+PRIX: 8 | short | 1.0857 | 1.0858 | 1.0877 | 1.0879
+PRIX: 9 | long | 1.0831 | 1.0831 | 1.0811 | 1.0794
+PRIX: 10 | long | 1.0846 | 1.0847 | 1.0864 | 1.0864
+PRIX: 11 | short | 1.0894 | 1.0894 | 1.0869 | 1.0869
+PRIX: 12 | long | 1.0862 | 1.0861 | 1.0842 | 1.0839
+CHAMP: Average R of the record | 0.18 | 0.02 | R | +2.15 R over twelve decisions, that is +0.18 R per trade. That is what the perfect simulation billed: nothing.
 
-EXF: What the platform must provide
-- A configurable degraded-execution engine, **asymmetric** between entry and stop exit, drawing gaps from a fat-tailed distribution: at least one of the twelve trades must carry a gap far larger than the other eleven.
-- Two columns shown at all times, **price asked** and **price obtained**, and a third computed automatically in R.
-- An input field for the average gap in R, tolerance ±0.02 R, and a second one for the net expectancy.
-- Step C: three selectable conclusions — "passes the criterion", "does not pass the criterion", "concludes nothing" — with the standard error displayed alongside.
-- **Fallback** if degraded execution is not available: two pre-computed records shown side by side, the subtraction left to the user. The instructions must then say explicitly that the gap is read rather than lived, and that this is a teaching loss.
+EXO: execution | Step B — the same twelve decisions, executed
+CONSIGNE: The same twelve decisions are replayed identically, with degraded execution. It is given here as a pre-computed record: the gap is read, not lived, and that is a teaching loss which the twenty-five trades of chapter 1.2 make up for. Each line shows the price requested, the price obtained and the gap converted into R. Read off the average gap, then say what you do with the most expensive trade.
+ETAT: degradee
+PIP: 0.0001 | 20
+FIXE: Stop | 20 pips | 1 pip = 0.05 R
+PRIX: 1 | long | 1.0850 | 1.0851 | 1.0830 | 1.0828
+PRIX: 2 | short | 1.0871 | 1.0871 | 1.0823 | 1.0823
+PRIX: 3 | long | 1.0843 | 1.0842 | 1.0823 | 1.0820
+PRIX: 4 | short | 1.0902 | 1.0902 | 1.0922 | 1.0924
+PRIX: 5 | long | 1.0866 | 1.0867 | 1.0926 | 1.0926
+PRIX: 6 | long | 1.0838 | 1.0838 | 1.0818 | 1.0816
+PRIX: 7 | short | 1.0889 | 1.0888 | 1.0857 | 1.0858
+PRIX: 8 | short | 1.0857 | 1.0858 | 1.0877 | 1.0879
+PRIX: 9 | long | 1.0831 | 1.0831 | 1.0811 | 1.0794
+PRIX: 10 | long | 1.0846 | 1.0847 | 1.0864 | 1.0864
+PRIX: 11 | short | 1.0894 | 1.0894 | 1.0869 | 1.0869
+PRIX: 12 | long | 1.0862 | 1.0861 | 1.0842 | 1.0839
+CHAMP: Average execution gap, entry and exit together | 0.14 | 0.02 | R | A total gap of 1.65 R over twelve trades, that is 0.14 R per trade — the same order of magnitude as chapter 1.2's record.
+QCM: Trade no. 9 carries a gap of 17 pips, far above the other eleven. What do you do with that line?
+- I remove it: it is an anomaly, it skews the average. | A natural move, and wrong. That gap was really suffered: setting it aside means measuring your execution while excluding the moments when it is bad. This one trade carries 52% of the total cost.
+- > I keep it: it is a cost really suffered, and it goes into the average. | Yes. The average is what enters the expectancy. Without that trade the average cost would drop to 0.07 R per trade, and net expectancy would be wrong in the flattering direction.
+- I keep it, but I take the median as the average gap. | The median here is 0.10 R: a comfortable and false picture. The average is what enters the expectancy; the median only says what an ordinary day looks like.
 
-EXF: Worked correction
-**Step B.** The trap is the trade with the extreme gap. Many users treat it as an anomaly and remove it from the calculation — a natural gesture, and a wrong one: it is a cost genuinely incurred, and setting it aside amounts to measuring your execution while excluding the moments when it is bad. The record is built so that this single trade carries about half the total cost.
-**Step C.** The right answer is **"concludes nothing"**. The net expectancy computed is positive, but smaller than its standard error. "Passes the criterion" is tempting because the number is on the right side; "does not pass" is just as tempting for cautious readers. Both commit the same error — concluding on a figure smaller than its uncertainty — and module 1 of the Intermediate track has forbidden it for the last 100 trades.
+EXO: questions | Step C — net expectancy
+CONSIGNE: Calculate net expectancy from the two records of steps A and B, compare it with the abandonment criterion, then choose your conclusion. The standard error is displayed next to the criterion.
+FIXE: Abandonment criterion | +0.10 R | written on the net figure, chapter 1.4
+FIXE: Standard error of the net | 0.47 R | standard deviation 1.64 R ÷ √12
+CHAMP: Net expectancy | 0.04 | 0.02 | R | 0.18 − 0.14 = +0.04 R: below the +0.10 R criterion.
+QCM: What do you conclude?
+- Passes the criterion. | The figure is positive, and that is what tempts. But against the +0.10 R criterion, +0.04 R is below it, and above all it cannot be told apart from zero.
+- Fails the criterion. | Tempting, especially for careful readers: +0.04 R is indeed under +0.10 R. But the standard error is 0.47 R, nearly twelve times the figure. Both answers commit the same fault: concluding on a figure smaller than its uncertainty.
+- > Concludes nothing. | Net expectancy is positive but smaller than its standard error: 0.04 R against 0.47 R. Module 1 of the Intermediate track forbids concluding in that case: it is "I do not know", the most frequent result of an honest analysis.
+
+EXF: What the exercise demonstrates
+A single trade carried 52% of the cost; setting it aside would have made execution look better than it is. And the net figure, correctly calculated, concludes nothing: over twelve trades that is the expected outcome, not a failure of the exercise.

@@ -120,19 +120,204 @@ EX: Ce que dit vraiment ton relevé
 EXF: Compétence évaluée
 Objectifs 13 et 14 : déterminer si un écart relève de la variance ou d'un effet réel ; segmenter un journal selon un critère unique et comparer les sous-échantillons.
 
-EXF: Consigne
-**Étape A.** Un journal de 60 trades t'est fourni. Calcule le R moyen et son erreur-type, puis dis si le signe du résultat est établi.
-**Étape B.** Segmente ce journal selon un critère au choix parmi trois. Compare les deux sous-échantillons et exprime l'écart en erreurs-types.
-**Étape C.** Applique la même démarche à ton propre journal du parcours Débutant, puis choisis ta conclusion parmi trois formulations imposées.
+EXO: journal | Étape A — soixante trades, une moyenne
+CONSIGNE: Un journal de 60 trades conformes t'est fourni, avec le sens de chaque position et sa session. Trie-le comme tu veux : la calculatrice donne le R moyen, l'écart-type et l'erreur-type. Elle fait l'arithmétique ; ce que les chiffres autorisent à dire, c'est ta part.
+ETAT: signe
+JOURNAL: Journal fourni — 60 trades conformes
+TRADE: 1 | 05/02 | EUR/USD | vente | jour | 0.5
+TRADE: 2 | 07/02 | BTC/USD | achat | jour | -1
+TRADE: 3 | 08/02 | EUR/USD | achat | jour | 3
+TRADE: 4 | 09/02 | BTC/USD | vente | jour | -1
+TRADE: 5 | 10/02 | EUR/USD | vente | soir | 3
+TRADE: 6 | 11/02 | EUR/USD | vente | jour | -1
+TRADE: 7 | 12/02 | BTC/USD | achat | jour | -1
+TRADE: 8 | 13/02 | EUR/USD | vente | jour | -1
+TRADE: 9 | 14/02 | EUR/USD | vente | jour | -1
+TRADE: 10 | 17/02 | EUR/USD | vente | soir | -1
+TRADE: 11 | 18/02 | BTC/USD | vente | jour | 3
+TRADE: 12 | 20/02 | BTC/USD | achat | jour | 3
+TRADE: 13 | 21/02 | BTC/USD | vente | jour | -1
+TRADE: 14 | 23/02 | BTC/USD | achat | jour | -0.5
+TRADE: 15 | 24/02 | BTC/USD | vente | jour | -1
+TRADE: 16 | 27/02 | EUR/USD | achat | jour | 3
+TRADE: 17 | 28/02 | EUR/USD | achat | jour | -1
+TRADE: 18 | 02/03 | EUR/USD | vente | soir | -1
+TRADE: 19 | 03/03 | BTC/USD | achat | jour | 3
+TRADE: 20 | 04/03 | EUR/USD | achat | jour | -1
+TRADE: 21 | 06/03 | EUR/USD | vente | jour | 3
+TRADE: 22 | 08/03 | BTC/USD | achat | jour | -0.5
+TRADE: 23 | 10/03 | BTC/USD | vente | jour | -1
+TRADE: 24 | 11/03 | BTC/USD | achat | soir | 3
+TRADE: 25 | 13/03 | BTC/USD | achat | jour | -0.5
+TRADE: 26 | 15/03 | BTC/USD | vente | jour | -1
+TRADE: 27 | 16/03 | EUR/USD | vente | soir | -1
+TRADE: 28 | 18/03 | EUR/USD | achat | jour | 3
+TRADE: 29 | 21/03 | EUR/USD | vente | jour | -1
+TRADE: 30 | 24/03 | BTC/USD | achat | jour | -1
+TRADE: 31 | 26/03 | EUR/USD | vente | jour | 3
+TRADE: 32 | 28/03 | BTC/USD | vente | soir | 3
+TRADE: 33 | 30/03 | BTC/USD | achat | jour | 3
+TRADE: 34 | 01/04 | BTC/USD | achat | jour | 3
+TRADE: 35 | 02/04 | EUR/USD | achat | soir | 3
+TRADE: 36 | 04/04 | EUR/USD | vente | jour | -1
+TRADE: 37 | 07/04 | EUR/USD | vente | jour | -1
+TRADE: 38 | 09/04 | BTC/USD | vente | soir | 3
+TRADE: 39 | 11/04 | BTC/USD | achat | jour | -1
+TRADE: 40 | 14/04 | EUR/USD | vente | jour | 3
+TRADE: 41 | 17/04 | BTC/USD | vente | jour | 3
+TRADE: 42 | 18/04 | EUR/USD | vente | jour | 3
+TRADE: 43 | 20/04 | BTC/USD | vente | jour | -1
+TRADE: 44 | 22/04 | EUR/USD | vente | jour | 3
+TRADE: 45 | 25/04 | EUR/USD | vente | jour | -1
+TRADE: 46 | 26/04 | EUR/USD | achat | soir | -1
+TRADE: 47 | 28/04 | BTC/USD | vente | jour | -1
+TRADE: 48 | 29/04 | BTC/USD | vente | jour | -1
+TRADE: 49 | 30/04 | EUR/USD | vente | jour | -1
+TRADE: 50 | 03/05 | EUR/USD | achat | jour | 3
+TRADE: 51 | 05/05 | BTC/USD | achat | jour | 3
+TRADE: 52 | 07/05 | EUR/USD | vente | jour | -1
+TRADE: 53 | 09/05 | BTC/USD | vente | jour | -1
+TRADE: 54 | 11/05 | EUR/USD | achat | jour | -1
+TRADE: 55 | 13/05 | EUR/USD | vente | jour | -1
+TRADE: 56 | 16/05 | EUR/USD | vente | jour | -1
+TRADE: 57 | 18/05 | EUR/USD | achat | jour | -1
+TRADE: 58 | 20/05 | EUR/USD | achat | jour | -1
+TRADE: 59 | 21/05 | EUR/USD | vente | jour | -1
+TRADE: 60 | 24/05 | BTC/USD | vente | jour | -1
+QCM: Le signe du résultat est-il établi ?
+- Oui : le R moyen est positif, et soixante trades paraissent beaucoup. | C'est la réponse de la majorité, et elle confond un chiffre positif avec un signe établi. Avec une dispersion de 1,9 R, soixante trades laissent 0,25 R d'incertitude sur la moyenne.
+- > Non : l'intervalle à deux erreurs-types contient zéro. | R moyen +0,45 R, erreur-type 0,25 R : l'intervalle va de −0,04 à +0,94 R. Il contient zéro. Soixante trades, ce n'est pas beaucoup.
+- Impossible à dire tant qu'on n'a pas segmenté le journal. | La segmentation répond à une autre question — d'où vient l'écart ? Que le signe d'ensemble soit établi se lit sur le journal entier, avant toute découpe.
 
-EXF: Ce que la plateforme doit fournir
-- Un journal fourni de 60 trades en table triable, reprenant les sept champs du Débutant plus deux colonnes : sens de la position et session.
-- Une calculatrice intégrée qui affiche R moyen, écart-type et erreur-type dès que la sélection change. L'utilisateur choisit la sélection, la machine calcule : la compétence évaluée est l'interprétation, pas l'arithmétique.
-- Un seul critère de segmentation activable à la fois. L'interface **refuse** le second et affiche pourquoi.
-- Étape C : import du journal Débutant de l'utilisateur. **Repli obligatoire** si ce journal est indisponible ou compte moins de 30 trades conformes — un second journal fourni, présenté comme celui d'un autre utilisateur, avec la même mécanique. L'exercice doit rester complet dans les deux cas.
-- Trois formulations de conclusion sélectionnables — « effet établi », « hypothèse à tester », « rien de concluant » — plus un champ libre de 120 caractères.
+EXO: journal | Étape B — un critère, un seul
+CONSIGNE: Choisis un critère de segmentation parmi trois — le sens, l'actif, la session — et active-le. Un seul à la fois : l'interface refuse le second. Compare les deux sous-échantillons, lis l'écart en erreurs-types, puis choisis ta conclusion.
+ETAT: segment
+JOURNAL: Journal fourni — 60 trades conformes
+TRADE: 1 | 05/02 | EUR/USD | vente | jour | 0.5
+TRADE: 2 | 07/02 | BTC/USD | achat | jour | -1
+TRADE: 3 | 08/02 | EUR/USD | achat | jour | 3
+TRADE: 4 | 09/02 | BTC/USD | vente | jour | -1
+TRADE: 5 | 10/02 | EUR/USD | vente | soir | 3
+TRADE: 6 | 11/02 | EUR/USD | vente | jour | -1
+TRADE: 7 | 12/02 | BTC/USD | achat | jour | -1
+TRADE: 8 | 13/02 | EUR/USD | vente | jour | -1
+TRADE: 9 | 14/02 | EUR/USD | vente | jour | -1
+TRADE: 10 | 17/02 | EUR/USD | vente | soir | -1
+TRADE: 11 | 18/02 | BTC/USD | vente | jour | 3
+TRADE: 12 | 20/02 | BTC/USD | achat | jour | 3
+TRADE: 13 | 21/02 | BTC/USD | vente | jour | -1
+TRADE: 14 | 23/02 | BTC/USD | achat | jour | -0.5
+TRADE: 15 | 24/02 | BTC/USD | vente | jour | -1
+TRADE: 16 | 27/02 | EUR/USD | achat | jour | 3
+TRADE: 17 | 28/02 | EUR/USD | achat | jour | -1
+TRADE: 18 | 02/03 | EUR/USD | vente | soir | -1
+TRADE: 19 | 03/03 | BTC/USD | achat | jour | 3
+TRADE: 20 | 04/03 | EUR/USD | achat | jour | -1
+TRADE: 21 | 06/03 | EUR/USD | vente | jour | 3
+TRADE: 22 | 08/03 | BTC/USD | achat | jour | -0.5
+TRADE: 23 | 10/03 | BTC/USD | vente | jour | -1
+TRADE: 24 | 11/03 | BTC/USD | achat | soir | 3
+TRADE: 25 | 13/03 | BTC/USD | achat | jour | -0.5
+TRADE: 26 | 15/03 | BTC/USD | vente | jour | -1
+TRADE: 27 | 16/03 | EUR/USD | vente | soir | -1
+TRADE: 28 | 18/03 | EUR/USD | achat | jour | 3
+TRADE: 29 | 21/03 | EUR/USD | vente | jour | -1
+TRADE: 30 | 24/03 | BTC/USD | achat | jour | -1
+TRADE: 31 | 26/03 | EUR/USD | vente | jour | 3
+TRADE: 32 | 28/03 | BTC/USD | vente | soir | 3
+TRADE: 33 | 30/03 | BTC/USD | achat | jour | 3
+TRADE: 34 | 01/04 | BTC/USD | achat | jour | 3
+TRADE: 35 | 02/04 | EUR/USD | achat | soir | 3
+TRADE: 36 | 04/04 | EUR/USD | vente | jour | -1
+TRADE: 37 | 07/04 | EUR/USD | vente | jour | -1
+TRADE: 38 | 09/04 | BTC/USD | vente | soir | 3
+TRADE: 39 | 11/04 | BTC/USD | achat | jour | -1
+TRADE: 40 | 14/04 | EUR/USD | vente | jour | 3
+TRADE: 41 | 17/04 | BTC/USD | vente | jour | 3
+TRADE: 42 | 18/04 | EUR/USD | vente | jour | 3
+TRADE: 43 | 20/04 | BTC/USD | vente | jour | -1
+TRADE: 44 | 22/04 | EUR/USD | vente | jour | 3
+TRADE: 45 | 25/04 | EUR/USD | vente | jour | -1
+TRADE: 46 | 26/04 | EUR/USD | achat | soir | -1
+TRADE: 47 | 28/04 | BTC/USD | vente | jour | -1
+TRADE: 48 | 29/04 | BTC/USD | vente | jour | -1
+TRADE: 49 | 30/04 | EUR/USD | vente | jour | -1
+TRADE: 50 | 03/05 | EUR/USD | achat | jour | 3
+TRADE: 51 | 05/05 | BTC/USD | achat | jour | 3
+TRADE: 52 | 07/05 | EUR/USD | vente | jour | -1
+TRADE: 53 | 09/05 | BTC/USD | vente | jour | -1
+TRADE: 54 | 11/05 | EUR/USD | achat | jour | -1
+TRADE: 55 | 13/05 | EUR/USD | vente | jour | -1
+TRADE: 56 | 16/05 | EUR/USD | vente | jour | -1
+TRADE: 57 | 18/05 | EUR/USD | achat | jour | -1
+TRADE: 58 | 20/05 | EUR/USD | achat | jour | -1
+TRADE: 59 | 21/05 | EUR/USD | vente | jour | -1
+TRADE: 60 | 24/05 | BTC/USD | vente | jour | -1
+SEGMENT: sens | Sens de la position | achat | vente
+SEGMENT: actif | Actif | EUR/USD | BTC/USD
+SEGMENT: session | Session | soir | jour
+CONCLUSIONS: effet établi | hypothèse à tester | rien de concluant
+AVERTIR: 15
+REPONSE: sens | 2 | Écart de 1,5 erreur-type entre les achats (+0,90 R) et les ventes (+0,15 R) : une hypothèse, pas un effet. Elle s'écrit sur une ligne et se teste au module suivant ; elle ne devient pas une règle.
+REPONSE: actif | 3 | Écart de 0,3 erreur-type entre les deux actifs : rien de concluant. Un écart aussi faible se produit sans cause, tout le temps.
+REPONSE: session | 3 | Le sous-échantillon « soir » ne compte que 9 trades et son erreur-type dépasse 0,7 R : l'écart de 1,2 erreur-type n'est pas une hypothèse, c'est le bruit d'un petit effectif. Rien de concluant — et c'est ce critère-là qui paraît le plus fort, parce que ses deux moyennes sont les plus éloignées.
 
-EXF: Correction commentée
-**Étape A.** R moyen +0,45 R, erreur-type 0,25 R, intervalle de −0,04 à +0,94 R. Le signe **n'est pas** établi. La majorité des utilisateurs répond que si, parce que le chiffre est positif et que soixante trades paraissent beaucoup. Soixante trades, ce n'est pas beaucoup.
-**Étape B.** Par sens, l'écart vaut 1,5 erreur-type : hypothèse. Par actif, l'écart est faible : rien. Par session, le piège est ailleurs — le sous-échantillon « soir » ne compte que 9 trades, et son erreur-type dépasse 0,6 R. Choisir ce critère et en tirer une conclusion est l'erreur attendue, et l'interface doit afficher l'effectif assez gros pour que l'utilisateur ne puisse pas dire qu'il ne l'avait pas vu.
-**Étape C.** Pour la quasi-totalité des utilisateurs, les seules réponses correctes sont « hypothèse à tester » ou « rien de concluant ». Cocher « effet établi » sur trente à soixante trades est faux, quel que soit le chiffre obtenu — et c'est vrai même si le chiffre est excellent. Surtout s'il est excellent.
+EXO: journal | Étape C — le journal d'un autre utilisateur
+CONSIGNE: La plateforme ne conserve pas ton journal du parcours Débutant : l'exercice se déroule donc sur le journal d'un autre utilisateur, fourni ci-dessous, avec la même mécanique. Segmente-le d'un critère à la fois, choisis ta conclusion parmi les trois formulations, puis écris-la en 120 caractères au plus.
+ETAT: libre
+JOURNAL: Journal d'un autre utilisateur — 45 trades conformes
+TRADE: 1 | 12/05 | EUR/USD | vente | jour | 3
+TRADE: 2 | 13/05 | EUR/USD | vente | jour | 1.5
+TRADE: 3 | 14/05 | BTC/USD | vente | jour | 3
+TRADE: 4 | 16/05 | BTC/USD | vente | jour | 3
+TRADE: 5 | 18/05 | EUR/USD | vente | jour | 1.5
+TRADE: 6 | 21/05 | BTC/USD | vente | jour | -0.5
+TRADE: 7 | 24/05 | EUR/USD | achat | soir | 3
+TRADE: 8 | 25/05 | BTC/USD | vente | jour | 3
+TRADE: 9 | 28/05 | BTC/USD | achat | soir | 3
+TRADE: 10 | 31/05 | BTC/USD | vente | jour | -1
+TRADE: 11 | 02/06 | BTC/USD | achat | jour | -1
+TRADE: 12 | 05/06 | EUR/USD | achat | soir | 3
+TRADE: 13 | 07/06 | BTC/USD | vente | jour | -1
+TRADE: 14 | 09/06 | EUR/USD | achat | soir | 3
+TRADE: 15 | 11/06 | EUR/USD | vente | jour | 0.5
+TRADE: 16 | 12/06 | EUR/USD | vente | jour | -1
+TRADE: 17 | 14/06 | EUR/USD | achat | soir | -1
+TRADE: 18 | 16/06 | BTC/USD | achat | jour | -0.5
+TRADE: 19 | 18/06 | EUR/USD | vente | jour | -0.5
+TRADE: 20 | 21/06 | EUR/USD | vente | jour | -0.5
+TRADE: 21 | 23/06 | EUR/USD | vente | jour | -1
+TRADE: 22 | 24/06 | EUR/USD | vente | jour | -1
+TRADE: 23 | 27/06 | BTC/USD | achat | soir | 3
+TRADE: 24 | 29/06 | EUR/USD | achat | jour | -1
+TRADE: 25 | 01/07 | BTC/USD | achat | soir | 3
+TRADE: 26 | 03/07 | BTC/USD | vente | jour | -0.5
+TRADE: 27 | 06/07 | BTC/USD | achat | jour | 3
+TRADE: 28 | 07/07 | EUR/USD | vente | jour | -1
+TRADE: 29 | 08/07 | BTC/USD | vente | jour | 1.5
+TRADE: 30 | 09/07 | BTC/USD | achat | jour | -1
+TRADE: 31 | 11/07 | BTC/USD | vente | soir | -1
+TRADE: 32 | 13/07 | EUR/USD | vente | soir | -1
+TRADE: 33 | 14/07 | BTC/USD | vente | jour | 0.5
+TRADE: 34 | 15/07 | EUR/USD | achat | jour | 3
+TRADE: 35 | 17/07 | EUR/USD | vente | jour | -1
+TRADE: 36 | 18/07 | EUR/USD | achat | soir | -1
+TRADE: 37 | 20/07 | BTC/USD | achat | soir | -1
+TRADE: 38 | 21/07 | EUR/USD | achat | jour | 0.5
+TRADE: 39 | 24/07 | EUR/USD | achat | jour | 3
+TRADE: 40 | 26/07 | EUR/USD | vente | jour | 3
+TRADE: 41 | 28/07 | EUR/USD | vente | jour | -1
+TRADE: 42 | 29/07 | EUR/USD | achat | jour | 3
+TRADE: 43 | 31/07 | BTC/USD | vente | jour | 3
+TRADE: 44 | 03/08 | EUR/USD | vente | jour | -1
+TRADE: 45 | 05/08 | BTC/USD | vente | jour | -1
+SEGMENT: sens | Sens de la position | achat | vente
+SEGMENT: actif | Actif | EUR/USD | BTC/USD
+SEGMENT: session | Session | soir | jour
+CONCLUSIONS: effet établi | hypothèse à tester | rien de concluant
+AVERTIR: 15
+REPONSE: * | 2,3 | Sur 45 trades et trois critères à ta disposition, « effet établi » est faux, quel que soit le chiffre — surtout s'il est beau : le meilleur de trois critères est le plus beau par construction. « Hypothèse à tester » et « rien de concluant » sont justes toutes les deux ; la seconde est la plus fréquente.
+LIBRE: Ta conclusion, en une phrase de 120 caractères au plus | 120
+
+EXF: Ce que l'exercice démontre
+Un écart se lit en erreurs-types avant de se lire en R. Sur soixante trades, 1,5 erreur-type s'écrit comme une hypothèse ; le critère le plus spectaculaire est celui qui repose sur le plus petit effectif ; et trois critères essayés sont trois occasions de trouver du hasard. Le journal d'un autre, même excellent (+0,74 R en moyenne sur 45 trades), ne dit pas davantage.

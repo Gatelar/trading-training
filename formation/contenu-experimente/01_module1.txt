@@ -109,18 +109,57 @@ EX: Le même trade, deux prix
 EXF: Compétence évaluée
 Objectifs 25 et 26 : mesurer l'écart entre prix demandé et prix obtenu et l'exprimer en R ; recalculer l'espérance d'un système en y intégrant ce coût, et conclure.
 
-EXF: Consigne
-**Étape A.** Douze décisions te sont présentées et exécutées en simulation parfaite. Relève le R moyen du relevé.
-**Étape B.** Les douze mêmes décisions sont rejouées, à l'identique, avec une exécution dégradée. Pour chacune, relève l'écart entre prix demandé et prix obtenu, à l'entrée puis à la sortie, et convertis-le en R.
-**Étape C.** Calcule l'espérance nette, compare-la au critère d'abandon fourni, et choisis ta conclusion parmi trois formulations imposées.
+EXO: execution | Étape A — la simulation parfaite
+CONSIGNE: Douze décisions te sont présentées, exécutées par une simulation parfaite : le prix obtenu est le prix demandé. Les prix sont ceux d'EUR/USD, avec un stop à 20 pips, donc 1 pip = 0,05 R. Relève le R moyen du relevé.
+ETAT: parfaite
+PIP: 0.0001 | 20
+FIXE: Stop | 20 pips | 1 pip = 0,05 R
+PRIX: 1 | long | 1.0850 | 1.0851 | 1.0830 | 1.0828
+PRIX: 2 | short | 1.0871 | 1.0871 | 1.0823 | 1.0823
+PRIX: 3 | long | 1.0843 | 1.0842 | 1.0823 | 1.0820
+PRIX: 4 | short | 1.0902 | 1.0902 | 1.0922 | 1.0924
+PRIX: 5 | long | 1.0866 | 1.0867 | 1.0926 | 1.0926
+PRIX: 6 | long | 1.0838 | 1.0838 | 1.0818 | 1.0816
+PRIX: 7 | short | 1.0889 | 1.0888 | 1.0857 | 1.0858
+PRIX: 8 | short | 1.0857 | 1.0858 | 1.0877 | 1.0879
+PRIX: 9 | long | 1.0831 | 1.0831 | 1.0811 | 1.0794
+PRIX: 10 | long | 1.0846 | 1.0847 | 1.0864 | 1.0864
+PRIX: 11 | short | 1.0894 | 1.0894 | 1.0869 | 1.0869
+PRIX: 12 | long | 1.0862 | 1.0861 | 1.0842 | 1.0839
+CHAMP: R moyen du relevé | 0.18 | 0.02 | R | +2,15 R sur douze décisions, soit +0,18 R par trade. C'est ce que la simulation parfaite a facturé : rien.
 
-EXF: Ce que la plateforme doit fournir
-- Un moteur d'exécution dégradée paramétrable, **asymétrique** entre l'entrée et la sortie au stop, tirant les écarts dans une distribution à queue épaisse : au moins l'un des douze trades doit porter un écart très supérieur aux onze autres.
-- Deux colonnes affichées en permanence, **prix demandé** et **prix obtenu**, et une troisième calculée automatiquement en R.
-- Un champ de saisie pour l'écart moyen en R, tolérance ±0,02 R, et un second pour l'espérance nette.
-- Étape C : trois conclusions sélectionnables — « passe le critère », « ne passe pas le critère », « ne conclut rien » — l'erreur-type étant affichée à côté.
-- **Repli** si l'exécution dégradée n'est pas disponible : deux relevés pré-calculés présentés côte à côte, la soustraction restant à la charge de l'utilisateur. L'énoncé doit alors dire explicitement que l'écart est lu et non vécu, et que c'est une perte pédagogique.
+EXO: execution | Étape B — les mêmes douze décisions, exécutées
+CONSIGNE: Les douze mêmes décisions sont rejouées à l'identique, avec une exécution dégradée. Elle t'est donnée ici sous forme de relevé précalculé : l'écart est lu, pas vécu, et c'est une perte pédagogique que les vingt-cinq trades du chapitre 1.2 compensent. Chaque ligne montre le prix demandé, le prix obtenu, et l'écart converti en R. Relève l'écart moyen, puis dis ce que tu fais du trade le plus coûteux.
+ETAT: degradee
+PIP: 0.0001 | 20
+FIXE: Stop | 20 pips | 1 pip = 0,05 R
+PRIX: 1 | long | 1.0850 | 1.0851 | 1.0830 | 1.0828
+PRIX: 2 | short | 1.0871 | 1.0871 | 1.0823 | 1.0823
+PRIX: 3 | long | 1.0843 | 1.0842 | 1.0823 | 1.0820
+PRIX: 4 | short | 1.0902 | 1.0902 | 1.0922 | 1.0924
+PRIX: 5 | long | 1.0866 | 1.0867 | 1.0926 | 1.0926
+PRIX: 6 | long | 1.0838 | 1.0838 | 1.0818 | 1.0816
+PRIX: 7 | short | 1.0889 | 1.0888 | 1.0857 | 1.0858
+PRIX: 8 | short | 1.0857 | 1.0858 | 1.0877 | 1.0879
+PRIX: 9 | long | 1.0831 | 1.0831 | 1.0811 | 1.0794
+PRIX: 10 | long | 1.0846 | 1.0847 | 1.0864 | 1.0864
+PRIX: 11 | short | 1.0894 | 1.0894 | 1.0869 | 1.0869
+PRIX: 12 | long | 1.0862 | 1.0861 | 1.0842 | 1.0839
+CHAMP: Écart moyen d'exécution, entrée et sortie confondues | 0.14 | 0.02 | R | Écart total de 1,65 R sur douze trades, soit 0,14 R par trade — le même ordre de grandeur que le relevé du chapitre 1.2.
+QCM: Le trade n° 9 porte un écart de 17 pips, très supérieur aux onze autres. Que fais-tu de cette ligne ?
+- Je la retire : c'est une anomalie, elle fausse la moyenne. | Geste naturel, et faux. Cet écart a réellement été subi : l'écarter revient à mesurer ton exécution en excluant les moments où elle est mauvaise. Ce seul trade porte 52 % du coût total.
+- > Je la garde : c'est un coût réellement subi, et il entre dans la moyenne. | Oui. La moyenne entre dans l'espérance. Sans ce trade, le coût moyen tomberait à 0,07 R par trade, et l'espérance nette serait fausse dans le sens flatteur.
+- Je la garde, mais je prends la médiane comme écart moyen. | La médiane vaut ici 0,10 R : une image confortable et fausse. C'est la moyenne qui entre dans l'espérance ; la médiane dit seulement à quoi ressemble un jour ordinaire.
 
-EXF: Correction commentée
-**Étape B.** Le piège est le trade à écart extrême. Beaucoup d'utilisateurs le traitent comme une anomalie et le retirent du calcul — geste naturel, et faux : c'est un coût réellement subi, et l'écarter revient à mesurer son exécution en excluant les moments où elle est mauvaise. Le relevé est construit pour que ce seul trade porte environ la moitié du coût total.
-**Étape C.** La bonne réponse est **« ne conclut rien »**. L'espérance nette calculée est positive, mais inférieure à son erreur-type. « Passe le critère » est tentant parce que le nombre est du bon côté ; « ne passe pas » l'est tout autant chez les lecteurs prudents. Les deux commettent la même faute — conclure sur un chiffre plus petit que son incertitude — et le module 1 de l'Intermédiaire l'interdit depuis 100 trades.
+EXO: questions | Étape C — l'espérance nette
+CONSIGNE: Calcule l'espérance nette avec les deux relevés des étapes A et B, compare-la au critère d'abandon, puis choisis ta conclusion. L'erreur-type est affichée à côté du critère.
+FIXE: Critère d'abandon | +0,10 R | écrit sur la nette, chapitre 1.4
+FIXE: Erreur-type de la nette | 0,47 R | écart-type 1,64 R ÷ √12
+CHAMP: Espérance nette | 0.04 | 0.02 | R | 0,18 − 0,14 = +0,04 R : sous le critère de +0,10 R.
+QCM: Que conclus-tu ?
+- Passe le critère. | Le chiffre est positif, et c'est ce qui tente. Mais face au critère de +0,10 R, +0,04 R est dessous, et surtout il ne se distingue pas de zéro.
+- Ne passe pas le critère. | Tentant, surtout chez les lecteurs prudents : +0,04 R est bien sous +0,10 R. Mais l'erreur-type vaut 0,47 R, soit près de douze fois le chiffre. Les deux réponses commettent la même faute : conclure sur un chiffre plus petit que son incertitude.
+- > Ne conclut rien. | L'espérance nette est positive, mais inférieure à son erreur-type : 0,04 R contre 0,47 R. Le module 1 de l'Intermédiaire interdit de conclure dans ce cas : c'est « je ne sais pas », le résultat le plus fréquent d'une analyse honnête.
+
+EXF: Ce que l'exercice démontre
+Un seul trade a porté 52 % du coût ; l'écarter aurait fait paraître l'exécution meilleure qu'elle n'est. Et la nette, correctement calculée, ne conclut rien : sur douze trades c'est l'issue attendue, pas un échec de l'exercice.

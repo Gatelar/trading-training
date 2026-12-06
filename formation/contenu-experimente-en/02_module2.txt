@@ -102,17 +102,50 @@ EX: The stage you write
 EXF: Skill assessed
 Goal 27: define a reduced-size starting stage and write the measurement criterion — not a result criterion — that authorises its reassessment.
 
-EXF: Instructions
-**Step A.** From your system document, write your stage: fraction, number of trades, quantity measured, end of the stage.
-**Step B.** Three fractions are offered along with your drawdown threshold. Say which ones pass the worst-case test, and for those that fail, give the maximum number of trades that would make them acceptable.
-**Step C.** Three end-of-stage records are shown to you. Choose one of the three decisions for each, and justify it by naming the quantity that settles it.
+EXO: redaction | Step A — your stage, in four lines
+CONSIGNE: Write your stage from the system document provided. Four lines, 120 characters each: a line that overflows is already an exception. The last one refuses result words, and chapter 2.2 says why.
+DOC: System document — fictional example
+- **Header** — version 3, modified 2 March, 142 trades since.
+- **Scope** — EUR/USD and BTC/USD. Structure on H4, entry on H1.
+- **Entry** — the last two H4 lows are rising, and price comes back within 10 pips of a zone that has produced at least two reactions.
+- **Invalidation** — below the last H4 low. Stop between 1 and 3 ATR.
+- **Management** — no intervention between entry and exit.
+- **Exposure** — 1% of capital per trade, so **1 R = €10** on €1,000. Maximum cumulative exposure: 2%.
+- **Abandonment criterion** — negative average R over 60 consecutive compliant trades.
+- **Measured in simulation** — expectancy +0.20 R, dispersion of results 1.2 R.
+EXEMPLE: An example stage
+- **Fraction** — a quarter of the system's risk, so €2.50 per trade.
+- **Number of trades** — 25 compliant trades minimum, about eight weeks.
+- **Quantity measured** — execution gap on entry and at the stop, in R, recorded separately.
+- **End of the stage** — the 25th compliant trade is closed; I recalculate net expectancy and date the calculation.
+REDAC: Fraction of the system's risk | 120
+REDAC: Number of trades | 120
+REDAC: Quantity measured | 120
+REDAC: What ends the stage | 120
+REFUS: if it works | it works | if i'm comfortable | comfortable | if i win | if i'm winning | win | wins | winning | profit* | gain* | confiden* | i feel | feel* | pays off | positive
+POURQUOI: this word describes a result or a feeling. Twenty-five trades say nothing about the result — it would take 1,600 — and a feeling changes with the week. The end of a stage is a fact a third party can observe without asking you: a number of trades reached, a measurement obtained.
 
-EXF: What the platform must provide
-- Step A: a four-field form, **120 characters maximum** each, with the user's system document shown permanently alongside. The "end of the stage" field refuses any entry containing a result word — "if it works", "if I'm comfortable", "if I'm winning" — and says why.
-- Step B: three fractions, the drawdown threshold taken from the profile, and a worst-case calculator that is visible but **not pre-filled**.
-- Step C: three records showing gross expectancy, execution cost, number of trades and computed standard error, with three selectable decisions — "back to simulation", "nothing is concluded", "the measurement does not stand in the way".
-- If the user's system document exists, step A pre-fills the reference risk. **Fallback**: empty fields and an example stage available at all times, with a complete fictional system document.
+EXO: questions | Step B — the worst-case test
+CONSIGNE: Three fractions of your system's risk, for a 25-trade stage. The worst case — all 25 trades losing — must stay below your stop threshold. The calculator does the arithmetic; the decision is still yours.
+FIXE: Capital | €1,000
+FIXE: System risk | 1 R = €10
+FIXE: Stop threshold | 10% of capital | Beginner rule 7
+FIXE: Fractions offered | 25% · 35% · 45% of 1 R
+CALCUL: pirecas
+QCM: Which ones pass the worst-case test over 25 trades?
+- All three: none goes above €4.50 per trade. | The amount per trade is modest, and that is exactly the back-to-front reasoning of chapter 2.2: the test is not about what feels bearable, it is about a threshold already written down. At 45%, 25 losses cost €112.50, that is 11.25% of capital.
+- > 25% and 35% only. | €62.50 and €87.50, that is 6.25% and 8.75% of capital: below the 10%. At 45%, the worst case reaches €112.50, that is 11.25% — the fraction fails narrowly, and it is that "narrowly" that gets it validated.
+- 25% only. | At 35%, the worst case is 25 × €3.50 = €87.50, that is 8.75%: below the threshold. A fraction that passes the test does not have to be more cautious than it.
+- None: a stage should risk nothing. | A stage that risks nothing measures nothing: execution gaps only exist with real money. The fraction has to pass the test, not avoid it.
+CHAMP: For the fraction that fails, maximum number of trades that would make it acceptable | 22 | 0 | trades | 22 × €4.50 = €99, that is 9.9%: below the threshold. At 23 trades, €103.50 goes over it. This is the part of the question that separates a rule understood from a rule learned: it turns a refusal into a workable stage — at the cost of a slightly less precise measurement than the 25 trades of chapter 2.1.
 
-EXF: Worked correction
-**Step B.** The largest fraction fails, and many users validate it anyway because the amount in euros stays modest. That is the back-to-front reasoning of chapter 2.2: the test is not about what feels bearable, it is about a threshold already written down. The second part of the question — the number of trades that would make the fraction acceptable — is what separates a rule understood from a rule learned.
-**Step C.** Record B is the one that traps people. Its net expectancy is clearly positive and the reader wants to conclude; its standard error is twice as large. Answering "the measurement does not stand in the way" on record B is the most frequent error in this whole module, and it is exactly the error of chapter 1.1 of the Intermediate track, committed a year later with something real at stake.
+EXO: releves | Step C — three records, three decisions
+CONSIGNE: For each record, choose a decision, then the figure that settles it. The standard error is calculated for you, from your system's 1.2 R dispersion. Net expectancy is yours to see.
+DECISIONS: Back to simulation | Nothing is concluded | The measurement does not stand in the way
+GRANDEURS: Gross expectancy | Execution cost | Standard error | Number of trades
+RELEVE: Record A | 0.12 | 0.17 | 25 | 1.2 | 1 | 2 | The execution cost, 0.17 R, exceeds the gross expectancy on its own: net −0.05 R. The system loses once executed. No need for the standard error here: it is going live that has to be proved, not going back. The stage did exactly its job.
+RELEVE: Record B | 0.20 | 0.08 | 25 | 1.2 | 2 | 3,4 | Net +0.12 R, and you want to conclude. But the standard error is 0.24 R: twice the figure it brackets, because 25 trades do not measure an expectancy. Answering "the measurement does not stand in the way" here is the most frequent error in the module — the one from chapter 1.1 of the Intermediate track, committed a year later with something real at stake.
+RELEVE: Record C | 0.20 | 0.08 | 400 | 1.2 | 3 | 3,4 | The same net, +0.12 R, but over 400 trades: the standard error drops to 0.06 R, half the figure. The sign is established. The measurement does not stand in the way — it does not advise it either, and it says nothing about what you can afford to lose.
+
+EXF: What the exercise demonstrates
+The stage is for one thing only, and it is technical: measuring what execution costs you. It is validated by a threshold already written, not by an amount that feels bearable, and it ends with a fact, not a feeling. Of three records, two say "not now": that is the normal proportion, not a failure.

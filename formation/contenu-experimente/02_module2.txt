@@ -102,17 +102,50 @@ EX: Le palier que tu écris
 EXF: Compétence évaluée
 Objectif 27 : définir un palier de démarrage en taille réduite et écrire le critère de mesure — non de résultat — qui autorise sa réévaluation.
 
-EXF: Consigne
-**Étape A.** À partir de ton document de système, rédige ton palier : fraction, nombre de trades, grandeur mesurée, fin du palier.
-**Étape B.** Trois fractions te sont proposées avec ton seuil de drawdown. Dis lesquelles passent le test du pire cas, et pour celles qui échouent, donne le nombre de trades maximal qui les rendrait acceptables.
-**Étape C.** Trois relevés de fin de palier te sont présentés. Choisis pour chacun l'une des trois décisions, et justifie en citant la grandeur qui tranche.
+EXO: redaction | Étape A — ton palier, en quatre lignes
+CONSIGNE: Rédige ton palier à partir du document de système fourni. Quatre lignes, 120 caractères chacune : une ligne qui déborde est déjà une exception. La dernière refuse les mots de résultat, et le chapitre 2.2 dit pourquoi.
+DOC: Document de système — exemple fictif
+- **En-tête** — version 3, modifié le 2 mars, 142 trades depuis.
+- **Périmètre** — EUR/USD et BTC/USD. Structure en H4, entrée en H1.
+- **Entrée** — les deux derniers creux H4 montent, et le prix revient à moins de 10 pips d'une zone ayant produit au moins deux réactions.
+- **Invalidation** — sous le dernier creux H4. Stop entre 1 et 3 ATR.
+- **Gestion** — aucune intervention entre l'entrée et la sortie.
+- **Exposition** — 1 % du capital par trade, soit **1 R = 10 €** sur 1 000 €. Exposition cumulée maximale : 2 %.
+- **Critère d'abandon** — R moyen négatif sur 60 trades conformes consécutifs.
+- **Mesuré en simulation** — espérance +0,20 R, dispersion des résultats 1,2 R.
+EXEMPLE: Un palier d'exemple
+- **Fraction** — un quart du risque du système, soit 2,50 € par trade.
+- **Nombre de trades** — 25 trades conformes au minimum, environ huit semaines.
+- **Grandeur mesurée** — écart d'exécution à l'entrée et au stop, en R, relevés séparément.
+- **Fin du palier** — le 25e trade conforme est clos ; je recalcule l'espérance nette et je date le calcul.
+REDAC: Fraction du risque du système | 120
+REDAC: Nombre de trades | 120
+REDAC: Grandeur mesurée | 120
+REDAC: Ce qui met fin au palier | 120
+REFUS: si ça marche | ça marche | si ça fonctionne | ça fonctionne | à l'aise | si je gagne | gagn* | gain* | rentab* | profit* | bénéfic* | confian* | je le sens | je me sens | serein* | positif | positive
+POURQUOI: ce mot décrit un résultat ou un ressenti. Vingt-cinq trades ne disent rien du résultat — il en faudrait 1 600 — et un ressenti change avec la semaine. La fin d'un palier est un fait qu'un tiers constate sans t'interroger : un nombre de trades atteint, une mesure obtenue.
 
-EXF: Ce que la plateforme doit fournir
-- Étape A : un formulaire à quatre champs, **120 caractères maximum** chacun, avec le document de système de l'utilisateur affiché en permanence à côté. Le champ « fin du palier » refuse toute saisie contenant un mot de résultat — « si ça marche », « si je suis à l'aise », « si je gagne » — et affiche pourquoi.
-- Étape B : trois fractions, le seuil de drawdown repris du profil, et un calculateur de pire cas visible mais **non pré-rempli**.
-- Étape C : trois relevés affichant espérance brute, coût d'exécution, nombre de trades et erreur-type calculée, avec trois décisions sélectionnables — « retour en simulation », « rien ne se conclut », « la mesure ne s'y oppose pas ».
-- Si le document de système de l'utilisateur existe, l'étape A pré-remplit le risque de référence. **Repli** : champs vides et un palier d'exemple consultable en permanence, avec un document de système fictif complet.
+EXO: questions | Étape B — le test du pire cas
+CONSIGNE: Trois fractions du risque de ton système, pour un palier de 25 trades. Le pire cas — les 25 trades perdants — doit rester sous ton seuil d'arrêt. Le calculateur fait l'arithmétique ; la décision reste la tienne.
+FIXE: Capital | 1 000 €
+FIXE: Risque du système | 1 R = 10 €
+FIXE: Seuil d'arrêt | 10 % du capital | règle 7 du Débutant
+FIXE: Fractions proposées | 25 % · 35 % · 45 % de 1 R
+CALCUL: pirecas
+QCM: Lesquelles passent le test du pire cas sur 25 trades ?
+- Les trois : aucune ne dépasse 4,50 € par trade. | Le montant par trade est modeste, et c'est exactement le raisonnement inversé du chapitre 2.2 : le test ne porte pas sur ce qui semble supportable, il porte sur un seuil déjà écrit. À 45 %, 25 pertes coûtent 112,50 €, soit 11,25 % du capital.
+- > 25 % et 35 % seulement. | 62,50 € et 87,50 €, soit 6,25 % et 8,75 % du capital : sous les 10 %. À 45 %, le pire cas atteint 112,50 €, soit 11,25 % — la fraction échoue de peu, et c'est ce « de peu » qui la fait valider.
+- 25 % seulement. | À 35 %, le pire cas vaut 25 × 3,50 = 87,50 €, soit 8,75 % : sous le seuil. Une fraction qui passe le test n'a pas à être plus prudente que lui.
+- Aucune : un palier ne devrait rien risquer. | Un palier qui ne risque rien ne mesure rien : l'écart d'exécution n'existe qu'en argent réel. La fraction doit passer le test, pas l'éviter.
+CHAMP: Pour la fraction qui échoue, nombre de trades maximal qui la rendrait acceptable | 22 | 0 | trades | 22 × 4,50 € = 99 €, soit 9,9 % : sous le seuil. À 23 trades, 103,50 € le dépassent. C'est la partie de la question qui distingue une règle comprise d'une règle apprise : elle transforme un refus en palier praticable — au prix d'une mesure un peu moins précise que les 25 trades du chapitre 2.1.
 
-EXF: Correction commentée
-**Étape B.** La fraction la plus grande échoue, et beaucoup d'utilisateurs la valident quand même parce que le montant en euros reste modeste. C'est le raisonnement inversé du chapitre 2.2 : le test ne porte pas sur ce qui semble supportable, il porte sur un seuil déjà écrit. La seconde partie de la question — le nombre de trades qui rendrait la fraction acceptable — est celle qui distingue une règle comprise d'une règle apprise.
-**Étape C.** Le relevé B est celui qui piège. Son espérance nette est franchement positive et le lecteur veut conclure ; son erreur-type est deux fois plus grande que lui. Répondre « la mesure ne s'y oppose pas » sur le relevé B est l'erreur la plus fréquente de tout ce module, et c'est exactement l'erreur du chapitre 1.1 de l'Intermédiaire, commise un an plus tard sur un enjeu réel.
+EXO: releves | Étape C — trois relevés, trois décisions
+CONSIGNE: Pour chaque relevé, choisis une décision, puis la grandeur qui la tranche. L'erreur-type est calculée pour toi, à partir de la dispersion de 1,2 R de ton système. L'espérance nette, c'est à toi de la voir.
+DECISIONS: Retour en simulation | Rien ne se conclut | La mesure ne s'y oppose pas
+GRANDEURS: L'espérance brute | Le coût d'exécution | L'erreur-type | Le nombre de trades
+RELEVE: Relevé A | 0.12 | 0.17 | 25 | 1.2 | 1 | 2 | Le coût d'exécution, 0,17 R, dépasse à lui seul l'espérance brute : nette −0,05 R. Le système perd une fois exécuté. Pas besoin de l'erreur-type ici : c'est le passage en réel qui doit être prouvé, pas le retour. Le palier a fait exactement son travail.
+RELEVE: Relevé B | 0.20 | 0.08 | 25 | 1.2 | 2 | 3,4 | Nette +0,12 R, et tu veux conclure. Mais l'erreur-type vaut 0,24 R : deux fois le chiffre qu'elle encadre, parce que 25 trades ne mesurent pas une espérance. Répondre « la mesure ne s'y oppose pas » ici est l'erreur la plus fréquente du module — celle du chapitre 1.1 de l'Intermédiaire, commise un an plus tard sur un enjeu réel.
+RELEVE: Relevé C | 0.20 | 0.08 | 400 | 1.2 | 3 | 3,4 | La même nette, +0,12 R, mais sur 400 trades : l'erreur-type tombe à 0,06 R, la moitié du chiffre. Le signe est établi. La mesure ne s'y oppose pas — elle ne te le conseille pas non plus, et elle ne dit rien de ce que tu peux te permettre de perdre.
+
+EXF: Ce que l'exercice démontre
+Le palier ne sert qu'à une chose, et elle est technique : mesurer ce que te coûte l'exécution. Il se valide par un seuil déjà écrit, pas par un montant qui paraît supportable, et il se termine par un fait, pas par un ressenti. Sur trois relevés, deux disent « pas maintenant » : c'est la proportion normale, pas un échec.

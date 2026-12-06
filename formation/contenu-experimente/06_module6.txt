@@ -151,19 +151,81 @@ EX: Ta décision, datée
 EXF: Compétence évaluée
 Objectifs 34, 35 et 36 : énumérer les critères de choix vérifiables d'un prestataire ; constituer une tenue de registre et les questions à poser à un professionnel ; formuler une décision datée et argumentée sur des mesures.
 
-EXF: Consigne
-**Étape A.** Trois fiches de prestataires anonymisées te sont présentées. Pour chacune, dis lesquelles des sept vérifications du chapitre 6.1 sont possibles avec les éléments fournis, et lesquelles ne le sont pas.
-**Étape B.** Un export brut de relevé t'est donné. Constitue le registre à sept champs, puis dresse la liste des questions que ce registre permet de poser à un professionnel.
-**Étape C.** Rédige ta décision en cinq lignes, à partir de tes propres mesures, et date-la.
+EXO: fiches | Étape A — trois fiches, sept vérifications
+CONSIGNE: Trois fiches de prestataires, entièrement fictives : sans nom, sans logo, sans lien. Pour chacune, coche les vérifications du chapitre 6.1 que les éléments fournis permettent de mener — oui ou non, comme le chapitre le demande. Une mention floue ne permet pas la vérification.
+VERIF: Agrément : régulateur et numéro
+VERIF: Ségrégation des fonds : document et formulation
+VERIF: Solde négatif : contractuel ou réglementaire, et statut
+VERIF: Avertissement standardisé : pourcentage publié
+VERIF: Politique d'exécution : publiée, et ce qu'elle dit des stops
+VERIF: Frais de report : où, sous quelle forme, avec quel préavis
+VERIF: Historique : durée et export après clôture
+FICHE: Fiche 1 | 1011010 | La fiche la plus attrayante — spread le plus serré, présentation la plus soignée — est celle où la politique d'exécution est absente, où la ségrégation reste une promesse sans document, et où la durée de l'historique n'est pas dite. La classer première, c'est refaire sur un écran d'exercice l'erreur du chapitre 6.1 : choisir sur le spread affiché.
+- Spread moyen annoncé sur EUR/USD : 0,2 pip.
+- Régulateur : autorité nationale du pays d'établissement, numéro d'agrément 4471.
+- Fonds des clients « protégés », sans autre précision.
+- Protection contre le solde négatif : contractuelle (article 12.3 du contrat), clients particuliers.
+- Comptes de clients particuliers perdants : 74 %, chiffre publié par le prestataire.
+- Frais de report : barème sur la page tarifaire, modifiable avec un préavis de 30 jours.
+- Historique de compte consultable en ligne.
+FICHE: Fiche 2 | 0100111 | Sobre et plus documentée que la première, elle reste incomplète : un agrément sans numéro ne se vérifie pas chez le régulateur, et l'avertissement standardisé est absent.
+- Agréé par un régulateur européen.
+- Conditions générales, article 7 : « les fonds des clients sont détenus sur des comptes distincts de ceux du prestataire ».
+- Protection du solde négatif « au sens de la réglementation applicable ».
+- Politique d'exécution publiée (version 4) : les ordres stop sont exécutés au premier prix disponible en cas de saut de cotation.
+- Frais de report : grille publiée dans les conditions tarifaires, préavis de modification de 60 jours.
+- Relevés consultables cinq ans après la clôture d'une position, export CSV disponible.
+FICHE: Fiche 3 | 1001001 | L'agrément, l'avertissement et l'historique se vérifient. Une politique d'exécution « sur demande » n'est pas une politique publiée, et une grille de frais sans préavis ne permet pas la sixième vérification.
+- Régulateur : autorité nationale du pays d'établissement, numéro d'agrément 2208.
+- Comptes de clients particuliers perdants : 68 %, chiffre publié par le prestataire.
+- Politique d'exécution disponible sur demande auprès du service client.
+- Frais de report : voir la grille tarifaire.
+- Historique : relevés consultables et exportables pendant 12 mois après la clôture.
+BILAN: Aucune des trois fiches ne permet les sept vérifications, et c'est le résultat attendu. La fiche la plus attrayante est aussi celle où la politique d'exécution est absente : les lecteurs qui la classent première ont refait, sur un écran d'exercice, exactement l'erreur du chapitre 6.1.
 
-EXF: Ce que la plateforme doit fournir
-- Trois fiches **entièrement fictives**, sans nom, sans logo, sans lien : uniquement les éléments documentaires listés au chapitre 6.1, dont certains volontairement absents. Aucune fiche ne doit être « la bonne ».
-- Étape B : un export brut réaliste — lignes en désordre, colonnes surnuméraires, frais dans une colonne séparée — et une grille à sept champs à remplir par glisser-déposer des colonnes.
-- Étape C : un formulaire à cinq lignes, pré-rempli avec les mesures réelles de l'utilisateur issues des exercices 1, 2 et 5, et un bouton d'export daté vers son document de système.
-- **Repli** si les mesures de l'utilisateur sont indisponibles : les trois jeux de mesures des relevés A, B et C du chapitre 2.4, l'utilisateur choisissant celui qu'il traite. La décision produite est alors marquée « exercice » et n'est pas versée au document de système.
-- Aucun écran de ce parcours ne doit proposer de lien, de bouton ou de suggestion menant à l'ouverture d'un compte réel. Cette interdiction est un élément de conception, pas une préférence.
+EXO: registre | Étape B — l'export brut, en sept champs
+CONSIGNE: Voici un export brut de relevé : colonnes dans le désordre, colonnes en trop, frais dans des colonnes séparées du résultat. Place chaque colonne dans le champ du registre du chapitre 6.3 auquel elle appartient — glisse-la, ou clique la colonne puis le champ. Les colonnes inutiles restent dehors. Puis écris les questions que ce registre te permet de poser à un professionnel.
+CHAMPREG: Date et heure d'ouverture, date et heure de clôture | Open time, Close time
+CHAMPREG: Actif et sens | Symbol, Type
+CHAMPREG: Taille de la position | Volume
+CHAMPREG: Prix d'ouverture obtenu | Open price
+CHAMPREG: Prix de clôture obtenu | Close price
+CHAMPREG: Frais : spread, commissions, frais de report | Spread, Commission, Swap
+CHAMPREG: Résultat, dans la devise du compte | Profit
+POURQUOI: Un registre qui laisse de côté les colonnes de frais paraît complet et ne l'est pas : c'est la seule qui manquera quand quelqu'un demandera un chiffre net.
+REGQ: Les questions que ce registre te permet de poser à un professionnel
+REVELE: Les questions ne sont pas notées : leur existence suffit. Un registre exhaustif, factuel et exportable permet de poser une question précise, avec un chiffre, au lieu d'en poser une vague.
+COLONNE: Ticket | 100342 | 100338 | 100345
+COLONNE: Close price | 1.0838 | 1.0911 | 1.0872
+COLONNE: Commission | -0.70 | -0.70 | -0.70
+COLONNE: Volume | 0.05 | 0.05 | 0.04
+COLONNE: Open time | 2026.03.04 09:12 | 2026.03.03 14:40 | 2026.03.05 08:05
+COLONNE: S/L | 1.0830 | 1.0925 | 1.0850
+COLONNE: Profit | -10.00 | 13.50 | 9.80
+COLONNE: Symbol | EURUSD | EURUSD | EURUSD
+COLONNE: Swap | -0.12 | 0.00 | -0.08
+COLONNE: Close time | 2026.03.04 13:55 | 2026.03.04 09:30 | 2026.03.05 16:20
+COLONNE: T/P | 1.0890 | 1.0885 | 1.0905
+COLONNE: Type | buy | sell | buy
+COLONNE: Spread | 0.2 | 0.3 | 0.2
+COLONNE: Open price | 1.0850 | 1.0891 | 1.0841
+COLONNE: Comment |  | manual close | 
 
-EXF: Correction commentée
-**Étape A.** Aucune des trois fiches ne permet les sept vérifications, et c'est le résultat attendu. La fiche la plus attrayante — spread le plus serré, présentation la plus soignée — est aussi celle où la politique d'exécution est absente. Les utilisateurs qui la classent première ont refait, sur un écran d'exercice, exactement l'erreur du chapitre 6.1.
-**Étape B.** Le piège est la colonne des frais, séparée du résultat dans l'export brut. Un registre qui la laisse de côté paraît complet et ne l'est pas : c'est la seule colonne qui manquera au moment où quelqu'un demandera un chiffre net. Les questions au professionnel, elles, ne sont pas notées — leur existence suffit.
-**Étape C.** Il n'y a pas de bonne décision, et la correction ne juge pas celle qui est prise. Elle vérifie une seule chose : que la ligne 5 nomme un fait mesurable qui la ferait revoir. « Je reverrai quand je serai plus à l'aise » est refusé, pour la raison exacte du chapitre 3.3 — une condition qu'on ne peut pas constater de l'extérieur sera constatée favorablement dès qu'on en aura envie.
+EXO: decision | Étape C — ta décision, en cinq lignes
+CONSIGNE: La plateforme ne conserve pas tes mesures des exercices 1, 2 et 5 : choisis l'un des trois jeux de mesures du chapitre 2.4. La décision que tu écris est donc un exercice ; elle est marquée comme telle et n'est pas versée à ton document de système. Les lignes 1 à 3 sont calculées ; remplis les lignes 4 et 5. La ligne 5 doit nommer un fait mesurable qui te la ferait revoir.
+FIXE: Critère d'abandon | +0,10 R | écrit sur la nette, chapitre 1.4
+MESURES: Relevé A | 0.12 | 0.17 | 25 | 1.2
+MESURES: Relevé B | 0.20 | 0.08 | 25 | 1.2
+MESURES: Relevé C | 0.20 | 0.08 | 400 | 1.2
+DECISIONS: Au-dessus du critère | En dessous du critère | Dans l'incertitude
+LIGNE: Espérance brute, et sur combien de trades
+LIGNE: Coût d'exécution, et sur combien de trades
+LIGNE: Espérance nette, et son erreur-type
+LIGNE: Ce que dit mon critère
+REDAC: Ma décision, et ce qui devrait changer pour que je la revoie | 160
+REFUS: à l'aise | quand je me sens | je me sens | prêt* | pret* | confian* | plus tard | un jour | le moment venu | bientôt | quand ça ira | je le sens
+POURQUOI: cette condition ne se constate pas de l'extérieur : elle sera constatée favorablement dès que tu en auras envie, c'est la raison du chapitre 3.3. Nomme un fait qu'un tiers peut vérifier : un nombre de trades, une valeur mesurée, une date.
+REVELE: Il n'y a pas de bonne décision, et la correction ne juge pas celle que tu as prise. Elle vérifie une seule chose : que la ligne 5 nomme un fait mesurable qui la ferait revoir.
+
+EXF: Ce que l'exercice démontre
+Aucune fiche n'est la bonne, aucun relevé n'impose une décision : l'exercice vérifie que ta condition de révision se constate de l'extérieur. Aucun écran de ce parcours ne propose de lien ni de bouton menant à l'ouverture d'un compte réel ; c'est un élément de conception, pas une préférence.

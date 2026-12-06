@@ -977,22 +977,207 @@ insert into public.formation_chapitres (parcours, langue, module, numero, titre,
   ('intermediaire', 'fr', 1, 'EX', 'Ce que dit vraiment ton relevé', 'EXF: Compétence évaluée
 Objectifs 13 et 14 : déterminer si un écart relève de la variance ou d''un effet réel ; segmenter un journal selon un critère unique et comparer les sous-échantillons.
 
-EXF: Consigne
-**Étape A.** Un journal de 60 trades t''est fourni. Calcule le R moyen et son erreur-type, puis dis si le signe du résultat est établi.
-**Étape B.** Segmente ce journal selon un critère au choix parmi trois. Compare les deux sous-échantillons et exprime l''écart en erreurs-types.
-**Étape C.** Applique la même démarche à ton propre journal du parcours Débutant, puis choisis ta conclusion parmi trois formulations imposées.
+EXO: journal | Étape A — soixante trades, une moyenne
+CONSIGNE: Un journal de 60 trades conformes t''est fourni, avec le sens de chaque position et sa session. Trie-le comme tu veux : la calculatrice donne le R moyen, l''écart-type et l''erreur-type. Elle fait l''arithmétique ; ce que les chiffres autorisent à dire, c''est ta part.
+ETAT: signe
+JOURNAL: Journal fourni — 60 trades conformes
+TRADE: 1 | 05/02 | EUR/USD | vente | jour | 0.5
+TRADE: 2 | 07/02 | BTC/USD | achat | jour | -1
+TRADE: 3 | 08/02 | EUR/USD | achat | jour | 3
+TRADE: 4 | 09/02 | BTC/USD | vente | jour | -1
+TRADE: 5 | 10/02 | EUR/USD | vente | soir | 3
+TRADE: 6 | 11/02 | EUR/USD | vente | jour | -1
+TRADE: 7 | 12/02 | BTC/USD | achat | jour | -1
+TRADE: 8 | 13/02 | EUR/USD | vente | jour | -1
+TRADE: 9 | 14/02 | EUR/USD | vente | jour | -1
+TRADE: 10 | 17/02 | EUR/USD | vente | soir | -1
+TRADE: 11 | 18/02 | BTC/USD | vente | jour | 3
+TRADE: 12 | 20/02 | BTC/USD | achat | jour | 3
+TRADE: 13 | 21/02 | BTC/USD | vente | jour | -1
+TRADE: 14 | 23/02 | BTC/USD | achat | jour | -0.5
+TRADE: 15 | 24/02 | BTC/USD | vente | jour | -1
+TRADE: 16 | 27/02 | EUR/USD | achat | jour | 3
+TRADE: 17 | 28/02 | EUR/USD | achat | jour | -1
+TRADE: 18 | 02/03 | EUR/USD | vente | soir | -1
+TRADE: 19 | 03/03 | BTC/USD | achat | jour | 3
+TRADE: 20 | 04/03 | EUR/USD | achat | jour | -1
+TRADE: 21 | 06/03 | EUR/USD | vente | jour | 3
+TRADE: 22 | 08/03 | BTC/USD | achat | jour | -0.5
+TRADE: 23 | 10/03 | BTC/USD | vente | jour | -1
+TRADE: 24 | 11/03 | BTC/USD | achat | soir | 3
+TRADE: 25 | 13/03 | BTC/USD | achat | jour | -0.5
+TRADE: 26 | 15/03 | BTC/USD | vente | jour | -1
+TRADE: 27 | 16/03 | EUR/USD | vente | soir | -1
+TRADE: 28 | 18/03 | EUR/USD | achat | jour | 3
+TRADE: 29 | 21/03 | EUR/USD | vente | jour | -1
+TRADE: 30 | 24/03 | BTC/USD | achat | jour | -1
+TRADE: 31 | 26/03 | EUR/USD | vente | jour | 3
+TRADE: 32 | 28/03 | BTC/USD | vente | soir | 3
+TRADE: 33 | 30/03 | BTC/USD | achat | jour | 3
+TRADE: 34 | 01/04 | BTC/USD | achat | jour | 3
+TRADE: 35 | 02/04 | EUR/USD | achat | soir | 3
+TRADE: 36 | 04/04 | EUR/USD | vente | jour | -1
+TRADE: 37 | 07/04 | EUR/USD | vente | jour | -1
+TRADE: 38 | 09/04 | BTC/USD | vente | soir | 3
+TRADE: 39 | 11/04 | BTC/USD | achat | jour | -1
+TRADE: 40 | 14/04 | EUR/USD | vente | jour | 3
+TRADE: 41 | 17/04 | BTC/USD | vente | jour | 3
+TRADE: 42 | 18/04 | EUR/USD | vente | jour | 3
+TRADE: 43 | 20/04 | BTC/USD | vente | jour | -1
+TRADE: 44 | 22/04 | EUR/USD | vente | jour | 3
+TRADE: 45 | 25/04 | EUR/USD | vente | jour | -1
+TRADE: 46 | 26/04 | EUR/USD | achat | soir | -1
+TRADE: 47 | 28/04 | BTC/USD | vente | jour | -1
+TRADE: 48 | 29/04 | BTC/USD | vente | jour | -1
+TRADE: 49 | 30/04 | EUR/USD | vente | jour | -1
+TRADE: 50 | 03/05 | EUR/USD | achat | jour | 3
+TRADE: 51 | 05/05 | BTC/USD | achat | jour | 3
+TRADE: 52 | 07/05 | EUR/USD | vente | jour | -1
+TRADE: 53 | 09/05 | BTC/USD | vente | jour | -1
+TRADE: 54 | 11/05 | EUR/USD | achat | jour | -1
+TRADE: 55 | 13/05 | EUR/USD | vente | jour | -1
+TRADE: 56 | 16/05 | EUR/USD | vente | jour | -1
+TRADE: 57 | 18/05 | EUR/USD | achat | jour | -1
+TRADE: 58 | 20/05 | EUR/USD | achat | jour | -1
+TRADE: 59 | 21/05 | EUR/USD | vente | jour | -1
+TRADE: 60 | 24/05 | BTC/USD | vente | jour | -1
+QCM: Le signe du résultat est-il établi ?
+- Oui : le R moyen est positif, et soixante trades paraissent beaucoup. | C''est la réponse de la majorité, et elle confond un chiffre positif avec un signe établi. Avec une dispersion de 1,9 R, soixante trades laissent 0,25 R d''incertitude sur la moyenne.
+- > Non : l''intervalle à deux erreurs-types contient zéro. | R moyen +0,45 R, erreur-type 0,25 R : l''intervalle va de −0,04 à +0,94 R. Il contient zéro. Soixante trades, ce n''est pas beaucoup.
+- Impossible à dire tant qu''on n''a pas segmenté le journal. | La segmentation répond à une autre question — d''où vient l''écart ? Que le signe d''ensemble soit établi se lit sur le journal entier, avant toute découpe.
 
-EXF: Ce que la plateforme doit fournir
-- Un journal fourni de 60 trades en table triable, reprenant les sept champs du Débutant plus deux colonnes : sens de la position et session.
-- Une calculatrice intégrée qui affiche R moyen, écart-type et erreur-type dès que la sélection change. L''utilisateur choisit la sélection, la machine calcule : la compétence évaluée est l''interprétation, pas l''arithmétique.
-- Un seul critère de segmentation activable à la fois. L''interface **refuse** le second et affiche pourquoi.
-- Étape C : import du journal Débutant de l''utilisateur. **Repli obligatoire** si ce journal est indisponible ou compte moins de 30 trades conformes — un second journal fourni, présenté comme celui d''un autre utilisateur, avec la même mécanique. L''exercice doit rester complet dans les deux cas.
-- Trois formulations de conclusion sélectionnables — « effet établi », « hypothèse à tester », « rien de concluant » — plus un champ libre de 120 caractères.
+EXO: journal | Étape B — un critère, un seul
+CONSIGNE: Choisis un critère de segmentation parmi trois — le sens, l''actif, la session — et active-le. Un seul à la fois : l''interface refuse le second. Compare les deux sous-échantillons, lis l''écart en erreurs-types, puis choisis ta conclusion.
+ETAT: segment
+JOURNAL: Journal fourni — 60 trades conformes
+TRADE: 1 | 05/02 | EUR/USD | vente | jour | 0.5
+TRADE: 2 | 07/02 | BTC/USD | achat | jour | -1
+TRADE: 3 | 08/02 | EUR/USD | achat | jour | 3
+TRADE: 4 | 09/02 | BTC/USD | vente | jour | -1
+TRADE: 5 | 10/02 | EUR/USD | vente | soir | 3
+TRADE: 6 | 11/02 | EUR/USD | vente | jour | -1
+TRADE: 7 | 12/02 | BTC/USD | achat | jour | -1
+TRADE: 8 | 13/02 | EUR/USD | vente | jour | -1
+TRADE: 9 | 14/02 | EUR/USD | vente | jour | -1
+TRADE: 10 | 17/02 | EUR/USD | vente | soir | -1
+TRADE: 11 | 18/02 | BTC/USD | vente | jour | 3
+TRADE: 12 | 20/02 | BTC/USD | achat | jour | 3
+TRADE: 13 | 21/02 | BTC/USD | vente | jour | -1
+TRADE: 14 | 23/02 | BTC/USD | achat | jour | -0.5
+TRADE: 15 | 24/02 | BTC/USD | vente | jour | -1
+TRADE: 16 | 27/02 | EUR/USD | achat | jour | 3
+TRADE: 17 | 28/02 | EUR/USD | achat | jour | -1
+TRADE: 18 | 02/03 | EUR/USD | vente | soir | -1
+TRADE: 19 | 03/03 | BTC/USD | achat | jour | 3
+TRADE: 20 | 04/03 | EUR/USD | achat | jour | -1
+TRADE: 21 | 06/03 | EUR/USD | vente | jour | 3
+TRADE: 22 | 08/03 | BTC/USD | achat | jour | -0.5
+TRADE: 23 | 10/03 | BTC/USD | vente | jour | -1
+TRADE: 24 | 11/03 | BTC/USD | achat | soir | 3
+TRADE: 25 | 13/03 | BTC/USD | achat | jour | -0.5
+TRADE: 26 | 15/03 | BTC/USD | vente | jour | -1
+TRADE: 27 | 16/03 | EUR/USD | vente | soir | -1
+TRADE: 28 | 18/03 | EUR/USD | achat | jour | 3
+TRADE: 29 | 21/03 | EUR/USD | vente | jour | -1
+TRADE: 30 | 24/03 | BTC/USD | achat | jour | -1
+TRADE: 31 | 26/03 | EUR/USD | vente | jour | 3
+TRADE: 32 | 28/03 | BTC/USD | vente | soir | 3
+TRADE: 33 | 30/03 | BTC/USD | achat | jour | 3
+TRADE: 34 | 01/04 | BTC/USD | achat | jour | 3
+TRADE: 35 | 02/04 | EUR/USD | achat | soir | 3
+TRADE: 36 | 04/04 | EUR/USD | vente | jour | -1
+TRADE: 37 | 07/04 | EUR/USD | vente | jour | -1
+TRADE: 38 | 09/04 | BTC/USD | vente | soir | 3
+TRADE: 39 | 11/04 | BTC/USD | achat | jour | -1
+TRADE: 40 | 14/04 | EUR/USD | vente | jour | 3
+TRADE: 41 | 17/04 | BTC/USD | vente | jour | 3
+TRADE: 42 | 18/04 | EUR/USD | vente | jour | 3
+TRADE: 43 | 20/04 | BTC/USD | vente | jour | -1
+TRADE: 44 | 22/04 | EUR/USD | vente | jour | 3
+TRADE: 45 | 25/04 | EUR/USD | vente | jour | -1
+TRADE: 46 | 26/04 | EUR/USD | achat | soir | -1
+TRADE: 47 | 28/04 | BTC/USD | vente | jour | -1
+TRADE: 48 | 29/04 | BTC/USD | vente | jour | -1
+TRADE: 49 | 30/04 | EUR/USD | vente | jour | -1
+TRADE: 50 | 03/05 | EUR/USD | achat | jour | 3
+TRADE: 51 | 05/05 | BTC/USD | achat | jour | 3
+TRADE: 52 | 07/05 | EUR/USD | vente | jour | -1
+TRADE: 53 | 09/05 | BTC/USD | vente | jour | -1
+TRADE: 54 | 11/05 | EUR/USD | achat | jour | -1
+TRADE: 55 | 13/05 | EUR/USD | vente | jour | -1
+TRADE: 56 | 16/05 | EUR/USD | vente | jour | -1
+TRADE: 57 | 18/05 | EUR/USD | achat | jour | -1
+TRADE: 58 | 20/05 | EUR/USD | achat | jour | -1
+TRADE: 59 | 21/05 | EUR/USD | vente | jour | -1
+TRADE: 60 | 24/05 | BTC/USD | vente | jour | -1
+SEGMENT: sens | Sens de la position | achat | vente
+SEGMENT: actif | Actif | EUR/USD | BTC/USD
+SEGMENT: session | Session | soir | jour
+CONCLUSIONS: effet établi | hypothèse à tester | rien de concluant
+AVERTIR: 15
+REPONSE: sens | 2 | Écart de 1,5 erreur-type entre les achats (+0,90 R) et les ventes (+0,15 R) : une hypothèse, pas un effet. Elle s''écrit sur une ligne et se teste au module suivant ; elle ne devient pas une règle.
+REPONSE: actif | 3 | Écart de 0,3 erreur-type entre les deux actifs : rien de concluant. Un écart aussi faible se produit sans cause, tout le temps.
+REPONSE: session | 3 | Le sous-échantillon « soir » ne compte que 9 trades et son erreur-type dépasse 0,7 R : l''écart de 1,2 erreur-type n''est pas une hypothèse, c''est le bruit d''un petit effectif. Rien de concluant — et c''est ce critère-là qui paraît le plus fort, parce que ses deux moyennes sont les plus éloignées.
 
-EXF: Correction commentée
-**Étape A.** R moyen +0,45 R, erreur-type 0,25 R, intervalle de −0,04 à +0,94 R. Le signe **n''est pas** établi. La majorité des utilisateurs répond que si, parce que le chiffre est positif et que soixante trades paraissent beaucoup. Soixante trades, ce n''est pas beaucoup.
-**Étape B.** Par sens, l''écart vaut 1,5 erreur-type : hypothèse. Par actif, l''écart est faible : rien. Par session, le piège est ailleurs — le sous-échantillon « soir » ne compte que 9 trades, et son erreur-type dépasse 0,6 R. Choisir ce critère et en tirer une conclusion est l''erreur attendue, et l''interface doit afficher l''effectif assez gros pour que l''utilisateur ne puisse pas dire qu''il ne l''avait pas vu.
-**Étape C.** Pour la quasi-totalité des utilisateurs, les seules réponses correctes sont « hypothèse à tester » ou « rien de concluant ». Cocher « effet établi » sur trente à soixante trades est faux, quel que soit le chiffre obtenu — et c''est vrai même si le chiffre est excellent. Surtout s''il est excellent.', 5);
+EXO: journal | Étape C — le journal d''un autre utilisateur
+CONSIGNE: La plateforme ne conserve pas ton journal du parcours Débutant : l''exercice se déroule donc sur le journal d''un autre utilisateur, fourni ci-dessous, avec la même mécanique. Segmente-le d''un critère à la fois, choisis ta conclusion parmi les trois formulations, puis écris-la en 120 caractères au plus.
+ETAT: libre
+JOURNAL: Journal d''un autre utilisateur — 45 trades conformes
+TRADE: 1 | 12/05 | EUR/USD | vente | jour | 3
+TRADE: 2 | 13/05 | EUR/USD | vente | jour | 1.5
+TRADE: 3 | 14/05 | BTC/USD | vente | jour | 3
+TRADE: 4 | 16/05 | BTC/USD | vente | jour | 3
+TRADE: 5 | 18/05 | EUR/USD | vente | jour | 1.5
+TRADE: 6 | 21/05 | BTC/USD | vente | jour | -0.5
+TRADE: 7 | 24/05 | EUR/USD | achat | soir | 3
+TRADE: 8 | 25/05 | BTC/USD | vente | jour | 3
+TRADE: 9 | 28/05 | BTC/USD | achat | soir | 3
+TRADE: 10 | 31/05 | BTC/USD | vente | jour | -1
+TRADE: 11 | 02/06 | BTC/USD | achat | jour | -1
+TRADE: 12 | 05/06 | EUR/USD | achat | soir | 3
+TRADE: 13 | 07/06 | BTC/USD | vente | jour | -1
+TRADE: 14 | 09/06 | EUR/USD | achat | soir | 3
+TRADE: 15 | 11/06 | EUR/USD | vente | jour | 0.5
+TRADE: 16 | 12/06 | EUR/USD | vente | jour | -1
+TRADE: 17 | 14/06 | EUR/USD | achat | soir | -1
+TRADE: 18 | 16/06 | BTC/USD | achat | jour | -0.5
+TRADE: 19 | 18/06 | EUR/USD | vente | jour | -0.5
+TRADE: 20 | 21/06 | EUR/USD | vente | jour | -0.5
+TRADE: 21 | 23/06 | EUR/USD | vente | jour | -1
+TRADE: 22 | 24/06 | EUR/USD | vente | jour | -1
+TRADE: 23 | 27/06 | BTC/USD | achat | soir | 3
+TRADE: 24 | 29/06 | EUR/USD | achat | jour | -1
+TRADE: 25 | 01/07 | BTC/USD | achat | soir | 3
+TRADE: 26 | 03/07 | BTC/USD | vente | jour | -0.5
+TRADE: 27 | 06/07 | BTC/USD | achat | jour | 3
+TRADE: 28 | 07/07 | EUR/USD | vente | jour | -1
+TRADE: 29 | 08/07 | BTC/USD | vente | jour | 1.5
+TRADE: 30 | 09/07 | BTC/USD | achat | jour | -1
+TRADE: 31 | 11/07 | BTC/USD | vente | soir | -1
+TRADE: 32 | 13/07 | EUR/USD | vente | soir | -1
+TRADE: 33 | 14/07 | BTC/USD | vente | jour | 0.5
+TRADE: 34 | 15/07 | EUR/USD | achat | jour | 3
+TRADE: 35 | 17/07 | EUR/USD | vente | jour | -1
+TRADE: 36 | 18/07 | EUR/USD | achat | soir | -1
+TRADE: 37 | 20/07 | BTC/USD | achat | soir | -1
+TRADE: 38 | 21/07 | EUR/USD | achat | jour | 0.5
+TRADE: 39 | 24/07 | EUR/USD | achat | jour | 3
+TRADE: 40 | 26/07 | EUR/USD | vente | jour | 3
+TRADE: 41 | 28/07 | EUR/USD | vente | jour | -1
+TRADE: 42 | 29/07 | EUR/USD | achat | jour | 3
+TRADE: 43 | 31/07 | BTC/USD | vente | jour | 3
+TRADE: 44 | 03/08 | EUR/USD | vente | jour | -1
+TRADE: 45 | 05/08 | BTC/USD | vente | jour | -1
+SEGMENT: sens | Sens de la position | achat | vente
+SEGMENT: actif | Actif | EUR/USD | BTC/USD
+SEGMENT: session | Session | soir | jour
+CONCLUSIONS: effet établi | hypothèse à tester | rien de concluant
+AVERTIR: 15
+REPONSE: * | 2,3 | Sur 45 trades et trois critères à ta disposition, « effet établi » est faux, quel que soit le chiffre — surtout s''il est beau : le meilleur de trois critères est le plus beau par construction. « Hypothèse à tester » et « rien de concluant » sont justes toutes les deux ; la seconde est la plus fréquente.
+LIBRE: Ta conclusion, en une phrase de 120 caractères au plus | 120
+
+EXF: Ce que l''exercice démontre
+Un écart se lit en erreurs-types avant de se lire en R. Sur soixante trades, 1,5 erreur-type s''écrit comme une hypothèse ; le critère le plus spectaculaire est celui qui repose sur le plus petit effectif ; et trois critères essayés sont trois occasions de trouver du hasard. Le journal d''un autre, même excellent (+0,74 R en moyenne sur 45 trades), ne dit pas davantage.', 5);
 insert into public.formation_chapitres (parcours, langue, module, numero, titre, corps, ordre) values
   ('intermediaire', 'fr', 2, '2.1', 'Une hypothèse, pas une intuition', 'HOOK:
 « Les ventes marchent moins bien » n''est pas testable. « Sur EUR/USD en H1, mes ventes ont un R moyen inférieur d''au moins 0,3 R à mes achats » l''est. Trois précisions séparent les deux formulations.
@@ -1814,21 +1999,60 @@ insert into public.formation_chapitres (parcours, langue, module, numero, titre,
   ('experimente', 'fr', 1, 'EX', 'Le même trade, deux prix', 'EXF: Compétence évaluée
 Objectifs 25 et 26 : mesurer l''écart entre prix demandé et prix obtenu et l''exprimer en R ; recalculer l''espérance d''un système en y intégrant ce coût, et conclure.
 
-EXF: Consigne
-**Étape A.** Douze décisions te sont présentées et exécutées en simulation parfaite. Relève le R moyen du relevé.
-**Étape B.** Les douze mêmes décisions sont rejouées, à l''identique, avec une exécution dégradée. Pour chacune, relève l''écart entre prix demandé et prix obtenu, à l''entrée puis à la sortie, et convertis-le en R.
-**Étape C.** Calcule l''espérance nette, compare-la au critère d''abandon fourni, et choisis ta conclusion parmi trois formulations imposées.
+EXO: execution | Étape A — la simulation parfaite
+CONSIGNE: Douze décisions te sont présentées, exécutées par une simulation parfaite : le prix obtenu est le prix demandé. Les prix sont ceux d''EUR/USD, avec un stop à 20 pips, donc 1 pip = 0,05 R. Relève le R moyen du relevé.
+ETAT: parfaite
+PIP: 0.0001 | 20
+FIXE: Stop | 20 pips | 1 pip = 0,05 R
+PRIX: 1 | long | 1.0850 | 1.0851 | 1.0830 | 1.0828
+PRIX: 2 | short | 1.0871 | 1.0871 | 1.0823 | 1.0823
+PRIX: 3 | long | 1.0843 | 1.0842 | 1.0823 | 1.0820
+PRIX: 4 | short | 1.0902 | 1.0902 | 1.0922 | 1.0924
+PRIX: 5 | long | 1.0866 | 1.0867 | 1.0926 | 1.0926
+PRIX: 6 | long | 1.0838 | 1.0838 | 1.0818 | 1.0816
+PRIX: 7 | short | 1.0889 | 1.0888 | 1.0857 | 1.0858
+PRIX: 8 | short | 1.0857 | 1.0858 | 1.0877 | 1.0879
+PRIX: 9 | long | 1.0831 | 1.0831 | 1.0811 | 1.0794
+PRIX: 10 | long | 1.0846 | 1.0847 | 1.0864 | 1.0864
+PRIX: 11 | short | 1.0894 | 1.0894 | 1.0869 | 1.0869
+PRIX: 12 | long | 1.0862 | 1.0861 | 1.0842 | 1.0839
+CHAMP: R moyen du relevé | 0.18 | 0.02 | R | +2,15 R sur douze décisions, soit +0,18 R par trade. C''est ce que la simulation parfaite a facturé : rien.
 
-EXF: Ce que la plateforme doit fournir
-- Un moteur d''exécution dégradée paramétrable, **asymétrique** entre l''entrée et la sortie au stop, tirant les écarts dans une distribution à queue épaisse : au moins l''un des douze trades doit porter un écart très supérieur aux onze autres.
-- Deux colonnes affichées en permanence, **prix demandé** et **prix obtenu**, et une troisième calculée automatiquement en R.
-- Un champ de saisie pour l''écart moyen en R, tolérance ±0,02 R, et un second pour l''espérance nette.
-- Étape C : trois conclusions sélectionnables — « passe le critère », « ne passe pas le critère », « ne conclut rien » — l''erreur-type étant affichée à côté.
-- **Repli** si l''exécution dégradée n''est pas disponible : deux relevés pré-calculés présentés côte à côte, la soustraction restant à la charge de l''utilisateur. L''énoncé doit alors dire explicitement que l''écart est lu et non vécu, et que c''est une perte pédagogique.
+EXO: execution | Étape B — les mêmes douze décisions, exécutées
+CONSIGNE: Les douze mêmes décisions sont rejouées à l''identique, avec une exécution dégradée. Elle t''est donnée ici sous forme de relevé précalculé : l''écart est lu, pas vécu, et c''est une perte pédagogique que les vingt-cinq trades du chapitre 1.2 compensent. Chaque ligne montre le prix demandé, le prix obtenu, et l''écart converti en R. Relève l''écart moyen, puis dis ce que tu fais du trade le plus coûteux.
+ETAT: degradee
+PIP: 0.0001 | 20
+FIXE: Stop | 20 pips | 1 pip = 0,05 R
+PRIX: 1 | long | 1.0850 | 1.0851 | 1.0830 | 1.0828
+PRIX: 2 | short | 1.0871 | 1.0871 | 1.0823 | 1.0823
+PRIX: 3 | long | 1.0843 | 1.0842 | 1.0823 | 1.0820
+PRIX: 4 | short | 1.0902 | 1.0902 | 1.0922 | 1.0924
+PRIX: 5 | long | 1.0866 | 1.0867 | 1.0926 | 1.0926
+PRIX: 6 | long | 1.0838 | 1.0838 | 1.0818 | 1.0816
+PRIX: 7 | short | 1.0889 | 1.0888 | 1.0857 | 1.0858
+PRIX: 8 | short | 1.0857 | 1.0858 | 1.0877 | 1.0879
+PRIX: 9 | long | 1.0831 | 1.0831 | 1.0811 | 1.0794
+PRIX: 10 | long | 1.0846 | 1.0847 | 1.0864 | 1.0864
+PRIX: 11 | short | 1.0894 | 1.0894 | 1.0869 | 1.0869
+PRIX: 12 | long | 1.0862 | 1.0861 | 1.0842 | 1.0839
+CHAMP: Écart moyen d''exécution, entrée et sortie confondues | 0.14 | 0.02 | R | Écart total de 1,65 R sur douze trades, soit 0,14 R par trade — le même ordre de grandeur que le relevé du chapitre 1.2.
+QCM: Le trade n° 9 porte un écart de 17 pips, très supérieur aux onze autres. Que fais-tu de cette ligne ?
+- Je la retire : c''est une anomalie, elle fausse la moyenne. | Geste naturel, et faux. Cet écart a réellement été subi : l''écarter revient à mesurer ton exécution en excluant les moments où elle est mauvaise. Ce seul trade porte 52 % du coût total.
+- > Je la garde : c''est un coût réellement subi, et il entre dans la moyenne. | Oui. La moyenne entre dans l''espérance. Sans ce trade, le coût moyen tomberait à 0,07 R par trade, et l''espérance nette serait fausse dans le sens flatteur.
+- Je la garde, mais je prends la médiane comme écart moyen. | La médiane vaut ici 0,10 R : une image confortable et fausse. C''est la moyenne qui entre dans l''espérance ; la médiane dit seulement à quoi ressemble un jour ordinaire.
 
-EXF: Correction commentée
-**Étape B.** Le piège est le trade à écart extrême. Beaucoup d''utilisateurs le traitent comme une anomalie et le retirent du calcul — geste naturel, et faux : c''est un coût réellement subi, et l''écarter revient à mesurer son exécution en excluant les moments où elle est mauvaise. Le relevé est construit pour que ce seul trade porte environ la moitié du coût total.
-**Étape C.** La bonne réponse est **« ne conclut rien »**. L''espérance nette calculée est positive, mais inférieure à son erreur-type. « Passe le critère » est tentant parce que le nombre est du bon côté ; « ne passe pas » l''est tout autant chez les lecteurs prudents. Les deux commettent la même faute — conclure sur un chiffre plus petit que son incertitude — et le module 1 de l''Intermédiaire l''interdit depuis 100 trades.', 5);
+EXO: questions | Étape C — l''espérance nette
+CONSIGNE: Calcule l''espérance nette avec les deux relevés des étapes A et B, compare-la au critère d''abandon, puis choisis ta conclusion. L''erreur-type est affichée à côté du critère.
+FIXE: Critère d''abandon | +0,10 R | écrit sur la nette, chapitre 1.4
+FIXE: Erreur-type de la nette | 0,47 R | écart-type 1,64 R ÷ √12
+CHAMP: Espérance nette | 0.04 | 0.02 | R | 0,18 − 0,14 = +0,04 R : sous le critère de +0,10 R.
+QCM: Que conclus-tu ?
+- Passe le critère. | Le chiffre est positif, et c''est ce qui tente. Mais face au critère de +0,10 R, +0,04 R est dessous, et surtout il ne se distingue pas de zéro.
+- Ne passe pas le critère. | Tentant, surtout chez les lecteurs prudents : +0,04 R est bien sous +0,10 R. Mais l''erreur-type vaut 0,47 R, soit près de douze fois le chiffre. Les deux réponses commettent la même faute : conclure sur un chiffre plus petit que son incertitude.
+- > Ne conclut rien. | L''espérance nette est positive, mais inférieure à son erreur-type : 0,04 R contre 0,47 R. Le module 1 de l''Intermédiaire interdit de conclure dans ce cas : c''est « je ne sais pas », le résultat le plus fréquent d''une analyse honnête.
+
+EXF: Ce que l''exercice démontre
+Un seul trade a porté 52 % du coût ; l''écarter aurait fait paraître l''exécution meilleure qu''elle n''est. Et la nette, correctement calculée, ne conclut rien : sur douze trades c''est l''issue attendue, pas un échec de l''exercice.', 5);
 insert into public.formation_chapitres (parcours, langue, module, numero, titre, corps, ordre) values
   ('experimente', 'fr', 2, '2.1', 'La première taille n''est pas la taille du système', 'HOOK:
 Ton document de système dit 1 %. Il a été rédigé par quelqu''un qui n''avait jamais payé un écart d''exécution de sa vie. Ce quelqu''un, c''est toi, il y a quelques mois.
@@ -1921,20 +2145,53 @@ insert into public.formation_chapitres (parcours, langue, module, numero, titre,
   ('experimente', 'fr', 2, 'EX', 'Le palier que tu écris', 'EXF: Compétence évaluée
 Objectif 27 : définir un palier de démarrage en taille réduite et écrire le critère de mesure — non de résultat — qui autorise sa réévaluation.
 
-EXF: Consigne
-**Étape A.** À partir de ton document de système, rédige ton palier : fraction, nombre de trades, grandeur mesurée, fin du palier.
-**Étape B.** Trois fractions te sont proposées avec ton seuil de drawdown. Dis lesquelles passent le test du pire cas, et pour celles qui échouent, donne le nombre de trades maximal qui les rendrait acceptables.
-**Étape C.** Trois relevés de fin de palier te sont présentés. Choisis pour chacun l''une des trois décisions, et justifie en citant la grandeur qui tranche.
+EXO: redaction | Étape A — ton palier, en quatre lignes
+CONSIGNE: Rédige ton palier à partir du document de système fourni. Quatre lignes, 120 caractères chacune : une ligne qui déborde est déjà une exception. La dernière refuse les mots de résultat, et le chapitre 2.2 dit pourquoi.
+DOC: Document de système — exemple fictif
+- **En-tête** — version 3, modifié le 2 mars, 142 trades depuis.
+- **Périmètre** — EUR/USD et BTC/USD. Structure en H4, entrée en H1.
+- **Entrée** — les deux derniers creux H4 montent, et le prix revient à moins de 10 pips d''une zone ayant produit au moins deux réactions.
+- **Invalidation** — sous le dernier creux H4. Stop entre 1 et 3 ATR.
+- **Gestion** — aucune intervention entre l''entrée et la sortie.
+- **Exposition** — 1 % du capital par trade, soit **1 R = 10 €** sur 1 000 €. Exposition cumulée maximale : 2 %.
+- **Critère d''abandon** — R moyen négatif sur 60 trades conformes consécutifs.
+- **Mesuré en simulation** — espérance +0,20 R, dispersion des résultats 1,2 R.
+EXEMPLE: Un palier d''exemple
+- **Fraction** — un quart du risque du système, soit 2,50 € par trade.
+- **Nombre de trades** — 25 trades conformes au minimum, environ huit semaines.
+- **Grandeur mesurée** — écart d''exécution à l''entrée et au stop, en R, relevés séparément.
+- **Fin du palier** — le 25e trade conforme est clos ; je recalcule l''espérance nette et je date le calcul.
+REDAC: Fraction du risque du système | 120
+REDAC: Nombre de trades | 120
+REDAC: Grandeur mesurée | 120
+REDAC: Ce qui met fin au palier | 120
+REFUS: si ça marche | ça marche | si ça fonctionne | ça fonctionne | à l''aise | si je gagne | gagn* | gain* | rentab* | profit* | bénéfic* | confian* | je le sens | je me sens | serein* | positif | positive
+POURQUOI: ce mot décrit un résultat ou un ressenti. Vingt-cinq trades ne disent rien du résultat — il en faudrait 1 600 — et un ressenti change avec la semaine. La fin d''un palier est un fait qu''un tiers constate sans t''interroger : un nombre de trades atteint, une mesure obtenue.
 
-EXF: Ce que la plateforme doit fournir
-- Étape A : un formulaire à quatre champs, **120 caractères maximum** chacun, avec le document de système de l''utilisateur affiché en permanence à côté. Le champ « fin du palier » refuse toute saisie contenant un mot de résultat — « si ça marche », « si je suis à l''aise », « si je gagne » — et affiche pourquoi.
-- Étape B : trois fractions, le seuil de drawdown repris du profil, et un calculateur de pire cas visible mais **non pré-rempli**.
-- Étape C : trois relevés affichant espérance brute, coût d''exécution, nombre de trades et erreur-type calculée, avec trois décisions sélectionnables — « retour en simulation », « rien ne se conclut », « la mesure ne s''y oppose pas ».
-- Si le document de système de l''utilisateur existe, l''étape A pré-remplit le risque de référence. **Repli** : champs vides et un palier d''exemple consultable en permanence, avec un document de système fictif complet.
+EXO: questions | Étape B — le test du pire cas
+CONSIGNE: Trois fractions du risque de ton système, pour un palier de 25 trades. Le pire cas — les 25 trades perdants — doit rester sous ton seuil d''arrêt. Le calculateur fait l''arithmétique ; la décision reste la tienne.
+FIXE: Capital | 1 000 €
+FIXE: Risque du système | 1 R = 10 €
+FIXE: Seuil d''arrêt | 10 % du capital | règle 7 du Débutant
+FIXE: Fractions proposées | 25 % · 35 % · 45 % de 1 R
+CALCUL: pirecas
+QCM: Lesquelles passent le test du pire cas sur 25 trades ?
+- Les trois : aucune ne dépasse 4,50 € par trade. | Le montant par trade est modeste, et c''est exactement le raisonnement inversé du chapitre 2.2 : le test ne porte pas sur ce qui semble supportable, il porte sur un seuil déjà écrit. À 45 %, 25 pertes coûtent 112,50 €, soit 11,25 % du capital.
+- > 25 % et 35 % seulement. | 62,50 € et 87,50 €, soit 6,25 % et 8,75 % du capital : sous les 10 %. À 45 %, le pire cas atteint 112,50 €, soit 11,25 % — la fraction échoue de peu, et c''est ce « de peu » qui la fait valider.
+- 25 % seulement. | À 35 %, le pire cas vaut 25 × 3,50 = 87,50 €, soit 8,75 % : sous le seuil. Une fraction qui passe le test n''a pas à être plus prudente que lui.
+- Aucune : un palier ne devrait rien risquer. | Un palier qui ne risque rien ne mesure rien : l''écart d''exécution n''existe qu''en argent réel. La fraction doit passer le test, pas l''éviter.
+CHAMP: Pour la fraction qui échoue, nombre de trades maximal qui la rendrait acceptable | 22 | 0 | trades | 22 × 4,50 € = 99 €, soit 9,9 % : sous le seuil. À 23 trades, 103,50 € le dépassent. C''est la partie de la question qui distingue une règle comprise d''une règle apprise : elle transforme un refus en palier praticable — au prix d''une mesure un peu moins précise que les 25 trades du chapitre 2.1.
 
-EXF: Correction commentée
-**Étape B.** La fraction la plus grande échoue, et beaucoup d''utilisateurs la valident quand même parce que le montant en euros reste modeste. C''est le raisonnement inversé du chapitre 2.2 : le test ne porte pas sur ce qui semble supportable, il porte sur un seuil déjà écrit. La seconde partie de la question — le nombre de trades qui rendrait la fraction acceptable — est celle qui distingue une règle comprise d''une règle apprise.
-**Étape C.** Le relevé B est celui qui piège. Son espérance nette est franchement positive et le lecteur veut conclure ; son erreur-type est deux fois plus grande que lui. Répondre « la mesure ne s''y oppose pas » sur le relevé B est l''erreur la plus fréquente de tout ce module, et c''est exactement l''erreur du chapitre 1.1 de l''Intermédiaire, commise un an plus tard sur un enjeu réel.', 10);
+EXO: releves | Étape C — trois relevés, trois décisions
+CONSIGNE: Pour chaque relevé, choisis une décision, puis la grandeur qui la tranche. L''erreur-type est calculée pour toi, à partir de la dispersion de 1,2 R de ton système. L''espérance nette, c''est à toi de la voir.
+DECISIONS: Retour en simulation | Rien ne se conclut | La mesure ne s''y oppose pas
+GRANDEURS: L''espérance brute | Le coût d''exécution | L''erreur-type | Le nombre de trades
+RELEVE: Relevé A | 0.12 | 0.17 | 25 | 1.2 | 1 | 2 | Le coût d''exécution, 0,17 R, dépasse à lui seul l''espérance brute : nette −0,05 R. Le système perd une fois exécuté. Pas besoin de l''erreur-type ici : c''est le passage en réel qui doit être prouvé, pas le retour. Le palier a fait exactement son travail.
+RELEVE: Relevé B | 0.20 | 0.08 | 25 | 1.2 | 2 | 3,4 | Nette +0,12 R, et tu veux conclure. Mais l''erreur-type vaut 0,24 R : deux fois le chiffre qu''elle encadre, parce que 25 trades ne mesurent pas une espérance. Répondre « la mesure ne s''y oppose pas » ici est l''erreur la plus fréquente du module — celle du chapitre 1.1 de l''Intermédiaire, commise un an plus tard sur un enjeu réel.
+RELEVE: Relevé C | 0.20 | 0.08 | 400 | 1.2 | 3 | 3,4 | La même nette, +0,12 R, mais sur 400 trades : l''erreur-type tombe à 0,06 R, la moitié du chiffre. Le signe est établi. La mesure ne s''y oppose pas — elle ne te le conseille pas non plus, et elle ne dit rien de ce que tu peux te permettre de perdre.
+
+EXF: Ce que l''exercice démontre
+Le palier ne sert qu''à une chose, et elle est technique : mesurer ce que te coûte l''exécution. Il se valide par un seuil déjà écrit, pas par un montant qui paraît supportable, et il se termine par un fait, pas par un ressenti. Sur trois relevés, deux disent « pas maintenant » : c''est la proportion normale, pas un échec.', 10);
 insert into public.formation_chapitres (parcours, langue, module, numero, titre, corps, ordre) values
   ('experimente', 'fr', 3, '3.1', 'Ce que 1 R devient quand c''est de l''argent', 'HOOK:
 Dix euros ne sont rien. Sauf que ce ne sont plus dix euros : c''est la première preuve datée que ta méthode peut te coûter quelque chose, et elle porte ton nom.
@@ -2335,21 +2592,30 @@ insert into public.formation_chapitres (parcours, langue, module, numero, titre,
   ('experimente', 'fr', 5, 'EX', 'Le système que tu arrêtes', 'EXF: Compétence évaluée
 Objectifs 32 et 33 : distinguer une série défavorable d''une dégradation au moyen d''un test écrit avant l''observation ; écrire et dater un critère d''arrêt de système, distinct du critère d''abandon.
 
-EXF: Consigne
-**Étape A.** Deux séquences de 60 trades te sont présentées, sans étiquette. L''une provient d''un système sain traversant une série défavorable, l''autre d''un système dont l''espérance a réellement chuté. Dis laquelle est laquelle.
-**Étape B.** Rédige ton critère d''arrêt : grandeur, seuil, fenêtre, action. Le calculateur affiche le taux de fausse alarme de ce que tu écris, en direct.
-**Étape C.** Ton propre relevé — ou celui fourni en repli — est passé au critère que tu viens d''écrire, sur fenêtre glissante puis sur fenêtres disjointes. Compare les deux réponses.
+EXO: sequences | Étape A — deux systèmes, lequel est sain ?
+CONSIGNE: Deux séquences de 60 trades, sans étiquette. L''une provient d''un système sain qui traverse une série défavorable ; l''autre, d''un système dont l''espérance a réellement chuté. Dis laquelle est laquelle — ou dis que tu ne peux pas le savoir.
+SEQ: Système 1 | -1 | 1.2 | -1 | -1 | 2.9 | 1.6 | -1 | -1 | -0.5 | 0.9 | 1.4 | 0.9 | -1 | -0.4 | 1.5 | -1 | -0.8 | 1.1 | 1.9 | -0.1 | -1 | -1 | 2.9 | 1 | -0.4 | 2.5 | -1 | 0.1 | -1 | 1.6 | 0.9 | -1 | -0.6 | -1 | -1 | -1 | -1 | -1 | 0.6 | -1 | -1 | -1 | 0.5 | -0.3 | 1.1 | -1 | 1.8 | -1 | 0.9 | 1.3 | 0.9 | -1 | 0.2 | -0.4 | 0.6 | 1.1 | -1 | -0.3 | -1 | -1
+SEQ: Système 2 | -1 | 1.3 | -0.7 | 0.9 | 1.9 | -1 | -1 | 0.7 | -0.4 | -0.5 | 1.4 | -1 | -0.9 | -1 | 0.3 | 0.9 | -0.9 | -1 | 0.5 | -1 | 0 | -1 | -1 | -0.8 | 3.2 | -1 | -1 | -0.9 | -1 | 0.3 | -1 | 2 | 1.2 | 3.1 | -1 | 1.6 | -0.9 | -0.5 | 0.5 | -1 | -1 | 1.3 | -1 | -1 | 1.4 | 1.5 | -1 | 0 | -1 | -0.3 | 1.1 | -0.7 | 0.9 | 0 | -1 | -1 | 2.9 | 2.4 | 1.1 | -1
+SAIN: 2
+REVELE: Le système 2 est le sain (espérance +0,20 R) ; le système 1 s''est dégradé (−0,10 R). Sur 60 trades, leurs moyennes observées sont +0,03 R et +0,03 R, leurs pires pertes cumulées 9,0 R et 9,1 R : indiscernables. Il en faudrait environ 640 (chapitre 5.1). Celui qui a tranché a tranché sur autre chose que les données — le plus souvent la forme de la courbe, que le module 1 de l''Intermédiaire apprenait déjà à ne pas lire.
 
-EXF: Ce que la plateforme doit fournir
-- Deux séquences de 60 trades générées avec des espérances réellement différentes, affichées en courbe de capital et en relevé. Aucune étiquette, aucun indice, et un bouton « je ne peux pas savoir ».
-- Étape B : quatre champs, plus un calculateur de taux de fausse alarme qui prend l''écart-type du système de l''utilisateur et se met à jour à chaque frappe. Le champ « fenêtre » propose glissante ou disjointe, sans valeur par défaut.
-- Étape C : les statistiques réelles de l''utilisateur — R moyen net, écart-type, nombre de trades sur la version en cours. **Repli** si elles sont absentes ou portent sur moins de 100 trades : un relevé fourni de 240 trades, présenté comme celui d''un autre utilisateur, et l''exercice se déroule à l''identique.
-- Un export du critère rédigé, daté, directement ajoutable au document de système de l''Intermédiaire.
+EXO: critere | Étapes B et C — ton critère, puis ton relevé
+CONSIGNE: Écris ton critère d''arrêt : un seuil, une fenêtre, une action. Il surveille le R moyen sur la fenêtre. Le calculateur affiche le taux de fausse alarme de ce que tu écris — la probabilité qu''un système sain, celui du document de l''étape A (+0,20 R, dispersion 1,2 R), déclenche ton critère au moins une fois sur 240 trades. Le champ « fenêtre » propose glissante ou disjointe, sans valeur par défaut. Une fois le critère écrit et daté, il est passé sur un relevé de 240 trades — celui d''un autre utilisateur, la plateforme ne conservant pas tes statistiques — sur fenêtre glissante, puis sur fenêtres disjointes.
+FIXE: Système sain | +0,20 R | dispersion 1,2 R par trade
+MU: 0.2
+SIGMA: 1.2
+HORIZON: 240
+ACTIONS: Je repasse en simulation | Je réduis la taille de moitié | Je suspends 20 trades et je recalcule
+SERIE: -0.3 | -0.7 | 1.1 | 1.9 | -1 | 3.1 | 0.7 | -1 | -1 | 1.5 | -1 | -1 | -0.9 | 1.8 | -1 | 0.6 | -1 | 1 | 0.5 | 0.7 | -0.9 | 2.3 | -1 | -1 | -0.5 | -1 | 1.2 | 0.9 | -0.4 | -0.4 | 1.8 | -1 | -0.3 | 0.3 | 0.3 | 0.2 | 0 | 1.2 | 1 | 1.5 | 0.8 | -1 | -1 | -1 | -0.4 | -0.1 | 0.7 | 0.4 | -1 | 1.4 | 0.8 | -0.4 | -1 | 0.1 | -1 | 0.2 | 1.1 | 2.7 | 0.8 | -0.8 | -0.3 | 1.8 | -1 | 1.1 | 1.3 | 0.6 | 0.6 | -1 | 2.6 | 1 | -0.2 | -0.8 | -0.7 | -1 | 0.8 | 3.2 | 1.9 | -1 | -1 | 2.4 | -1 | -1 | 0.7 | 0.3 | -0.6 | 0 | 0.8 | -1 | 0.7 | 2 | -1 | -0.5 | 2.6 | 2.6 | 2.5 | -1 | 0.4 | -0.4 | -1 | -1 | -1 | -1 | -0.8 | -1 | -1 | -0.8 | -1 | -1 | 0.2 | 0.1 | -1 | 1.8 | -0.8 | 2 | -0.9 | -1 | -1 | 1.4 | 1.1 | 0.1 | -1 | -0.2 | -0.1 | -1 | 1.1 | -1 | -1 | -0.8 | -1 | -1 | -1 | -1 | -1 | -1 | -1 | -1 | -1 | -1 | 0 | -1 | -1 | -1 | 0.7 | -1 | -1 | -1 | -1 | -0.6 | -1 | 0.5 | 2.3 | -0.4 | 0.1 | 1 | 0.2 | -1 | -0.6 | 0.5 | -0.6 | 1.1 | 1.8 | -1 | 2.3 | -1 | -1 | 1.3 | -0.6 | -1 | -0.3 | -1 | 0.3 | -0.3 | 0.8 | 2.8 | -1 | 2.2 | 1.5 | 1.8 | 3.1 | 2.2 | -1 | 3.3 | 0.2 | 1.1 | -0.3 | 0.9 | -1 | -0.7 | -0.9 | 0.3 | -0.6 | 1.8 | 0.1 | -0.7 | 0.2 | 1.7 | 0.6 | 0.5 | -1 | -0.9 | -1 | -1 | -0.9 | -1 | 1.3 | -1 | 3.7 | 0.8 | 0.7 | 0.2 | -0.3 | -0.7 | -0.9 | 3.7 | 0.5 | -1 | 0.3 | -0.6 | 0.9 | 3.3 | 0.2 | -0.1 | 0.8 | -1 | -0.2 | 1.7 | 0.6 | 0 | 2 | 1.6 | 1.7 | 0.9 | -0.5 | 0.4 | -0.4 | -1 | 0.6 | 0.3 | -0.4 | -1
+POURQUOI: Le seuil spontanément écrit est presque toujours trop haut, et le calculateur affiche alors un taux de fausse alarme supérieur à 25 %. La correction ne dit pas quel seuil écrire : elle demande de le baisser jusqu''à ce que le taux soit acceptable pour toi, et de noter la valeur retenue. Ta tolérance est le paramètre libre, pas la statistique.
+REVELE: Les deux fenêtres ont donné des réponses différentes sur le même relevé, ce qui est le cas pour la grande majorité des critères. C''est déstabilisant : une part de ta décision d''arrêt tient à la fréquence à laquelle tu regardes, et non à ce que fait ton système. Choisir la fenêtre disjointe n''est pas une astuce pour arrêter moins souvent : c''est refuser que la fréquence d''observation entre dans la décision.
+QCM: Que montre la différence entre les deux réponses ?
+- La fenêtre glissante est plus précise, puisqu''elle regarde plus souvent. | Elle regarde plus souvent, donc elle trouve plus souvent — y compris des séries défavorables qu''un système sain produit tout seul. Plus d''alarmes n''est pas plus de précision : ton taux de fausse alarme a monté avec elle.
+- > Une part de ma décision d''arrêt tient à la fréquence à laquelle je regarde, et non à ce que fait mon système. | Exactement. C''est pourquoi la fenêtre disjointe n''est pas une astuce pour arrêter moins souvent : elle refuse que la fréquence d''observation entre dans la décision.
+- Mon critère est mal écrit : je change le seuil jusqu''à ce que les deux se rejoignent. | Changer le seuil jusqu''à obtenir l''accord, c''est ajuster le critère au relevé — le surapprentissage du chapitre 2.4 de l''Intermédiaire. Les deux fenêtres divergent parce qu''elles ne posent pas la même question, pas parce que ton seuil est faux.
 
-EXF: Correction commentée
-**Étape A.** La bonne réponse est **« je ne peux pas savoir »**, et c''est le seul exercice de tout le parcours dont la bonne réponse est un refus de répondre. Les deux séquences sont construites pour être indiscernables sur 60 trades : le chapitre 5.1 a montré qu''il en faudrait environ 640. Un utilisateur qui tranche a nécessairement tranché sur autre chose que les données — le plus souvent sur la forme de la courbe, qui est exactement ce que le module 1 de l''Intermédiaire lui apprenait déjà à ne pas lire.
-**Étape B.** Le seuil spontanément écrit est presque toujours trop haut, et le calculateur affiche alors un taux de fausse alarme supérieur à 25 %. La correction ne dit pas quel seuil écrire : elle demande de le baisser jusqu''à ce que le taux soit acceptable **pour toi**, et de noter la valeur retenue. C''est ta tolérance qui est le paramètre libre, pas la statistique.
-**Étape C.** Les deux fenêtres donnent des réponses différentes sur le même relevé dans une majorité des cas. C''est le résultat attendu et il est déstabilisant : il montre qu''une part de ta décision d''arrêt tient à la fréquence à laquelle tu regardes, et non à ce que fait ton système. Choisir la fenêtre disjointe n''est pas une astuce pour arrêter moins souvent — c''est refuser que la fréquence d''observation entre dans la décision.', 26);
+EXF: Ce que l''exercice démontre
+Le seul exercice du parcours dont la bonne réponse est un refus de répondre : sur 60 trades, deux systèmes de santé opposée se ressemblent. Le critère d''arrêt s''écrit donc avant, avec un taux de fausse alarme connu, et sur des fenêtres qui ne dépendent pas de la fréquence à laquelle tu regardes.', 26);
 insert into public.formation_chapitres (parcours, langue, module, numero, titre, corps, ordre) values
   ('experimente', 'fr', 6, '6.1', 'Le courtier : ce que tu peux vérifier toi-même', 'HOOK:
 Aucun nom ne figure dans ce chapitre, et ce n''est pas une précaution juridique. C''est que le bon critère n''a jamais été l''identité du prestataire : c''est ce que tu peux vérifier de lui sans le croire sur parole.
@@ -2489,22 +2755,84 @@ insert into public.formation_chapitres (parcours, langue, module, numero, titre,
   ('experimente', 'fr', 6, 'EX', 'Ta décision, datée', 'EXF: Compétence évaluée
 Objectifs 34, 35 et 36 : énumérer les critères de choix vérifiables d''un prestataire ; constituer une tenue de registre et les questions à poser à un professionnel ; formuler une décision datée et argumentée sur des mesures.
 
-EXF: Consigne
-**Étape A.** Trois fiches de prestataires anonymisées te sont présentées. Pour chacune, dis lesquelles des sept vérifications du chapitre 6.1 sont possibles avec les éléments fournis, et lesquelles ne le sont pas.
-**Étape B.** Un export brut de relevé t''est donné. Constitue le registre à sept champs, puis dresse la liste des questions que ce registre permet de poser à un professionnel.
-**Étape C.** Rédige ta décision en cinq lignes, à partir de tes propres mesures, et date-la.
+EXO: fiches | Étape A — trois fiches, sept vérifications
+CONSIGNE: Trois fiches de prestataires, entièrement fictives : sans nom, sans logo, sans lien. Pour chacune, coche les vérifications du chapitre 6.1 que les éléments fournis permettent de mener — oui ou non, comme le chapitre le demande. Une mention floue ne permet pas la vérification.
+VERIF: Agrément : régulateur et numéro
+VERIF: Ségrégation des fonds : document et formulation
+VERIF: Solde négatif : contractuel ou réglementaire, et statut
+VERIF: Avertissement standardisé : pourcentage publié
+VERIF: Politique d''exécution : publiée, et ce qu''elle dit des stops
+VERIF: Frais de report : où, sous quelle forme, avec quel préavis
+VERIF: Historique : durée et export après clôture
+FICHE: Fiche 1 | 1011010 | La fiche la plus attrayante — spread le plus serré, présentation la plus soignée — est celle où la politique d''exécution est absente, où la ségrégation reste une promesse sans document, et où la durée de l''historique n''est pas dite. La classer première, c''est refaire sur un écran d''exercice l''erreur du chapitre 6.1 : choisir sur le spread affiché.
+- Spread moyen annoncé sur EUR/USD : 0,2 pip.
+- Régulateur : autorité nationale du pays d''établissement, numéro d''agrément 4471.
+- Fonds des clients « protégés », sans autre précision.
+- Protection contre le solde négatif : contractuelle (article 12.3 du contrat), clients particuliers.
+- Comptes de clients particuliers perdants : 74 %, chiffre publié par le prestataire.
+- Frais de report : barème sur la page tarifaire, modifiable avec un préavis de 30 jours.
+- Historique de compte consultable en ligne.
+FICHE: Fiche 2 | 0100111 | Sobre et plus documentée que la première, elle reste incomplète : un agrément sans numéro ne se vérifie pas chez le régulateur, et l''avertissement standardisé est absent.
+- Agréé par un régulateur européen.
+- Conditions générales, article 7 : « les fonds des clients sont détenus sur des comptes distincts de ceux du prestataire ».
+- Protection du solde négatif « au sens de la réglementation applicable ».
+- Politique d''exécution publiée (version 4) : les ordres stop sont exécutés au premier prix disponible en cas de saut de cotation.
+- Frais de report : grille publiée dans les conditions tarifaires, préavis de modification de 60 jours.
+- Relevés consultables cinq ans après la clôture d''une position, export CSV disponible.
+FICHE: Fiche 3 | 1001001 | L''agrément, l''avertissement et l''historique se vérifient. Une politique d''exécution « sur demande » n''est pas une politique publiée, et une grille de frais sans préavis ne permet pas la sixième vérification.
+- Régulateur : autorité nationale du pays d''établissement, numéro d''agrément 2208.
+- Comptes de clients particuliers perdants : 68 %, chiffre publié par le prestataire.
+- Politique d''exécution disponible sur demande auprès du service client.
+- Frais de report : voir la grille tarifaire.
+- Historique : relevés consultables et exportables pendant 12 mois après la clôture.
+BILAN: Aucune des trois fiches ne permet les sept vérifications, et c''est le résultat attendu. La fiche la plus attrayante est aussi celle où la politique d''exécution est absente : les lecteurs qui la classent première ont refait, sur un écran d''exercice, exactement l''erreur du chapitre 6.1.
 
-EXF: Ce que la plateforme doit fournir
-- Trois fiches **entièrement fictives**, sans nom, sans logo, sans lien : uniquement les éléments documentaires listés au chapitre 6.1, dont certains volontairement absents. Aucune fiche ne doit être « la bonne ».
-- Étape B : un export brut réaliste — lignes en désordre, colonnes surnuméraires, frais dans une colonne séparée — et une grille à sept champs à remplir par glisser-déposer des colonnes.
-- Étape C : un formulaire à cinq lignes, pré-rempli avec les mesures réelles de l''utilisateur issues des exercices 1, 2 et 5, et un bouton d''export daté vers son document de système.
-- **Repli** si les mesures de l''utilisateur sont indisponibles : les trois jeux de mesures des relevés A, B et C du chapitre 2.4, l''utilisateur choisissant celui qu''il traite. La décision produite est alors marquée « exercice » et n''est pas versée au document de système.
-- Aucun écran de ce parcours ne doit proposer de lien, de bouton ou de suggestion menant à l''ouverture d''un compte réel. Cette interdiction est un élément de conception, pas une préférence.
+EXO: registre | Étape B — l''export brut, en sept champs
+CONSIGNE: Voici un export brut de relevé : colonnes dans le désordre, colonnes en trop, frais dans des colonnes séparées du résultat. Place chaque colonne dans le champ du registre du chapitre 6.3 auquel elle appartient — glisse-la, ou clique la colonne puis le champ. Les colonnes inutiles restent dehors. Puis écris les questions que ce registre te permet de poser à un professionnel.
+CHAMPREG: Date et heure d''ouverture, date et heure de clôture | Open time, Close time
+CHAMPREG: Actif et sens | Symbol, Type
+CHAMPREG: Taille de la position | Volume
+CHAMPREG: Prix d''ouverture obtenu | Open price
+CHAMPREG: Prix de clôture obtenu | Close price
+CHAMPREG: Frais : spread, commissions, frais de report | Spread, Commission, Swap
+CHAMPREG: Résultat, dans la devise du compte | Profit
+POURQUOI: Un registre qui laisse de côté les colonnes de frais paraît complet et ne l''est pas : c''est la seule qui manquera quand quelqu''un demandera un chiffre net.
+REGQ: Les questions que ce registre te permet de poser à un professionnel
+REVELE: Les questions ne sont pas notées : leur existence suffit. Un registre exhaustif, factuel et exportable permet de poser une question précise, avec un chiffre, au lieu d''en poser une vague.
+COLONNE: Ticket | 100342 | 100338 | 100345
+COLONNE: Close price | 1.0838 | 1.0911 | 1.0872
+COLONNE: Commission | -0.70 | -0.70 | -0.70
+COLONNE: Volume | 0.05 | 0.05 | 0.04
+COLONNE: Open time | 2026.03.04 09:12 | 2026.03.03 14:40 | 2026.03.05 08:05
+COLONNE: S/L | 1.0830 | 1.0925 | 1.0850
+COLONNE: Profit | -10.00 | 13.50 | 9.80
+COLONNE: Symbol | EURUSD | EURUSD | EURUSD
+COLONNE: Swap | -0.12 | 0.00 | -0.08
+COLONNE: Close time | 2026.03.04 13:55 | 2026.03.04 09:30 | 2026.03.05 16:20
+COLONNE: T/P | 1.0890 | 1.0885 | 1.0905
+COLONNE: Type | buy | sell | buy
+COLONNE: Spread | 0.2 | 0.3 | 0.2
+COLONNE: Open price | 1.0850 | 1.0891 | 1.0841
+COLONNE: Comment |  | manual close |
 
-EXF: Correction commentée
-**Étape A.** Aucune des trois fiches ne permet les sept vérifications, et c''est le résultat attendu. La fiche la plus attrayante — spread le plus serré, présentation la plus soignée — est aussi celle où la politique d''exécution est absente. Les utilisateurs qui la classent première ont refait, sur un écran d''exercice, exactement l''erreur du chapitre 6.1.
-**Étape B.** Le piège est la colonne des frais, séparée du résultat dans l''export brut. Un registre qui la laisse de côté paraît complet et ne l''est pas : c''est la seule colonne qui manquera au moment où quelqu''un demandera un chiffre net. Les questions au professionnel, elles, ne sont pas notées — leur existence suffit.
-**Étape C.** Il n''y a pas de bonne décision, et la correction ne juge pas celle qui est prise. Elle vérifie une seule chose : que la ligne 5 nomme un fait mesurable qui la ferait revoir. « Je reverrai quand je serai plus à l''aise » est refusé, pour la raison exacte du chapitre 3.3 — une condition qu''on ne peut pas constater de l''extérieur sera constatée favorablement dès qu''on en aura envie.', 32);
+EXO: decision | Étape C — ta décision, en cinq lignes
+CONSIGNE: La plateforme ne conserve pas tes mesures des exercices 1, 2 et 5 : choisis l''un des trois jeux de mesures du chapitre 2.4. La décision que tu écris est donc un exercice ; elle est marquée comme telle et n''est pas versée à ton document de système. Les lignes 1 à 3 sont calculées ; remplis les lignes 4 et 5. La ligne 5 doit nommer un fait mesurable qui te la ferait revoir.
+FIXE: Critère d''abandon | +0,10 R | écrit sur la nette, chapitre 1.4
+MESURES: Relevé A | 0.12 | 0.17 | 25 | 1.2
+MESURES: Relevé B | 0.20 | 0.08 | 25 | 1.2
+MESURES: Relevé C | 0.20 | 0.08 | 400 | 1.2
+DECISIONS: Au-dessus du critère | En dessous du critère | Dans l''incertitude
+LIGNE: Espérance brute, et sur combien de trades
+LIGNE: Coût d''exécution, et sur combien de trades
+LIGNE: Espérance nette, et son erreur-type
+LIGNE: Ce que dit mon critère
+REDAC: Ma décision, et ce qui devrait changer pour que je la revoie | 160
+REFUS: à l''aise | quand je me sens | je me sens | prêt* | pret* | confian* | plus tard | un jour | le moment venu | bientôt | quand ça ira | je le sens
+POURQUOI: cette condition ne se constate pas de l''extérieur : elle sera constatée favorablement dès que tu en auras envie, c''est la raison du chapitre 3.3. Nomme un fait qu''un tiers peut vérifier : un nombre de trades, une valeur mesurée, une date.
+REVELE: Il n''y a pas de bonne décision, et la correction ne juge pas celle que tu as prise. Elle vérifie une seule chose : que la ligne 5 nomme un fait mesurable qui la ferait revoir.
+
+EXF: Ce que l''exercice démontre
+Aucune fiche n''est la bonne, aucun relevé n''impose une décision : l''exercice vérifie que ta condition de révision se constate de l''extérieur. Aucun écran de ce parcours ne propose de lien ni de bouton menant à l''ouverture d''un compte réel ; c''est un élément de conception, pas une préférence.', 32);
 
 insert into public.formation_chapitres (parcours, langue, module, numero, titre, corps, ordre) values
   ('debutant', 'en', 1, '1.1', 'What you are actually buying', 'HOOK:
@@ -3476,22 +3804,207 @@ insert into public.formation_chapitres (parcours, langue, module, numero, titre,
   ('intermediaire', 'en', 1, 'EX', 'What your statement really says', 'EXF: Skill assessed
 Goals 13 and 14: determine whether a gap is variance or a real effect; segment a journal by a single criterion and compare the subsamples.
 
-EXF: Instructions
-**Step A.** You are given a journal of 60 trades. Calculate the average R and its standard error, then say whether the sign of the result is established.
-**Step B.** Segment that journal by one criterion of your choice out of three. Compare the two subsamples and express the gap in standard errors.
-**Step C.** Apply the same approach to your own journal from the Beginner track, then choose your conclusion from three set wordings.
+EXO: journal | Step A — sixty trades, one average
+CONSIGNE: A journal of 60 compliant trades is provided, with each position''s side and session. Sort it however you like: the calculator gives the average R, the standard deviation and the standard error. It does the arithmetic; what the figures entitle you to say is your part.
+ETAT: signe
+JOURNAL: Journal provided — 60 compliant trades
+TRADE: 1 | 05/02 | EUR/USD | sell | day | 0.5
+TRADE: 2 | 07/02 | BTC/USD | buy | day | -1
+TRADE: 3 | 08/02 | EUR/USD | buy | day | 3
+TRADE: 4 | 09/02 | BTC/USD | sell | day | -1
+TRADE: 5 | 10/02 | EUR/USD | sell | evening | 3
+TRADE: 6 | 11/02 | EUR/USD | sell | day | -1
+TRADE: 7 | 12/02 | BTC/USD | buy | day | -1
+TRADE: 8 | 13/02 | EUR/USD | sell | day | -1
+TRADE: 9 | 14/02 | EUR/USD | sell | day | -1
+TRADE: 10 | 17/02 | EUR/USD | sell | evening | -1
+TRADE: 11 | 18/02 | BTC/USD | sell | day | 3
+TRADE: 12 | 20/02 | BTC/USD | buy | day | 3
+TRADE: 13 | 21/02 | BTC/USD | sell | day | -1
+TRADE: 14 | 23/02 | BTC/USD | buy | day | -0.5
+TRADE: 15 | 24/02 | BTC/USD | sell | day | -1
+TRADE: 16 | 27/02 | EUR/USD | buy | day | 3
+TRADE: 17 | 28/02 | EUR/USD | buy | day | -1
+TRADE: 18 | 02/03 | EUR/USD | sell | evening | -1
+TRADE: 19 | 03/03 | BTC/USD | buy | day | 3
+TRADE: 20 | 04/03 | EUR/USD | buy | day | -1
+TRADE: 21 | 06/03 | EUR/USD | sell | day | 3
+TRADE: 22 | 08/03 | BTC/USD | buy | day | -0.5
+TRADE: 23 | 10/03 | BTC/USD | sell | day | -1
+TRADE: 24 | 11/03 | BTC/USD | buy | evening | 3
+TRADE: 25 | 13/03 | BTC/USD | buy | day | -0.5
+TRADE: 26 | 15/03 | BTC/USD | sell | day | -1
+TRADE: 27 | 16/03 | EUR/USD | sell | evening | -1
+TRADE: 28 | 18/03 | EUR/USD | buy | day | 3
+TRADE: 29 | 21/03 | EUR/USD | sell | day | -1
+TRADE: 30 | 24/03 | BTC/USD | buy | day | -1
+TRADE: 31 | 26/03 | EUR/USD | sell | day | 3
+TRADE: 32 | 28/03 | BTC/USD | sell | evening | 3
+TRADE: 33 | 30/03 | BTC/USD | buy | day | 3
+TRADE: 34 | 01/04 | BTC/USD | buy | day | 3
+TRADE: 35 | 02/04 | EUR/USD | buy | evening | 3
+TRADE: 36 | 04/04 | EUR/USD | sell | day | -1
+TRADE: 37 | 07/04 | EUR/USD | sell | day | -1
+TRADE: 38 | 09/04 | BTC/USD | sell | evening | 3
+TRADE: 39 | 11/04 | BTC/USD | buy | day | -1
+TRADE: 40 | 14/04 | EUR/USD | sell | day | 3
+TRADE: 41 | 17/04 | BTC/USD | sell | day | 3
+TRADE: 42 | 18/04 | EUR/USD | sell | day | 3
+TRADE: 43 | 20/04 | BTC/USD | sell | day | -1
+TRADE: 44 | 22/04 | EUR/USD | sell | day | 3
+TRADE: 45 | 25/04 | EUR/USD | sell | day | -1
+TRADE: 46 | 26/04 | EUR/USD | buy | evening | -1
+TRADE: 47 | 28/04 | BTC/USD | sell | day | -1
+TRADE: 48 | 29/04 | BTC/USD | sell | day | -1
+TRADE: 49 | 30/04 | EUR/USD | sell | day | -1
+TRADE: 50 | 03/05 | EUR/USD | buy | day | 3
+TRADE: 51 | 05/05 | BTC/USD | buy | day | 3
+TRADE: 52 | 07/05 | EUR/USD | sell | day | -1
+TRADE: 53 | 09/05 | BTC/USD | sell | day | -1
+TRADE: 54 | 11/05 | EUR/USD | buy | day | -1
+TRADE: 55 | 13/05 | EUR/USD | sell | day | -1
+TRADE: 56 | 16/05 | EUR/USD | sell | day | -1
+TRADE: 57 | 18/05 | EUR/USD | buy | day | -1
+TRADE: 58 | 20/05 | EUR/USD | buy | day | -1
+TRADE: 59 | 21/05 | EUR/USD | sell | day | -1
+TRADE: 60 | 24/05 | BTC/USD | sell | day | -1
+QCM: Is the sign of the result established?
+- Yes: the average R is positive, and sixty trades seem like a lot. | That is the majority answer, and it confuses a positive figure with an established sign. With a dispersion of 1.9 R, sixty trades leave 0.25 R of uncertainty on the average.
+- > No: the interval at two standard errors contains zero. | Average R +0.45 R, standard error 0.25 R: the interval runs from −0.04 to +0.94 R. It contains zero. Sixty trades is not a lot.
+- Impossible to say until the journal has been segmented. | Segmentation answers a different question — where does the gap come from? Whether the overall sign is established is read on the whole journal, before any split.
 
-EXF: What the platform must provide
-- A supplied journal of 60 trades in a sortable table, carrying the seven fields from the Beginner track plus two columns: direction of the position and session.
-- A built-in calculator showing average R, standard deviation and standard error as soon as the selection changes. The user chooses the selection, the machine does the sums: the skill assessed is interpretation, not arithmetic.
-- Only one segmentation criterion active at a time. The interface **refuses** the second and says why.
-- Step C: import of the user''s Beginner journal. **Fallback required** if that journal is unavailable or holds fewer than 30 compliant trades — a second supplied journal, presented as another user''s, with the same mechanics. The exercise must stay complete in both cases.
-- Three selectable conclusion wordings — "established effect", "hypothesis to test", "nothing conclusive" — plus a 120-character free field.
+EXO: journal | Step B — one criterion, only one
+CONSIGNE: Choose one segmentation criterion out of three — side, asset, session — and switch it on. One at a time: the interface refuses the second. Compare the two sub-samples, read the gap in standard errors, then choose your conclusion.
+ETAT: segment
+JOURNAL: Journal provided — 60 compliant trades
+TRADE: 1 | 05/02 | EUR/USD | sell | day | 0.5
+TRADE: 2 | 07/02 | BTC/USD | buy | day | -1
+TRADE: 3 | 08/02 | EUR/USD | buy | day | 3
+TRADE: 4 | 09/02 | BTC/USD | sell | day | -1
+TRADE: 5 | 10/02 | EUR/USD | sell | evening | 3
+TRADE: 6 | 11/02 | EUR/USD | sell | day | -1
+TRADE: 7 | 12/02 | BTC/USD | buy | day | -1
+TRADE: 8 | 13/02 | EUR/USD | sell | day | -1
+TRADE: 9 | 14/02 | EUR/USD | sell | day | -1
+TRADE: 10 | 17/02 | EUR/USD | sell | evening | -1
+TRADE: 11 | 18/02 | BTC/USD | sell | day | 3
+TRADE: 12 | 20/02 | BTC/USD | buy | day | 3
+TRADE: 13 | 21/02 | BTC/USD | sell | day | -1
+TRADE: 14 | 23/02 | BTC/USD | buy | day | -0.5
+TRADE: 15 | 24/02 | BTC/USD | sell | day | -1
+TRADE: 16 | 27/02 | EUR/USD | buy | day | 3
+TRADE: 17 | 28/02 | EUR/USD | buy | day | -1
+TRADE: 18 | 02/03 | EUR/USD | sell | evening | -1
+TRADE: 19 | 03/03 | BTC/USD | buy | day | 3
+TRADE: 20 | 04/03 | EUR/USD | buy | day | -1
+TRADE: 21 | 06/03 | EUR/USD | sell | day | 3
+TRADE: 22 | 08/03 | BTC/USD | buy | day | -0.5
+TRADE: 23 | 10/03 | BTC/USD | sell | day | -1
+TRADE: 24 | 11/03 | BTC/USD | buy | evening | 3
+TRADE: 25 | 13/03 | BTC/USD | buy | day | -0.5
+TRADE: 26 | 15/03 | BTC/USD | sell | day | -1
+TRADE: 27 | 16/03 | EUR/USD | sell | evening | -1
+TRADE: 28 | 18/03 | EUR/USD | buy | day | 3
+TRADE: 29 | 21/03 | EUR/USD | sell | day | -1
+TRADE: 30 | 24/03 | BTC/USD | buy | day | -1
+TRADE: 31 | 26/03 | EUR/USD | sell | day | 3
+TRADE: 32 | 28/03 | BTC/USD | sell | evening | 3
+TRADE: 33 | 30/03 | BTC/USD | buy | day | 3
+TRADE: 34 | 01/04 | BTC/USD | buy | day | 3
+TRADE: 35 | 02/04 | EUR/USD | buy | evening | 3
+TRADE: 36 | 04/04 | EUR/USD | sell | day | -1
+TRADE: 37 | 07/04 | EUR/USD | sell | day | -1
+TRADE: 38 | 09/04 | BTC/USD | sell | evening | 3
+TRADE: 39 | 11/04 | BTC/USD | buy | day | -1
+TRADE: 40 | 14/04 | EUR/USD | sell | day | 3
+TRADE: 41 | 17/04 | BTC/USD | sell | day | 3
+TRADE: 42 | 18/04 | EUR/USD | sell | day | 3
+TRADE: 43 | 20/04 | BTC/USD | sell | day | -1
+TRADE: 44 | 22/04 | EUR/USD | sell | day | 3
+TRADE: 45 | 25/04 | EUR/USD | sell | day | -1
+TRADE: 46 | 26/04 | EUR/USD | buy | evening | -1
+TRADE: 47 | 28/04 | BTC/USD | sell | day | -1
+TRADE: 48 | 29/04 | BTC/USD | sell | day | -1
+TRADE: 49 | 30/04 | EUR/USD | sell | day | -1
+TRADE: 50 | 03/05 | EUR/USD | buy | day | 3
+TRADE: 51 | 05/05 | BTC/USD | buy | day | 3
+TRADE: 52 | 07/05 | EUR/USD | sell | day | -1
+TRADE: 53 | 09/05 | BTC/USD | sell | day | -1
+TRADE: 54 | 11/05 | EUR/USD | buy | day | -1
+TRADE: 55 | 13/05 | EUR/USD | sell | day | -1
+TRADE: 56 | 16/05 | EUR/USD | sell | day | -1
+TRADE: 57 | 18/05 | EUR/USD | buy | day | -1
+TRADE: 58 | 20/05 | EUR/USD | buy | day | -1
+TRADE: 59 | 21/05 | EUR/USD | sell | day | -1
+TRADE: 60 | 24/05 | BTC/USD | sell | day | -1
+SEGMENT: sens | Side of the position | buy | sell
+SEGMENT: actif | Asset | EUR/USD | BTC/USD
+SEGMENT: session | Session | evening | day
+CONCLUSIONS: established effect | hypothesis to test | nothing conclusive
+AVERTIR: 15
+REPONSE: sens | 2 | A gap of 1.5 standard error between buys (+0.90 R) and sells (+0.15 R): a hypothesis, not an effect. It is written down in one line and tested in the next module; it does not become a rule.
+REPONSE: actif | 3 | A gap of 0.3 standard error between the two assets: nothing conclusive. A gap that small happens with no cause, all the time.
+REPONSE: session | 3 | The "evening" sub-sample holds only 9 trades and its standard error exceeds 0.7 R: the gap of 1.2 standard error is not a hypothesis, it is the noise of a small sample. Nothing conclusive — and this is the criterion that looks strongest, because its two averages are the furthest apart.
 
-EXF: Worked correction
-**Step A.** Average R +0.45 R, standard error 0.25 R, interval from −0.04 to +0.94 R. The sign is **not** established. Most users answer that it is, because the number is positive and sixty trades feel like a lot. Sixty trades are not a lot.
-**Step B.** By direction, the gap is worth 1.5 standard errors: a hypothesis. By asset, the gap is small: nothing. By session, the trap is elsewhere — the "evening" subsample holds only 9 trades, and its standard error exceeds 0.6 R. Choosing that criterion and drawing a conclusion from it is the expected error, and the interface must display the count large enough that the user cannot claim not to have seen it.
-**Step C.** For almost every user, the only correct answers are "hypothesis to test" or "nothing conclusive". Ticking "established effect" on thirty to sixty trades is wrong whatever figure came out — and that holds even if the figure is excellent. Especially if it is excellent.', 5);
+EXO: journal | Step C — another user''s journal
+CONSIGNE: The platform does not keep your Beginner-track journal, so the exercise runs on another user''s journal, provided below, with the same mechanics. Segment it one criterion at a time, choose your conclusion among the three wordings, then write it in 120 characters or fewer.
+ETAT: libre
+JOURNAL: Another user''s journal — 45 compliant trades
+TRADE: 1 | 12/05 | EUR/USD | sell | day | 3
+TRADE: 2 | 13/05 | EUR/USD | sell | day | 1.5
+TRADE: 3 | 14/05 | BTC/USD | sell | day | 3
+TRADE: 4 | 16/05 | BTC/USD | sell | day | 3
+TRADE: 5 | 18/05 | EUR/USD | sell | day | 1.5
+TRADE: 6 | 21/05 | BTC/USD | sell | day | -0.5
+TRADE: 7 | 24/05 | EUR/USD | buy | evening | 3
+TRADE: 8 | 25/05 | BTC/USD | sell | day | 3
+TRADE: 9 | 28/05 | BTC/USD | buy | evening | 3
+TRADE: 10 | 31/05 | BTC/USD | sell | day | -1
+TRADE: 11 | 02/06 | BTC/USD | buy | day | -1
+TRADE: 12 | 05/06 | EUR/USD | buy | evening | 3
+TRADE: 13 | 07/06 | BTC/USD | sell | day | -1
+TRADE: 14 | 09/06 | EUR/USD | buy | evening | 3
+TRADE: 15 | 11/06 | EUR/USD | sell | day | 0.5
+TRADE: 16 | 12/06 | EUR/USD | sell | day | -1
+TRADE: 17 | 14/06 | EUR/USD | buy | evening | -1
+TRADE: 18 | 16/06 | BTC/USD | buy | day | -0.5
+TRADE: 19 | 18/06 | EUR/USD | sell | day | -0.5
+TRADE: 20 | 21/06 | EUR/USD | sell | day | -0.5
+TRADE: 21 | 23/06 | EUR/USD | sell | day | -1
+TRADE: 22 | 24/06 | EUR/USD | sell | day | -1
+TRADE: 23 | 27/06 | BTC/USD | buy | evening | 3
+TRADE: 24 | 29/06 | EUR/USD | buy | day | -1
+TRADE: 25 | 01/07 | BTC/USD | buy | evening | 3
+TRADE: 26 | 03/07 | BTC/USD | sell | day | -0.5
+TRADE: 27 | 06/07 | BTC/USD | buy | day | 3
+TRADE: 28 | 07/07 | EUR/USD | sell | day | -1
+TRADE: 29 | 08/07 | BTC/USD | sell | day | 1.5
+TRADE: 30 | 09/07 | BTC/USD | buy | day | -1
+TRADE: 31 | 11/07 | BTC/USD | sell | evening | -1
+TRADE: 32 | 13/07 | EUR/USD | sell | evening | -1
+TRADE: 33 | 14/07 | BTC/USD | sell | day | 0.5
+TRADE: 34 | 15/07 | EUR/USD | buy | day | 3
+TRADE: 35 | 17/07 | EUR/USD | sell | day | -1
+TRADE: 36 | 18/07 | EUR/USD | buy | evening | -1
+TRADE: 37 | 20/07 | BTC/USD | buy | evening | -1
+TRADE: 38 | 21/07 | EUR/USD | buy | day | 0.5
+TRADE: 39 | 24/07 | EUR/USD | buy | day | 3
+TRADE: 40 | 26/07 | EUR/USD | sell | day | 3
+TRADE: 41 | 28/07 | EUR/USD | sell | day | -1
+TRADE: 42 | 29/07 | EUR/USD | buy | day | 3
+TRADE: 43 | 31/07 | BTC/USD | sell | day | 3
+TRADE: 44 | 03/08 | EUR/USD | sell | day | -1
+TRADE: 45 | 05/08 | BTC/USD | sell | day | -1
+SEGMENT: sens | Side of the position | buy | sell
+SEGMENT: actif | Asset | EUR/USD | BTC/USD
+SEGMENT: session | Session | evening | day
+CONCLUSIONS: established effect | hypothesis to test | nothing conclusive
+AVERTIR: 15
+REPONSE: * | 2,3 | Over 45 trades, with three criteria at your disposal, "established effect" is wrong whatever the figure — above all if it looks good: the best of three criteria is the best-looking by construction. "Hypothesis to test" and "nothing conclusive" are both right; the second is the more frequent.
+LIBRE: Your conclusion, in one sentence of 120 characters or fewer | 120
+
+EXF: What the exercise demonstrates
+A gap is read in standard errors before it is read in R. Over sixty trades, 1.5 standard error is written down as a hypothesis; the most spectacular criterion is the one resting on the smallest sample; and three criteria tried are three chances to find luck. Another user''s journal, even an excellent one (+0.74 R on average over 45 trades), says no more.', 5);
 insert into public.formation_chapitres (parcours, langue, module, numero, titre, corps, ordre) values
   ('intermediaire', 'en', 2, '2.1', 'A hypothesis, not a hunch', 'HOOK:
 "Sells work less well" is not testable. "On EUR/USD in H1, my sells have an average R at least 0.3 R below my buys" is. Three specifics separate the two sentences.
@@ -4313,21 +4826,60 @@ insert into public.formation_chapitres (parcours, langue, module, numero, titre,
   ('experimente', 'en', 1, 'EX', 'The same trade, two prices', 'EXF: Skill assessed
 Goals 25 and 26: measure the gap between price asked and price obtained and express it in R; recalculate a system''s expectancy with that cost included, and conclude.
 
-EXF: Instructions
-**Step A.** Twelve decisions are shown to you and executed in perfect simulation. Note the average R of the record.
-**Step B.** The same twelve decisions are replayed, identically, with degraded execution. For each, note the gap between price asked and price obtained, on entry then on exit, and convert it into R.
-**Step C.** Calculate the net expectancy, compare it to the supplied abandonment criterion, and choose your conclusion from three set wordings.
+EXO: execution | Step A — the perfect simulation
+CONSIGNE: Twelve decisions are shown, executed by a perfect simulation: the price obtained is the price requested. The prices are EUR/USD''s, with a 20-pip stop, so 1 pip = 0.05 R. Read off the record''s average R.
+ETAT: parfaite
+PIP: 0.0001 | 20
+FIXE: Stop | 20 pips | 1 pip = 0.05 R
+PRIX: 1 | long | 1.0850 | 1.0851 | 1.0830 | 1.0828
+PRIX: 2 | short | 1.0871 | 1.0871 | 1.0823 | 1.0823
+PRIX: 3 | long | 1.0843 | 1.0842 | 1.0823 | 1.0820
+PRIX: 4 | short | 1.0902 | 1.0902 | 1.0922 | 1.0924
+PRIX: 5 | long | 1.0866 | 1.0867 | 1.0926 | 1.0926
+PRIX: 6 | long | 1.0838 | 1.0838 | 1.0818 | 1.0816
+PRIX: 7 | short | 1.0889 | 1.0888 | 1.0857 | 1.0858
+PRIX: 8 | short | 1.0857 | 1.0858 | 1.0877 | 1.0879
+PRIX: 9 | long | 1.0831 | 1.0831 | 1.0811 | 1.0794
+PRIX: 10 | long | 1.0846 | 1.0847 | 1.0864 | 1.0864
+PRIX: 11 | short | 1.0894 | 1.0894 | 1.0869 | 1.0869
+PRIX: 12 | long | 1.0862 | 1.0861 | 1.0842 | 1.0839
+CHAMP: Average R of the record | 0.18 | 0.02 | R | +2.15 R over twelve decisions, that is +0.18 R per trade. That is what the perfect simulation billed: nothing.
 
-EXF: What the platform must provide
-- A configurable degraded-execution engine, **asymmetric** between entry and stop exit, drawing gaps from a fat-tailed distribution: at least one of the twelve trades must carry a gap far larger than the other eleven.
-- Two columns shown at all times, **price asked** and **price obtained**, and a third computed automatically in R.
-- An input field for the average gap in R, tolerance ±0.02 R, and a second one for the net expectancy.
-- Step C: three selectable conclusions — "passes the criterion", "does not pass the criterion", "concludes nothing" — with the standard error displayed alongside.
-- **Fallback** if degraded execution is not available: two pre-computed records shown side by side, the subtraction left to the user. The instructions must then say explicitly that the gap is read rather than lived, and that this is a teaching loss.
+EXO: execution | Step B — the same twelve decisions, executed
+CONSIGNE: The same twelve decisions are replayed identically, with degraded execution. It is given here as a pre-computed record: the gap is read, not lived, and that is a teaching loss which the twenty-five trades of chapter 1.2 make up for. Each line shows the price requested, the price obtained and the gap converted into R. Read off the average gap, then say what you do with the most expensive trade.
+ETAT: degradee
+PIP: 0.0001 | 20
+FIXE: Stop | 20 pips | 1 pip = 0.05 R
+PRIX: 1 | long | 1.0850 | 1.0851 | 1.0830 | 1.0828
+PRIX: 2 | short | 1.0871 | 1.0871 | 1.0823 | 1.0823
+PRIX: 3 | long | 1.0843 | 1.0842 | 1.0823 | 1.0820
+PRIX: 4 | short | 1.0902 | 1.0902 | 1.0922 | 1.0924
+PRIX: 5 | long | 1.0866 | 1.0867 | 1.0926 | 1.0926
+PRIX: 6 | long | 1.0838 | 1.0838 | 1.0818 | 1.0816
+PRIX: 7 | short | 1.0889 | 1.0888 | 1.0857 | 1.0858
+PRIX: 8 | short | 1.0857 | 1.0858 | 1.0877 | 1.0879
+PRIX: 9 | long | 1.0831 | 1.0831 | 1.0811 | 1.0794
+PRIX: 10 | long | 1.0846 | 1.0847 | 1.0864 | 1.0864
+PRIX: 11 | short | 1.0894 | 1.0894 | 1.0869 | 1.0869
+PRIX: 12 | long | 1.0862 | 1.0861 | 1.0842 | 1.0839
+CHAMP: Average execution gap, entry and exit together | 0.14 | 0.02 | R | A total gap of 1.65 R over twelve trades, that is 0.14 R per trade — the same order of magnitude as chapter 1.2''s record.
+QCM: Trade no. 9 carries a gap of 17 pips, far above the other eleven. What do you do with that line?
+- I remove it: it is an anomaly, it skews the average. | A natural move, and wrong. That gap was really suffered: setting it aside means measuring your execution while excluding the moments when it is bad. This one trade carries 52% of the total cost.
+- > I keep it: it is a cost really suffered, and it goes into the average. | Yes. The average is what enters the expectancy. Without that trade the average cost would drop to 0.07 R per trade, and net expectancy would be wrong in the flattering direction.
+- I keep it, but I take the median as the average gap. | The median here is 0.10 R: a comfortable and false picture. The average is what enters the expectancy; the median only says what an ordinary day looks like.
 
-EXF: Worked correction
-**Step B.** The trap is the trade with the extreme gap. Many users treat it as an anomaly and remove it from the calculation — a natural gesture, and a wrong one: it is a cost genuinely incurred, and setting it aside amounts to measuring your execution while excluding the moments when it is bad. The record is built so that this single trade carries about half the total cost.
-**Step C.** The right answer is **"concludes nothing"**. The net expectancy computed is positive, but smaller than its standard error. "Passes the criterion" is tempting because the number is on the right side; "does not pass" is just as tempting for cautious readers. Both commit the same error — concluding on a figure smaller than its uncertainty — and module 1 of the Intermediate track has forbidden it for the last 100 trades.', 5);
+EXO: questions | Step C — net expectancy
+CONSIGNE: Calculate net expectancy from the two records of steps A and B, compare it with the abandonment criterion, then choose your conclusion. The standard error is displayed next to the criterion.
+FIXE: Abandonment criterion | +0.10 R | written on the net figure, chapter 1.4
+FIXE: Standard error of the net | 0.47 R | standard deviation 1.64 R ÷ √12
+CHAMP: Net expectancy | 0.04 | 0.02 | R | 0.18 − 0.14 = +0.04 R: below the +0.10 R criterion.
+QCM: What do you conclude?
+- Passes the criterion. | The figure is positive, and that is what tempts. But against the +0.10 R criterion, +0.04 R is below it, and above all it cannot be told apart from zero.
+- Fails the criterion. | Tempting, especially for careful readers: +0.04 R is indeed under +0.10 R. But the standard error is 0.47 R, nearly twelve times the figure. Both answers commit the same fault: concluding on a figure smaller than its uncertainty.
+- > Concludes nothing. | Net expectancy is positive but smaller than its standard error: 0.04 R against 0.47 R. Module 1 of the Intermediate track forbids concluding in that case: it is "I do not know", the most frequent result of an honest analysis.
+
+EXF: What the exercise demonstrates
+A single trade carried 52% of the cost; setting it aside would have made execution look better than it is. And the net figure, correctly calculated, concludes nothing: over twelve trades that is the expected outcome, not a failure of the exercise.', 5);
 insert into public.formation_chapitres (parcours, langue, module, numero, titre, corps, ordre) values
   ('experimente', 'en', 2, '2.1', 'The first size is not the system''s size', 'HOOK:
 Your system document says 1%. It was written by someone who had never paid an execution gap in their life. That someone is you, a few months ago.
@@ -4420,20 +4972,53 @@ insert into public.formation_chapitres (parcours, langue, module, numero, titre,
   ('experimente', 'en', 2, 'EX', 'The stage you write', 'EXF: Skill assessed
 Goal 27: define a reduced-size starting stage and write the measurement criterion — not a result criterion — that authorises its reassessment.
 
-EXF: Instructions
-**Step A.** From your system document, write your stage: fraction, number of trades, quantity measured, end of the stage.
-**Step B.** Three fractions are offered along with your drawdown threshold. Say which ones pass the worst-case test, and for those that fail, give the maximum number of trades that would make them acceptable.
-**Step C.** Three end-of-stage records are shown to you. Choose one of the three decisions for each, and justify it by naming the quantity that settles it.
+EXO: redaction | Step A — your stage, in four lines
+CONSIGNE: Write your stage from the system document provided. Four lines, 120 characters each: a line that overflows is already an exception. The last one refuses result words, and chapter 2.2 says why.
+DOC: System document — fictional example
+- **Header** — version 3, modified 2 March, 142 trades since.
+- **Scope** — EUR/USD and BTC/USD. Structure on H4, entry on H1.
+- **Entry** — the last two H4 lows are rising, and price comes back within 10 pips of a zone that has produced at least two reactions.
+- **Invalidation** — below the last H4 low. Stop between 1 and 3 ATR.
+- **Management** — no intervention between entry and exit.
+- **Exposure** — 1% of capital per trade, so **1 R = €10** on €1,000. Maximum cumulative exposure: 2%.
+- **Abandonment criterion** — negative average R over 60 consecutive compliant trades.
+- **Measured in simulation** — expectancy +0.20 R, dispersion of results 1.2 R.
+EXEMPLE: An example stage
+- **Fraction** — a quarter of the system''s risk, so €2.50 per trade.
+- **Number of trades** — 25 compliant trades minimum, about eight weeks.
+- **Quantity measured** — execution gap on entry and at the stop, in R, recorded separately.
+- **End of the stage** — the 25th compliant trade is closed; I recalculate net expectancy and date the calculation.
+REDAC: Fraction of the system''s risk | 120
+REDAC: Number of trades | 120
+REDAC: Quantity measured | 120
+REDAC: What ends the stage | 120
+REFUS: if it works | it works | if i''m comfortable | comfortable | if i win | if i''m winning | win | wins | winning | profit* | gain* | confiden* | i feel | feel* | pays off | positive
+POURQUOI: this word describes a result or a feeling. Twenty-five trades say nothing about the result — it would take 1,600 — and a feeling changes with the week. The end of a stage is a fact a third party can observe without asking you: a number of trades reached, a measurement obtained.
 
-EXF: What the platform must provide
-- Step A: a four-field form, **120 characters maximum** each, with the user''s system document shown permanently alongside. The "end of the stage" field refuses any entry containing a result word — "if it works", "if I''m comfortable", "if I''m winning" — and says why.
-- Step B: three fractions, the drawdown threshold taken from the profile, and a worst-case calculator that is visible but **not pre-filled**.
-- Step C: three records showing gross expectancy, execution cost, number of trades and computed standard error, with three selectable decisions — "back to simulation", "nothing is concluded", "the measurement does not stand in the way".
-- If the user''s system document exists, step A pre-fills the reference risk. **Fallback**: empty fields and an example stage available at all times, with a complete fictional system document.
+EXO: questions | Step B — the worst-case test
+CONSIGNE: Three fractions of your system''s risk, for a 25-trade stage. The worst case — all 25 trades losing — must stay below your stop threshold. The calculator does the arithmetic; the decision is still yours.
+FIXE: Capital | €1,000
+FIXE: System risk | 1 R = €10
+FIXE: Stop threshold | 10% of capital | Beginner rule 7
+FIXE: Fractions offered | 25% · 35% · 45% of 1 R
+CALCUL: pirecas
+QCM: Which ones pass the worst-case test over 25 trades?
+- All three: none goes above €4.50 per trade. | The amount per trade is modest, and that is exactly the back-to-front reasoning of chapter 2.2: the test is not about what feels bearable, it is about a threshold already written down. At 45%, 25 losses cost €112.50, that is 11.25% of capital.
+- > 25% and 35% only. | €62.50 and €87.50, that is 6.25% and 8.75% of capital: below the 10%. At 45%, the worst case reaches €112.50, that is 11.25% — the fraction fails narrowly, and it is that "narrowly" that gets it validated.
+- 25% only. | At 35%, the worst case is 25 × €3.50 = €87.50, that is 8.75%: below the threshold. A fraction that passes the test does not have to be more cautious than it.
+- None: a stage should risk nothing. | A stage that risks nothing measures nothing: execution gaps only exist with real money. The fraction has to pass the test, not avoid it.
+CHAMP: For the fraction that fails, maximum number of trades that would make it acceptable | 22 | 0 | trades | 22 × €4.50 = €99, that is 9.9%: below the threshold. At 23 trades, €103.50 goes over it. This is the part of the question that separates a rule understood from a rule learned: it turns a refusal into a workable stage — at the cost of a slightly less precise measurement than the 25 trades of chapter 2.1.
 
-EXF: Worked correction
-**Step B.** The largest fraction fails, and many users validate it anyway because the amount in euros stays modest. That is the back-to-front reasoning of chapter 2.2: the test is not about what feels bearable, it is about a threshold already written down. The second part of the question — the number of trades that would make the fraction acceptable — is what separates a rule understood from a rule learned.
-**Step C.** Record B is the one that traps people. Its net expectancy is clearly positive and the reader wants to conclude; its standard error is twice as large. Answering "the measurement does not stand in the way" on record B is the most frequent error in this whole module, and it is exactly the error of chapter 1.1 of the Intermediate track, committed a year later with something real at stake.', 10);
+EXO: releves | Step C — three records, three decisions
+CONSIGNE: For each record, choose a decision, then the figure that settles it. The standard error is calculated for you, from your system''s 1.2 R dispersion. Net expectancy is yours to see.
+DECISIONS: Back to simulation | Nothing is concluded | The measurement does not stand in the way
+GRANDEURS: Gross expectancy | Execution cost | Standard error | Number of trades
+RELEVE: Record A | 0.12 | 0.17 | 25 | 1.2 | 1 | 2 | The execution cost, 0.17 R, exceeds the gross expectancy on its own: net −0.05 R. The system loses once executed. No need for the standard error here: it is going live that has to be proved, not going back. The stage did exactly its job.
+RELEVE: Record B | 0.20 | 0.08 | 25 | 1.2 | 2 | 3,4 | Net +0.12 R, and you want to conclude. But the standard error is 0.24 R: twice the figure it brackets, because 25 trades do not measure an expectancy. Answering "the measurement does not stand in the way" here is the most frequent error in the module — the one from chapter 1.1 of the Intermediate track, committed a year later with something real at stake.
+RELEVE: Record C | 0.20 | 0.08 | 400 | 1.2 | 3 | 3,4 | The same net, +0.12 R, but over 400 trades: the standard error drops to 0.06 R, half the figure. The sign is established. The measurement does not stand in the way — it does not advise it either, and it says nothing about what you can afford to lose.
+
+EXF: What the exercise demonstrates
+The stage is for one thing only, and it is technical: measuring what execution costs you. It is validated by a threshold already written, not by an amount that feels bearable, and it ends with a fact, not a feeling. Of three records, two say "not now": that is the normal proportion, not a failure.', 10);
 insert into public.formation_chapitres (parcours, langue, module, numero, titre, corps, ordre) values
   ('experimente', 'en', 3, '3.1', 'What 1 R becomes when it is money', 'HOOK:
 Ten euros is nothing. Except that it is no longer ten euros: it is the first dated proof that your method can cost you something, and it has your name on it.
@@ -4834,21 +5419,30 @@ insert into public.formation_chapitres (parcours, langue, module, numero, titre,
   ('experimente', 'en', 5, 'EX', 'The system you stop', 'EXF: Skill assessed
 Goals 32 and 33: distinguish a bad run from decay by means of a test written before the observation; write and date a system stopping criterion, distinct from the abandonment criterion.
 
-EXF: Instructions
-**Step A.** Two sequences of 60 trades are shown to you, unlabelled. One comes from a healthy system going through a bad run, the other from a system whose expectancy has genuinely fallen. Say which is which.
-**Step B.** Write your stopping criterion: quantity, threshold, window, action. The calculator displays the false-alarm rate of what you write, live.
-**Step C.** Your own record — or the fallback one supplied — is run through the criterion you have just written, first on a rolling window then on disjoint windows. Compare the two answers.
+EXO: sequences | Step A — two systems, which one is healthy?
+CONSIGNE: Two sequences of 60 trades, unlabelled. One comes from a healthy system going through an unfavourable run; the other, from a system whose expectancy has really dropped. Say which is which — or say you cannot know.
+SEQ: System 1 | -1 | 1.2 | -1 | -1 | 2.9 | 1.6 | -1 | -1 | -0.5 | 0.9 | 1.4 | 0.9 | -1 | -0.4 | 1.5 | -1 | -0.8 | 1.1 | 1.9 | -0.1 | -1 | -1 | 2.9 | 1 | -0.4 | 2.5 | -1 | 0.1 | -1 | 1.6 | 0.9 | -1 | -0.6 | -1 | -1 | -1 | -1 | -1 | 0.6 | -1 | -1 | -1 | 0.5 | -0.3 | 1.1 | -1 | 1.8 | -1 | 0.9 | 1.3 | 0.9 | -1 | 0.2 | -0.4 | 0.6 | 1.1 | -1 | -0.3 | -1 | -1
+SEQ: System 2 | -1 | 1.3 | -0.7 | 0.9 | 1.9 | -1 | -1 | 0.7 | -0.4 | -0.5 | 1.4 | -1 | -0.9 | -1 | 0.3 | 0.9 | -0.9 | -1 | 0.5 | -1 | 0 | -1 | -1 | -0.8 | 3.2 | -1 | -1 | -0.9 | -1 | 0.3 | -1 | 2 | 1.2 | 3.1 | -1 | 1.6 | -0.9 | -0.5 | 0.5 | -1 | -1 | 1.3 | -1 | -1 | 1.4 | 1.5 | -1 | 0 | -1 | -0.3 | 1.1 | -0.7 | 0.9 | 0 | -1 | -1 | 2.9 | 2.4 | 1.1 | -1
+SAIN: 2
+REVELE: System 2 is the healthy one (expectancy +0.20 R); system 1 has deteriorated (−0.10 R). Over 60 trades, their observed averages are +0.03 R and +0.03 R, their worst cumulative losses 9.0 R and 9.1 R: indistinguishable. It would take about 640 (chapter 5.1). Whoever picked one picked on something other than the data — most often the shape of the curve, which module 1 of the Intermediate track already taught you not to read.
 
-EXF: What the platform must provide
-- Two sequences of 60 trades generated with genuinely different expectancies, displayed as an equity curve and as a record. No labels, no clues, and an "I cannot know" button.
-- Step B: four fields, plus a false-alarm-rate calculator that takes the standard deviation of the user''s system and updates on every keystroke. The "window" field offers rolling or disjoint, with no default value.
-- Step C: the user''s real statistics — net average R, standard deviation, number of trades on the current version. **Fallback** if they are missing or cover fewer than 100 trades: a supplied record of 240 trades, presented as another user''s, with the exercise running identically.
-- An export of the drafted criterion, dated, ready to add straight to the Intermediate track''s system document.
+EXO: critere | Steps B and C — your criterion, then your record
+CONSIGNE: Write your stopping criterion: a threshold, a window, an action. It watches the average R over the window. The calculator shows the false-alarm rate of what you write — the probability that a healthy system, the one in the step A document (+0.20 R, dispersion 1.2 R), triggers your criterion at least once over 240 trades. The "window" field offers rolling or disjoint, with no default. Once the criterion is written and dated, it is run over a record of 240 trades — another user''s, since the platform does not keep your statistics — on a rolling window, then on disjoint windows.
+FIXE: Healthy system | +0.20 R | dispersion 1.2 R per trade
+MU: 0.2
+SIGMA: 1.2
+HORIZON: 240
+ACTIONS: I go back to simulation | I halve the size | I suspend 20 trades and recalculate
+SERIE: -0.3 | -0.7 | 1.1 | 1.9 | -1 | 3.1 | 0.7 | -1 | -1 | 1.5 | -1 | -1 | -0.9 | 1.8 | -1 | 0.6 | -1 | 1 | 0.5 | 0.7 | -0.9 | 2.3 | -1 | -1 | -0.5 | -1 | 1.2 | 0.9 | -0.4 | -0.4 | 1.8 | -1 | -0.3 | 0.3 | 0.3 | 0.2 | 0 | 1.2 | 1 | 1.5 | 0.8 | -1 | -1 | -1 | -0.4 | -0.1 | 0.7 | 0.4 | -1 | 1.4 | 0.8 | -0.4 | -1 | 0.1 | -1 | 0.2 | 1.1 | 2.7 | 0.8 | -0.8 | -0.3 | 1.8 | -1 | 1.1 | 1.3 | 0.6 | 0.6 | -1 | 2.6 | 1 | -0.2 | -0.8 | -0.7 | -1 | 0.8 | 3.2 | 1.9 | -1 | -1 | 2.4 | -1 | -1 | 0.7 | 0.3 | -0.6 | 0 | 0.8 | -1 | 0.7 | 2 | -1 | -0.5 | 2.6 | 2.6 | 2.5 | -1 | 0.4 | -0.4 | -1 | -1 | -1 | -1 | -0.8 | -1 | -1 | -0.8 | -1 | -1 | 0.2 | 0.1 | -1 | 1.8 | -0.8 | 2 | -0.9 | -1 | -1 | 1.4 | 1.1 | 0.1 | -1 | -0.2 | -0.1 | -1 | 1.1 | -1 | -1 | -0.8 | -1 | -1 | -1 | -1 | -1 | -1 | -1 | -1 | -1 | -1 | 0 | -1 | -1 | -1 | 0.7 | -1 | -1 | -1 | -1 | -0.6 | -1 | 0.5 | 2.3 | -0.4 | 0.1 | 1 | 0.2 | -1 | -0.6 | 0.5 | -0.6 | 1.1 | 1.8 | -1 | 2.3 | -1 | -1 | 1.3 | -0.6 | -1 | -0.3 | -1 | 0.3 | -0.3 | 0.8 | 2.8 | -1 | 2.2 | 1.5 | 1.8 | 3.1 | 2.2 | -1 | 3.3 | 0.2 | 1.1 | -0.3 | 0.9 | -1 | -0.7 | -0.9 | 0.3 | -0.6 | 1.8 | 0.1 | -0.7 | 0.2 | 1.7 | 0.6 | 0.5 | -1 | -0.9 | -1 | -1 | -0.9 | -1 | 1.3 | -1 | 3.7 | 0.8 | 0.7 | 0.2 | -0.3 | -0.7 | -0.9 | 3.7 | 0.5 | -1 | 0.3 | -0.6 | 0.9 | 3.3 | 0.2 | -0.1 | 0.8 | -1 | -0.2 | 1.7 | 0.6 | 0 | 2 | 1.6 | 1.7 | 0.9 | -0.5 | 0.4 | -0.4 | -1 | 0.6 | 0.3 | -0.4 | -1
+POURQUOI: The threshold people write spontaneously is almost always too high, and the calculator then shows a false-alarm rate above 25%. The correction does not say which threshold to write: it asks you to lower it until the rate is acceptable to you, and to note the value you kept. Your tolerance is the free parameter, not the statistic.
+REVELE: The two windows gave different answers on the same record, which is the case for the vast majority of criteria. It is unsettling: part of your stopping decision depends on how often you look, and not on what your system does. Choosing the disjoint window is not a trick to stop less often: it is refusing to let the frequency of observation enter the decision.
+QCM: What does the difference between the two answers show?
+- The rolling window is more precise, since it looks more often. | It looks more often, so it finds more often — including unfavourable runs that a healthy system produces by itself. More alarms is not more precision: your false-alarm rate went up with it.
+- > Part of my stopping decision depends on how often I look, not on what my system does. | Exactly. That is why the disjoint window is not a trick to stop less often: it refuses to let the frequency of observation enter the decision.
+- My criterion is badly written: I change the threshold until the two agree. | Changing the threshold until they agree is fitting the criterion to the record — the overfitting of chapter 2.4 of the Intermediate track. The two windows diverge because they do not ask the same question, not because your threshold is wrong.
 
-EXF: Worked correction
-**Step A.** The right answer is **"I cannot know"**, and it is the only exercise in the whole track whose right answer is a refusal to answer. The two sequences are built to be indistinguishable over 60 trades: chapter 5.1 showed it would take about 640. A user who picks one has necessarily picked on something other than the data — most often on the shape of the curve, which is exactly what module 1 of the Intermediate track was already teaching them not to read.
-**Step B.** The threshold written spontaneously is almost always too high, and the calculator then shows a false-alarm rate above 25%. The correction does not say which threshold to write: it asks you to lower it until the rate is acceptable **to you**, and to note the value chosen. Your tolerance is the free parameter, not the statistic.
-**Step C.** The two windows give different answers on the same record in a majority of cases. That is the expected result and it is unsettling: it shows that part of your stopping decision comes down to how often you look, and not to what your system is doing. Choosing the disjoint window is not a trick for stopping less often — it is refusing to let the frequency of observation enter the decision.', 26);
+EXF: What the exercise demonstrates
+The only exercise in the track whose right answer is a refusal to answer: over 60 trades, two systems of opposite health look alike. The stopping criterion is therefore written beforehand, with a known false-alarm rate, and on windows that do not depend on how often you look.', 26);
 insert into public.formation_chapitres (parcours, langue, module, numero, titre, corps, ordre) values
   ('experimente', 'en', 6, '6.1', 'The broker: what you can check yourself', 'HOOK:
 No name appears in this chapter, and that is not a legal precaution. It is that the right criterion was never the provider''s identity: it is what you can verify about them without taking their word for it.
@@ -4988,21 +5582,83 @@ insert into public.formation_chapitres (parcours, langue, module, numero, titre,
   ('experimente', 'en', 6, 'EX', 'Your decision, dated', 'EXF: Skill assessed
 Goals 34, 35 and 36: list the checkable criteria for choosing a provider; build a record and the questions to put to a professional; state a dated decision argued from measurements.
 
-EXF: Instructions
-**Step A.** Three anonymised provider sheets are shown to you. For each, say which of the seven checks from chapter 6.1 are possible with the material supplied, and which are not.
-**Step B.** You are given a raw statement export. Build the seven-field record, then draw up the list of questions that record lets you put to a professional.
-**Step C.** Write your decision in five lines, from your own measurements, and date it.
+EXO: fiches | Step A — three sheets, seven checks
+CONSIGNE: Three provider sheets, entirely fictional: no name, no logo, no link. For each one, tick the chapter 6.1 checks that the elements provided allow you to carry out — yes or no, as the chapter asks. A vague mention does not allow the check.
+VERIF: Licence: regulator and number
+VERIF: Client-fund segregation: document and wording
+VERIF: Negative-balance protection: contractual or regulatory, and status
+VERIF: Standardised warning: published percentage
+VERIF: Execution policy: published, and what it says about stops
+VERIF: Rollover fees: where, in what form, with what notice
+VERIF: History: duration and export after closing
+FICHE: Sheet 1 | 1011010 | The most attractive sheet — tightest spread, most polished presentation — is the one where the execution policy is absent, where segregation is a promise without a document, and where the length of the history is not stated. Ranking it first means repeating, on an exercise screen, the chapter 6.1 mistake: choosing on the displayed spread.
+- Average advertised spread on EUR/USD: 0.2 pip.
+- Regulator: national authority of the country of establishment, licence number 4471.
+- Client funds "protected", with no further detail.
+- Negative-balance protection: contractual (article 12.3 of the contract), retail clients.
+- Retail client accounts that lose: 74%, figure published by the provider.
+- Rollover fees: schedule on the pricing page, modifiable with 30 days'' notice.
+- Account history viewable online.
+FICHE: Sheet 2 | 0100111 | Sober and better documented than the first, it is still incomplete: a licence without a number cannot be checked with the regulator, and the standardised warning is absent.
+- Licensed by a European regulator.
+- Terms and conditions, article 7: "client funds are held in accounts separate from the provider''s own".
+- Negative-balance protection "within the meaning of the applicable regulation".
+- Execution policy published (version 4): stop orders are executed at the first available price in the event of a price gap.
+- Rollover fees: schedule published in the fee terms, 60 days'' notice of changes.
+- Statements viewable five years after a position is closed, CSV export available.
+FICHE: Sheet 3 | 1001001 | The licence, the warning and the history can be checked. An execution policy "on request" is not a published policy, and a fee schedule without notice does not allow the sixth check.
+- Regulator: national authority of the country of establishment, licence number 2208.
+- Retail client accounts that lose: 68%, figure published by the provider.
+- Execution policy available on request from customer service.
+- Rollover fees: see the fee schedule.
+- History: statements viewable and exportable for 12 months after closing.
+BILAN: None of the three sheets allows all seven checks, and that is the expected result. The most attractive sheet is also the one where the execution policy is absent: readers who rank it first have repeated, on an exercise screen, exactly the chapter 6.1 mistake.
 
-EXF: What the platform must provide
-- Three **entirely fictional** sheets, with no name, no logo, no link: only the documentary items listed in chapter 6.1, some of them deliberately missing. No sheet must be "the right one".
-- Step B: a realistic raw export — rows out of order, surplus columns, costs in a separate column — and a seven-field grid to fill by dragging the columns.
-- Step C: a five-line form, pre-filled with the user''s real measurements from exercises 1, 2 and 5, and a dated export button to their system document.
-- **Fallback** if the user''s measurements are unavailable: the three sets of measurements from records A, B and C of chapter 2.4, the user choosing which one to work on. The decision produced is then marked "exercise" and is not added to the system document.
-- No screen in this track may offer a link, a button or a suggestion leading to opening a real account. That prohibition is a design element, not a preference.
+EXO: registre | Step B — the raw export, in seven fields
+CONSIGNE: Here is a raw statement export: columns in disorder, extra columns, fees in columns separate from the result. Place each column in the chapter 6.3 register field it belongs to — drag it, or click the column then the field. Useless columns stay outside. Then write the questions this register lets you ask a professional.
+CHAMPREG: Opening date and time, closing date and time | Open time, Close time
+CHAMPREG: Asset and side | Symbol, Type
+CHAMPREG: Position size | Volume
+CHAMPREG: Opening price obtained | Open price
+CHAMPREG: Closing price obtained | Close price
+CHAMPREG: Fees: spread, commissions, rollover fees | Spread, Commission, Swap
+CHAMPREG: Result, in the account currency | Profit
+POURQUOI: A register that leaves out the fee columns looks complete and is not: it is the one that will be missing when someone asks for a net figure.
+REGQ: The questions this register lets you ask a professional
+REVELE: The questions are not marked: their existence is enough. An exhaustive, factual, exportable register lets you ask a precise question, with a figure, instead of a vague one.
+COLONNE: Ticket | 100342 | 100338 | 100345
+COLONNE: Close price | 1.0838 | 1.0911 | 1.0872
+COLONNE: Commission | -0.70 | -0.70 | -0.70
+COLONNE: Volume | 0.05 | 0.05 | 0.04
+COLONNE: Open time | 2026.03.04 09:12 | 2026.03.03 14:40 | 2026.03.05 08:05
+COLONNE: S/L | 1.0830 | 1.0925 | 1.0850
+COLONNE: Profit | -10.00 | 13.50 | 9.80
+COLONNE: Symbol | EURUSD | EURUSD | EURUSD
+COLONNE: Swap | -0.12 | 0.00 | -0.08
+COLONNE: Close time | 2026.03.04 13:55 | 2026.03.04 09:30 | 2026.03.05 16:20
+COLONNE: T/P | 1.0890 | 1.0885 | 1.0905
+COLONNE: Type | buy | sell | buy
+COLONNE: Spread | 0.2 | 0.3 | 0.2
+COLONNE: Open price | 1.0850 | 1.0891 | 1.0841
+COLONNE: Comment |  | manual close |
 
-EXF: Worked correction
-**Step A.** None of the three sheets allows all seven checks, and that is the expected result. The most attractive sheet — tightest spread, smartest presentation — is also the one where the execution policy is missing. Users who rank it first have reproduced, on an exercise screen, exactly the error of chapter 6.1.
-**Step B.** The trap is the costs column, separated from the result in the raw export. A record that leaves it out looks complete and is not: it is the one column that will be missing the moment somebody asks for a net figure. The questions for the professional are not marked — their existence is enough.
-**Step C.** There is no right decision, and the correction does not judge the one taken. It checks one thing only: that line 5 names a measurable fact that would make you review it. "I''ll review when I feel more comfortable" is refused, for the exact reason of chapter 3.3 — a condition nobody can observe from outside will be observed favourably as soon as you want it to be.', 32);
+EXO: decision | Step C — your decision, in five lines
+CONSIGNE: The platform does not keep your measurements from exercises 1, 2 and 5: choose one of the three measurement sets of chapter 2.4. The decision you write is therefore an exercise; it is marked as such and is not added to your system document. Lines 1 to 3 are calculated; fill in lines 4 and 5. Line 5 must name a measurable fact that would make you review it.
+FIXE: Abandonment criterion | +0.10 R | written on the net figure, chapter 1.4
+MESURES: Record A | 0.12 | 0.17 | 25 | 1.2
+MESURES: Record B | 0.20 | 0.08 | 25 | 1.2
+MESURES: Record C | 0.20 | 0.08 | 400 | 1.2
+DECISIONS: Above the criterion | Below the criterion | Within the uncertainty
+LIGNE: Gross expectancy, and over how many trades
+LIGNE: Execution cost, and over how many trades
+LIGNE: Net expectancy, and its standard error
+LIGNE: What my criterion says
+REDAC: My decision, and what would have to change for me to review it | 160
+REFUS: comfortable | when i feel | i feel | ready | confiden* | later | one day | when the time comes | soon | when it gets better | i sense
+POURQUOI: this condition cannot be observed from outside: it will be observed as favourable as soon as you feel like it, which is the reason behind chapter 3.3. Name a fact a third party can check: a number of trades, a measured value, a date.
+REVELE: There is no right decision, and the correction does not judge the one you took. It checks one thing only: that line 5 names a measurable fact that would make you review it.
+
+EXF: What the exercise demonstrates
+No sheet is the right one, no record imposes a decision: the exercise checks that your review condition can be observed from outside. No screen in this track offers a link or a button leading to the opening of a real account; that is a design element, not a preference.', 32);
 
 commit;

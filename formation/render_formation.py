@@ -55,7 +55,24 @@ LIBELLES = {
            "actif": "Actif", "sens": "Sens", "risque": "Risque",
            "avec": "avec", "autres": "toutes les autres paires",
            "passe": "passe \u00e0", "tes_groupes": "Tes groupes",
-           "groupes": "Groupes"},
+           "groupes": "Groupes", "pirecas": "Pire cas = risque par trade \u00d7 nombre de trades",
+           "releve": "Relev\u00e9", "brute": "Esp\u00e9rance brute", "cout": "Co\u00fbt",
+           "trades": "Trades", "et": "Erreur-type", "decision": "D\u00e9cision",
+           "tranche": "grandeur qui tranche", "net": "nette",
+           "n": "N°", "date": "Date", "session": "Session", "moyenne": "R moyen",
+           "ecart_type": "Écart-type", "journal_meme": "Le journal est celui de l'étape précédente.",
+           "criteres": "Critères de segmentation", "conclusions": "Conclusions possibles",
+           "tous": "Tous les trades", "ecart_ets": "écart", "erreurs_types": "erreurs-types",
+           "entree_dem": "Entrée demandée", "entree_obt": "Entrée obtenue",
+           "sortie_dem": "Sortie demandée", "sortie_obt": "Sortie obtenue",
+           "r_simule": "R simulé", "cout_r": "Coût (R)", "serie": "Série",
+           "sain_q": "Quel système est sain : 1, 2, ou « je ne peux pas savoir » ?",
+           "seuil": "Seuil (R moyen de la fenêtre sous lequel le critère se déclenche)",
+           "fenetre": "Fenêtre (trades)", "type_fenetre": "Type de fenêtre (glissante ou disjointe)",
+           "action": "Action", "tolerance": "Taux de fausse alarme accepté",
+           "releve_serie": "Relevé de 240 trades (R)", "verifs_possibles": "Vérifications possibles avec cette fiche",
+           "possibles": "Possibles", "export_brut": "Export brut", "champs_registre": "Champs du registre",
+           "mesures": "Jeux de mesures", "ligne": "Ligne", "tous_criteres": "Quel que soit le critère"},
     "en": {"exercice": "EXERCISE", "couv": "Track|Beginner",
            "case": "Worked example", "err": "The classic mistake",
            "key": "Key points", "warn": "Warning",
@@ -66,7 +83,24 @@ LIBELLES = {
            "actif": "Asset", "sens": "Side", "risque": "Risk",
            "avec": "with", "autres": "every other pair",
            "passe": "moves to", "tes_groupes": "Your groups",
-           "groupes": "Groups"},
+           "groupes": "Groups", "pirecas": "Worst case = risk per trade \u00d7 number of trades",
+           "releve": "Record", "brute": "Gross expectancy", "cout": "Cost",
+           "trades": "Trades", "et": "Standard error", "decision": "Decision",
+           "tranche": "figure that settles it", "net": "net",
+           "n": "No.", "date": "Date", "session": "Session", "moyenne": "Average R",
+           "ecart_type": "Standard deviation", "journal_meme": "The journal is the one from the previous step.",
+           "criteres": "Segmentation criteria", "conclusions": "Possible conclusions",
+           "tous": "All trades", "ecart_ets": "gap", "erreurs_types": "standard errors",
+           "entree_dem": "Entry requested", "entree_obt": "Entry obtained",
+           "sortie_dem": "Exit requested", "sortie_obt": "Exit obtained",
+           "r_simule": "Simulated R", "cout_r": "Cost (R)", "serie": "Series",
+           "sain_q": "Which system is healthy: 1, 2, or \u201cI cannot know\u201d?",
+           "seuil": "Threshold (window average R below which the criterion triggers)",
+           "fenetre": "Window (trades)", "type_fenetre": "Window type (rolling or disjoint)",
+           "action": "Action", "tolerance": "False-alarm rate accepted",
+           "releve_serie": "Record of 240 trades (R)", "verifs_possibles": "Checks possible with this sheet",
+           "possibles": "Possible", "export_brut": "Raw export", "champs_registre": "Register fields",
+           "mesures": "Measurement sets", "ligne": "Line", "tous_criteres": "Whatever the criterion"},
 }
 L = LIBELLES["fr"]
 
@@ -344,7 +378,9 @@ def unite(valeur, suffixe):
     if not suffixe:
         return valeur
     if L["devise_avant"]:
-        return suffixe + valeur if suffixe in "€$£" else valeur + suffixe
+        if suffixe in "€$£":
+            return suffixe + valeur
+        return valeur + suffixe if suffixe == "%" else valeur + " " + suffixe
     return valeur + " " + suffixe
 
 
@@ -356,14 +392,26 @@ def lire_exo(tete, corps):
           "consigne": "", "questions": [], "fixe": None,
           "colonnes": [], "rangs": [], "actifs": [], "blocs": [], "croises": [],
           "legendes": [], "positions": [], "lots": [], "items": [],
-          "defaut": "", "apres": [], "bascule": None, "etat": "", "groupes": []}
+          "defaut": "", "apres": [], "bascule": None, "etat": "", "groupes": [],
+          "fixes": [], "doc": None, "exemple": None, "redacs": [], "calcul": "",
+          "decisions": [], "grandeurs": [], "releves": [],
+          "pourquoi": "", "jtitre": "", "journal": [], "segments": [], "conclusions": [],
+          "repcrit": [], "libre": None, "pip": None, "prix": [], "seqs": [], "sain": "",
+          "revele": "", "serie": [], "actions": [], "verifs": [], "fiches": [], "bilan": "",
+          "champreg": [], "colexp": [], "regq": "", "mesures": [], "lignes5": []}
+    # Le dernier bloc qui accepte des puces : une option de QCM, une ligne du
+    # document de reference ou du palier d'exemple.
+    conteneur = None
     for ligne in corps:
         # Une option de QCM appartient au dernier item declare. « > » marque la
         # bonne : meme convention que le balisage lu par apprendre/exercice.js.
-        if ligne.startswith("- ") and ex["items"] and ex["items"][-1]["type"] == "qcm":
+        if ligne.startswith("- ") and conteneur is not None and "lignes" in conteneur:
+            conteneur["lignes"].append(ligne[2:])
+            continue
+        if ligne.startswith("- ") and conteneur is not None and conteneur.get("type") == "qcm":
             o = champs(ligne[2:])
             juste = o[0].startswith(">")
-            ex["items"][-1]["options"].append(
+            conteneur["options"].append(
                 {"texte": (o[0][1:] if juste else o[0]).strip(), "juste": juste,
                  "note": " | ".join(o[1:])})
             continue
@@ -378,7 +426,8 @@ def lire_exo(tete, corps):
                                     "vrai": c[1].lower() == "vrai" if len(c) > 1 else False,
                                     "note": " | ".join(c[2:])})
         elif m.group(1) == "FIXE":
-            ex["fixe"] = c
+            ex["fixes"].append(c)
+            ex["fixe"] = ex["fixes"][0]
         elif m.group(1) == "COL":
             ex["colonnes"].append({"label": c[0],
                                    "suffixe": c[2] if len(c) > 2 else ""})
@@ -404,6 +453,23 @@ def lire_exo(tete, corps):
                                 "note": " | ".join(c[4:])})
         elif m.group(1) == "QCM":
             ex["items"].append({"type": "qcm", "question": m.group(2), "options": []})
+            conteneur = ex["items"][-1]
+        elif m.group(1) == "DOC":
+            ex["doc"] = {"titre": m.group(2), "lignes": []}
+            conteneur = ex["doc"]
+        elif m.group(1) == "EXEMPLE":
+            ex["exemple"] = {"titre": m.group(2), "lignes": []}
+            conteneur = ex["exemple"]
+        elif m.group(1) == "REDAC":
+            ex["redacs"].append(c[0])
+        elif m.group(1) == "CALCUL":
+            ex["calcul"] = c[0]
+        elif m.group(1) == "DECISIONS":
+            ex["decisions"] = c
+        elif m.group(1) == "GRANDEURS":
+            ex["grandeurs"] = c
+        elif m.group(1) == "RELEVE":
+            ex["releves"].append(c)
         elif m.group(1) == "DEFAUT":
             ex["defaut"] = c[0]
         elif m.group(1) == "APRES":
@@ -414,6 +480,52 @@ def lire_exo(tete, corps):
             ex["etat"] = c[0]
         elif m.group(1) == "GROUPE":
             ex["groupes"].append({"nom": c[0], "actifs": c[1:]})
+        elif m.group(1) == "POURQUOI":
+            ex["pourquoi"] = m.group(2)
+        elif m.group(1) == "JOURNAL":
+            ex["jtitre"] = m.group(2)
+        elif m.group(1) == "TRADE":
+            ex["journal"].append(c)
+        elif m.group(1) == "SEGMENT":
+            ex["segments"].append(c)
+        elif m.group(1) == "CONCLUSIONS":
+            ex["conclusions"] = c
+        elif m.group(1) == "REPONSE":
+            ex["repcrit"].append(c)
+        elif m.group(1) == "LIBRE":
+            ex["libre"] = c
+        elif m.group(1) == "PIP":
+            ex["pip"] = c
+        elif m.group(1) == "PRIX":
+            ex["prix"].append(c)
+        elif m.group(1) == "SEQ":
+            ex["seqs"].append(c)
+        elif m.group(1) == "SAIN":
+            ex["sain"] = c[0]
+        elif m.group(1) == "REVELE":
+            ex["revele"] = m.group(2)
+        elif m.group(1) == "SERIE":
+            ex["serie"] = c
+        elif m.group(1) == "ACTIONS":
+            ex["actions"] = c
+        elif m.group(1) == "VERIF":
+            ex["verifs"].append(m.group(2))
+        elif m.group(1) == "FICHE":
+            fiche = {"titre": c[0], "masque": c[1], "note": " | ".join(c[2:]), "lignes": []}
+            ex["fiches"].append(fiche)
+            conteneur = fiche
+        elif m.group(1) == "BILAN":
+            ex["bilan"] = m.group(2)
+        elif m.group(1) == "CHAMPREG":
+            ex["champreg"].append(c)
+        elif m.group(1) == "COLONNE":
+            ex["colexp"].append(c)
+        elif m.group(1) == "REGQ":
+            ex["regq"] = m.group(2)
+        elif m.group(1) == "MESURES":
+            ex["mesures"].append(c)
+        elif m.group(1) == "LIGNE":
+            ex["lignes5"].append(m.group(2))
     return ex
 
 
@@ -423,6 +535,180 @@ def etiquette_cat(ex, categorie):
         if lg["categorie"] == categorie:
             return lg["seuil"] or categorie
     return categorie
+
+
+# --------------------------------------------------------------------------
+# Lot 1 : journal, execution, sequences, critere, fiches, registre, decision
+# --------------------------------------------------------------------------
+# Sur papier, pas de calculatrice ni de glisser-deposer : les donnees sont
+# imprimees, le lecteur calcule et ecrit, et les chiffres de la correction sont
+# recalcules ici a partir des memes lignes de source que l'ecran.
+
+
+def _nf(x, d=2, signe=False):
+    s = ("%." + str(d) + "f") % abs(x)
+    s = s.replace(".", L["decimal"])
+    nul = float(s.replace(L["decimal"], ".")) == 0
+    if x < 0 and not nul:
+        return "\u2212" + s
+    return ("+" + s) if (signe and not nul) else s
+
+
+def _r_court(v):
+    t = _nf(v, 2, True)
+    return t.rstrip("0").rstrip(L["decimal"]) if L["decimal"] in t else t
+
+
+def _stats(v):
+    n = len(v)
+    m = sum(v) / n
+    s = (sum((x - m) ** 2 for x in v) / (n - 1)) ** 0.5 if n > 1 else 0.0
+    return n, m, s, (s / n ** 0.5 if n > 1 else 0.0)
+
+
+def _ligne_stats(label, v):
+    n, m, s, se = _stats(v)
+    return "- **%s**%s%d %s, %s %s, %s %s, %s %s" % (
+        label, L["deux_points"], n, L["trades"].lower(), L["moyenne"], unite(_nf(m, 2, True), "R"),
+        L["ecart_type"].lower(), unite(_nf(s, 2), "R"), L["et"].lower(), unite(_nf(se, 2), "R"))
+
+
+_DERNIER_JOURNAL = [None]
+_COL_JOURNAL = {"sens": 3, "actif": 2, "session": 4}
+
+
+def _px(t):
+    return ("%.4f" % float(t)).replace(".", L["decimal"])
+
+
+def exo_lot1(ex, out, reponses):
+    sep = L["deux_points"]
+    t = ex["type"]
+
+    if t == "journal" and ex["journal"]:
+        if _DERNIER_JOURNAL[0] == ex["journal"]:
+            out.append(Paragraph(inline("*%s*" % L["journal_meme"]), S["corps"]))
+        else:
+            _DERNIER_JOURNAL[0] = ex["journal"]
+            if ex["jtitre"]:
+                out.append(Paragraph(inline("**%s**" % ex["jtitre"]), S["corps"]))
+            entetes = [L["n"], L["date"], L["actif"], L["sens"], L["session"], "R"]
+            lignes = [[l[0], l[1], l[2], l[3], l[4], _r_court(float(l[5]))] for l in ex["journal"]]
+            out += [Spacer(1, 4), tableau(entetes, lignes, [8, 14, 20, 18, 18, 12]), Spacer(1, 8)]
+        tous = [float(l[5]) for l in ex["journal"]]
+        if ex["segments"]:
+            out.append(Paragraph(inline("**%s**%s%s" % (L["criteres"], sep, " \u00b7 ".join(
+                "%s (%s / %s)" % (g[1], g[2], g[3]) for g in ex["segments"]))), S["corps"]))
+            out.append(Paragraph(inline("**%s**%s%s" % (L["conclusions"], sep,
+                                                         " \u00b7 ".join(ex["conclusions"]))), S["corps"]))
+            for g in ex["segments"]:
+                col = _COL_JOURNAL.get(g[0], 3)
+                a = [float(l[5]) for l in ex["journal"] if l[col] == g[2]]
+                b = [float(l[5]) for l in ex["journal"] if l[col] != g[2]]
+                reponses.append(_ligne_stats(g[2], a))
+                reponses.append(_ligne_stats(g[3], b))
+                den = (_stats(a)[3] ** 2 + _stats(b)[3] ** 2) ** 0.5
+                reponses.append("- **%s**%s%s %s" % (g[1], sep, _nf(abs(_stats(a)[1] - _stats(b)[1]) / den, 1),
+                                                     L["erreurs_types"]))
+            for rep in ex["repcrit"]:
+                if rep[0] == "*":
+                    nom = L["tous_criteres"] + sep + " / ".join(
+                        ex["conclusions"][int(i) - 1] for i in rep[1].split(","))
+                else:
+                    nom = rep[0]
+                    for g in ex["segments"]:
+                        if g[0] == rep[0]:
+                            nom = g[1] + sep + ex["conclusions"][int(rep[1].split(",")[0]) - 1]
+                reponses.append("**%s** \u2014 %s" % (nom, " | ".join(rep[2:])))
+        else:
+            reponses.append(_ligne_stats(L["tous"], tous))
+        if ex["libre"]:
+            out.append(Paragraph(inline("%s%s%s" % (ex["libre"][0], sep, "\u2026" * 16)), S["corps"]))
+
+    if t == "execution" and ex["prix"]:
+        pip, stop = float(ex["pip"][0]), float(ex["pip"][1])
+        deg = ex["etat"] == "degradee"
+        entetes = ["#", L["sens"], L["entree_dem"]] + ([L["entree_obt"]] if deg else []) + \
+            [L["sortie_dem"]] + ([L["sortie_obt"]] if deg else []) + [L["cout_r"] if deg else L["r_simule"]]
+        lignes = []
+        for p in ex["prix"]:
+            s_ = -1 if p[1] == "short" else 1
+            ed, eo, sd_, so = float(p[2]), float(p[3]), float(p[4]), float(p[5])
+            adv_e = round(s_ * (eo - ed) / pip)
+            adv_s = round(s_ * (sd_ - so) / pip)
+            r_sim = round(s_ * (sd_ - ed) / (pip * stop), 2)
+            if deg:
+                lignes.append([p[0], p[1], _px(p[2]), _px(p[3]), _px(p[4]), _px(p[5]),
+                               _nf((adv_e + adv_s) / stop, 2)])
+            else:
+                lignes.append([p[0], p[1], _px(p[2]), _px(p[4]), _nf(r_sim, 2, True)])
+        parts = [6, 10, 16, 16, 16, 16, 14] if deg else [8, 14, 24, 24, 20]
+        out += [Spacer(1, 4), tableau(entetes, lignes, parts), Spacer(1, 8)]
+
+    if t == "sequences" and ex["seqs"]:
+        for sq in ex["seqs"]:
+            vals = [float(x) for x in sq[1:]]
+            out.append(Paragraph(inline("**%s**" % sq[0]), S["corps"]))
+            for k in range(0, len(vals), 10):
+                out.append(Paragraph(inline(" \u00b7 ".join(_r_court(v) for v in vals[k:k + 10])), S["corps"]))
+        out.append(Paragraph(inline("%s" % L["sain_q"]), S["corps"]))
+        reponses.append(ex["revele"])
+
+    if t == "critere" and ex["serie"]:
+        for k, lab in enumerate([L["seuil"], L["fenetre"], L["type_fenetre"], L["action"], L["tolerance"]]):
+            out.append(Paragraph(inline("%s%s%s" % (lab, sep, "\u2026" * 8)), S["corps"]))
+        if ex["actions"]:
+            out.append(Paragraph(inline("*%s*" % " \u00b7 ".join(ex["actions"])), S["corps"]))
+        out.append(Paragraph(inline("**%s**" % L["releve_serie"]), S["corps"]))
+        vals = [float(x) for x in ex["serie"]]
+        for k in range(0, len(vals), 20):
+            out.append(Paragraph(inline(" \u00b7 ".join(_r_court(v) for v in vals[k:k + 20])), S["corps"]))
+        if ex["pourquoi"]:
+            reponses.append(ex["pourquoi"])
+        if ex["revele"]:
+            reponses.append(ex["revele"])
+
+    if t == "fiches" and ex["fiches"]:
+        for fi in ex["fiches"]:
+            out += [Spacer(1, 4), boite(fi["titre"], ["- " + l for l in fi["lignes"]], BLEU, BLEU_FOND, BLEU)]
+            out.append(Paragraph(inline("**%s**" % L["verifs_possibles"]), S["corps"]))
+            for v in ex["verifs"]:
+                out.append(Paragraph(inline("[   ]  " + v), S["corps"]))
+            oui = [v for k, v in enumerate(ex["verifs"]) if fi["masque"][k] == "1"]
+            reponses.append("**%s**%s%s \u2014 %s" % (fi["titre"], sep, " \u00b7 ".join(oui) or "\u2014", fi["note"]))
+        if ex["bilan"]:
+            reponses.append(ex["bilan"])
+
+    if t == "registre" and ex["champreg"]:
+        out.append(Paragraph(inline("**%s**" % L["export_brut"]), S["corps"]))
+        for col in ex["colexp"]:
+            out.append(Paragraph(inline("**%s**%s%s" % (col[0], sep, " \u00b7 ".join(x for x in col[1:] if x))), S["corps"]))
+        out.append(Paragraph(inline("**%s**" % L["champs_registre"]), S["corps"]))
+        for k, ch in enumerate(ex["champreg"], 1):
+            out.append(Paragraph(inline("%d. %s%s%s" % (k, ch[0], sep, "\u2026" * 10)), S["corps"]))
+            reponses.append("%d. **%s**%s%s" % (k, ch[0], sep, ch[1]))
+        if ex["regq"]:
+            out.append(Paragraph(inline("%s%s%s" % (ex["regq"], sep, "\u2026" * 14)), S["corps"]))
+        if ex["pourquoi"]:
+            reponses.append(ex["pourquoi"])
+        if ex["revele"]:
+            reponses.append(ex["revele"])
+
+    if t == "decision" and ex["mesures"]:
+        entetes = [L["mesures"], L["brute"], L["cout"], L["trades"], L["et"]]
+        lignes = []
+        for mz in ex["mesures"]:
+            brute, cout, n, disp = float(mz[1]), float(mz[2]), float(mz[3]), float(mz[4])
+            se = disp / n ** 0.5
+            lignes.append([mz[0], unite(_nf(brute, 2, True), "R"), unite(_nf(cout, 2), "R"),
+                           chiffre(mz[3]), unite(_nf(se, 2), "R")])
+            reponses.append("- **%s**%s%s %s \u00b1 %s" % (
+                mz[0], sep, L["net"].lower(), unite(_nf(brute - cout, 2, True), "R"), unite(_nf(se, 2), "R")))
+        out += [Spacer(1, 4), tableau(entetes, lignes, [24, 20, 16, 16, 24]), Spacer(1, 8)]
+        for k, lab in enumerate(ex["lignes5"], 1):
+            out.append(Paragraph(inline("%d. %s%s%s" % (k, lab, sep, "\u2026" * 8)), S["corps"]))
+        if ex["revele"]:
+            reponses.append(ex["revele"])
 
 
 def exercice_papier(tete, corps):
@@ -437,6 +723,41 @@ def exercice_papier(tete, corps):
         out.append(Paragraph(inline(ex["consigne"]), S["corps"]))
 
     reponses = []
+
+    # Redaction : le document de reference, puis les lignes a ecrire. Il n'y a
+    # pas de bonne reponse a un texte libre ; il y a un exemple a comparer.
+    if ex["doc"]:
+        out += [Spacer(1, 4), boite(ex["doc"]["titre"], ["- " + l for l in ex["doc"]["lignes"]],
+                                    BLEU, BLEU_FOND, BLEU), Spacer(1, 8)]
+    for r in ex["redacs"]:
+        out.append(Paragraph(inline("%s%s%s" % (r, L["deux_points"], "\u2026" * 14)), S["corps"]))
+
+    # Des donnees qu'on ne discute pas : sur papier, une ligne chacune.
+    if ex["fixes"] and not ex["rangs"]:
+        for f in ex["fixes"]:
+            out.append(Paragraph(inline("**%s%s%s**%s" % (
+                f[0], L["deux_points"], f[1] if len(f) > 1 else "",
+                " (%s)" % f[2] if len(f) > 2 and f[2] else "")), S["corps"]))
+    if ex["calcul"] == "pirecas":
+        out.append(Paragraph(inline("*%s*" % L["pirecas"]), S["corps"]))
+
+    exo_lot1(ex, out, reponses)
+
+    # Les releves : l'erreur-type est calculee pour le lecteur, comme a l'ecran.
+    if ex["releves"]:
+        entetes = [L["releve"], L["brute"], L["cout"], L["trades"], L["et"], L["decision"]]
+        lignes = []
+        for r in ex["releves"]:
+            brute, cout, n, disp = float(r[1]), float(r[2]), float(r[3]), float(r[4])
+            et = "%.2f" % round(disp / n ** 0.5, 2)
+            lignes.append([r[0], ("+" if brute > 0 else "") + unite(chiffre(r[1]), "R"),
+                           unite(chiffre(r[2]), "R"), chiffre(r[3]), unite(chiffre(et), "R"), ""])
+            decision = ex["decisions"][int(r[5]) - 1] if ex["decisions"] else ""
+            acceptees = [ex["grandeurs"][int(g) - 1] for g in r[6].split(",") if g.strip()]
+            reponses.append("**%s**%s%s — %s%s%s. %s" % (
+                r[0], L["deux_points"], decision, L["tranche"], L["deux_points"],
+                " / ".join(a.lower() for a in acceptees), " | ".join(r[7:])))
+        out += [Spacer(1, 4), tableau(entetes, lignes, [16, 18, 13, 12, 17, 24]), Spacer(1, 10)]
 
     # La matrice de correlation se lit en grille a l'ecran, en groupes sur le
     # papier : c'est sous cette forme que la source la declare, et une grille de
@@ -537,6 +858,11 @@ def exercice_papier(tete, corps):
     if reponses:
         out += [Spacer(1, 6),
                 boite(L["reponses"], reponses, VERT, VERT_FOND, VERT),
+                Spacer(1, 12)]
+    if ex["exemple"]:
+        out += [Spacer(1, 6),
+                boite(ex["exemple"]["titre"], ["- " + l for l in ex["exemple"]["lignes"]],
+                      VERT, VERT_FOND, VERT),
                 Spacer(1, 12)]
     return out
 

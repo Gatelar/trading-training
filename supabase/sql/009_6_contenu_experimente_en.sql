@@ -109,21 +109,60 @@ insert into public.formation_chapitres (parcours, langue, module, numero, titre,
   ('experimente', 'en', 1, 'EX', 'The same trade, two prices', 'EXF: Skill assessed
 Goals 25 and 26: measure the gap between price asked and price obtained and express it in R; recalculate a system''s expectancy with that cost included, and conclude.
 
-EXF: Instructions
-**Step A.** Twelve decisions are shown to you and executed in perfect simulation. Note the average R of the record.
-**Step B.** The same twelve decisions are replayed, identically, with degraded execution. For each, note the gap between price asked and price obtained, on entry then on exit, and convert it into R.
-**Step C.** Calculate the net expectancy, compare it to the supplied abandonment criterion, and choose your conclusion from three set wordings.
+EXO: execution | Step A — the perfect simulation
+CONSIGNE: Twelve decisions are shown, executed by a perfect simulation: the price obtained is the price requested. The prices are EUR/USD''s, with a 20-pip stop, so 1 pip = 0.05 R. Read off the record''s average R.
+ETAT: parfaite
+PIP: 0.0001 | 20
+FIXE: Stop | 20 pips | 1 pip = 0.05 R
+PRIX: 1 | long | 1.0850 | 1.0851 | 1.0830 | 1.0828
+PRIX: 2 | short | 1.0871 | 1.0871 | 1.0823 | 1.0823
+PRIX: 3 | long | 1.0843 | 1.0842 | 1.0823 | 1.0820
+PRIX: 4 | short | 1.0902 | 1.0902 | 1.0922 | 1.0924
+PRIX: 5 | long | 1.0866 | 1.0867 | 1.0926 | 1.0926
+PRIX: 6 | long | 1.0838 | 1.0838 | 1.0818 | 1.0816
+PRIX: 7 | short | 1.0889 | 1.0888 | 1.0857 | 1.0858
+PRIX: 8 | short | 1.0857 | 1.0858 | 1.0877 | 1.0879
+PRIX: 9 | long | 1.0831 | 1.0831 | 1.0811 | 1.0794
+PRIX: 10 | long | 1.0846 | 1.0847 | 1.0864 | 1.0864
+PRIX: 11 | short | 1.0894 | 1.0894 | 1.0869 | 1.0869
+PRIX: 12 | long | 1.0862 | 1.0861 | 1.0842 | 1.0839
+CHAMP: Average R of the record | 0.18 | 0.02 | R | +2.15 R over twelve decisions, that is +0.18 R per trade. That is what the perfect simulation billed: nothing.
 
-EXF: What the platform must provide
-- A configurable degraded-execution engine, **asymmetric** between entry and stop exit, drawing gaps from a fat-tailed distribution: at least one of the twelve trades must carry a gap far larger than the other eleven.
-- Two columns shown at all times, **price asked** and **price obtained**, and a third computed automatically in R.
-- An input field for the average gap in R, tolerance ±0.02 R, and a second one for the net expectancy.
-- Step C: three selectable conclusions — "passes the criterion", "does not pass the criterion", "concludes nothing" — with the standard error displayed alongside.
-- **Fallback** if degraded execution is not available: two pre-computed records shown side by side, the subtraction left to the user. The instructions must then say explicitly that the gap is read rather than lived, and that this is a teaching loss.
+EXO: execution | Step B — the same twelve decisions, executed
+CONSIGNE: The same twelve decisions are replayed identically, with degraded execution. It is given here as a pre-computed record: the gap is read, not lived, and that is a teaching loss which the twenty-five trades of chapter 1.2 make up for. Each line shows the price requested, the price obtained and the gap converted into R. Read off the average gap, then say what you do with the most expensive trade.
+ETAT: degradee
+PIP: 0.0001 | 20
+FIXE: Stop | 20 pips | 1 pip = 0.05 R
+PRIX: 1 | long | 1.0850 | 1.0851 | 1.0830 | 1.0828
+PRIX: 2 | short | 1.0871 | 1.0871 | 1.0823 | 1.0823
+PRIX: 3 | long | 1.0843 | 1.0842 | 1.0823 | 1.0820
+PRIX: 4 | short | 1.0902 | 1.0902 | 1.0922 | 1.0924
+PRIX: 5 | long | 1.0866 | 1.0867 | 1.0926 | 1.0926
+PRIX: 6 | long | 1.0838 | 1.0838 | 1.0818 | 1.0816
+PRIX: 7 | short | 1.0889 | 1.0888 | 1.0857 | 1.0858
+PRIX: 8 | short | 1.0857 | 1.0858 | 1.0877 | 1.0879
+PRIX: 9 | long | 1.0831 | 1.0831 | 1.0811 | 1.0794
+PRIX: 10 | long | 1.0846 | 1.0847 | 1.0864 | 1.0864
+PRIX: 11 | short | 1.0894 | 1.0894 | 1.0869 | 1.0869
+PRIX: 12 | long | 1.0862 | 1.0861 | 1.0842 | 1.0839
+CHAMP: Average execution gap, entry and exit together | 0.14 | 0.02 | R | A total gap of 1.65 R over twelve trades, that is 0.14 R per trade — the same order of magnitude as chapter 1.2''s record.
+QCM: Trade no. 9 carries a gap of 17 pips, far above the other eleven. What do you do with that line?
+- I remove it: it is an anomaly, it skews the average. | A natural move, and wrong. That gap was really suffered: setting it aside means measuring your execution while excluding the moments when it is bad. This one trade carries 52% of the total cost.
+- > I keep it: it is a cost really suffered, and it goes into the average. | Yes. The average is what enters the expectancy. Without that trade the average cost would drop to 0.07 R per trade, and net expectancy would be wrong in the flattering direction.
+- I keep it, but I take the median as the average gap. | The median here is 0.10 R: a comfortable and false picture. The average is what enters the expectancy; the median only says what an ordinary day looks like.
 
-EXF: Worked correction
-**Step B.** The trap is the trade with the extreme gap. Many users treat it as an anomaly and remove it from the calculation — a natural gesture, and a wrong one: it is a cost genuinely incurred, and setting it aside amounts to measuring your execution while excluding the moments when it is bad. The record is built so that this single trade carries about half the total cost.
-**Step C.** The right answer is **"concludes nothing"**. The net expectancy computed is positive, but smaller than its standard error. "Passes the criterion" is tempting because the number is on the right side; "does not pass" is just as tempting for cautious readers. Both commit the same error — concluding on a figure smaller than its uncertainty — and module 1 of the Intermediate track has forbidden it for the last 100 trades.', 5);
+EXO: questions | Step C — net expectancy
+CONSIGNE: Calculate net expectancy from the two records of steps A and B, compare it with the abandonment criterion, then choose your conclusion. The standard error is displayed next to the criterion.
+FIXE: Abandonment criterion | +0.10 R | written on the net figure, chapter 1.4
+FIXE: Standard error of the net | 0.47 R | standard deviation 1.64 R ÷ √12
+CHAMP: Net expectancy | 0.04 | 0.02 | R | 0.18 − 0.14 = +0.04 R: below the +0.10 R criterion.
+QCM: What do you conclude?
+- Passes the criterion. | The figure is positive, and that is what tempts. But against the +0.10 R criterion, +0.04 R is below it, and above all it cannot be told apart from zero.
+- Fails the criterion. | Tempting, especially for careful readers: +0.04 R is indeed under +0.10 R. But the standard error is 0.47 R, nearly twelve times the figure. Both answers commit the same fault: concluding on a figure smaller than its uncertainty.
+- > Concludes nothing. | Net expectancy is positive but smaller than its standard error: 0.04 R against 0.47 R. Module 1 of the Intermediate track forbids concluding in that case: it is "I do not know", the most frequent result of an honest analysis.
+
+EXF: What the exercise demonstrates
+A single trade carried 52% of the cost; setting it aside would have made execution look better than it is. And the net figure, correctly calculated, concludes nothing: over twelve trades that is the expected outcome, not a failure of the exercise.', 5);
 insert into public.formation_chapitres (parcours, langue, module, numero, titre, corps, ordre) values
   ('experimente', 'en', 2, '2.1', 'The first size is not the system''s size', 'HOOK:
 Your system document says 1%. It was written by someone who had never paid an execution gap in their life. That someone is you, a few months ago.
@@ -216,20 +255,53 @@ insert into public.formation_chapitres (parcours, langue, module, numero, titre,
   ('experimente', 'en', 2, 'EX', 'The stage you write', 'EXF: Skill assessed
 Goal 27: define a reduced-size starting stage and write the measurement criterion — not a result criterion — that authorises its reassessment.
 
-EXF: Instructions
-**Step A.** From your system document, write your stage: fraction, number of trades, quantity measured, end of the stage.
-**Step B.** Three fractions are offered along with your drawdown threshold. Say which ones pass the worst-case test, and for those that fail, give the maximum number of trades that would make them acceptable.
-**Step C.** Three end-of-stage records are shown to you. Choose one of the three decisions for each, and justify it by naming the quantity that settles it.
+EXO: redaction | Step A — your stage, in four lines
+CONSIGNE: Write your stage from the system document provided. Four lines, 120 characters each: a line that overflows is already an exception. The last one refuses result words, and chapter 2.2 says why.
+DOC: System document — fictional example
+- **Header** — version 3, modified 2 March, 142 trades since.
+- **Scope** — EUR/USD and BTC/USD. Structure on H4, entry on H1.
+- **Entry** — the last two H4 lows are rising, and price comes back within 10 pips of a zone that has produced at least two reactions.
+- **Invalidation** — below the last H4 low. Stop between 1 and 3 ATR.
+- **Management** — no intervention between entry and exit.
+- **Exposure** — 1% of capital per trade, so **1 R = €10** on €1,000. Maximum cumulative exposure: 2%.
+- **Abandonment criterion** — negative average R over 60 consecutive compliant trades.
+- **Measured in simulation** — expectancy +0.20 R, dispersion of results 1.2 R.
+EXEMPLE: An example stage
+- **Fraction** — a quarter of the system''s risk, so €2.50 per trade.
+- **Number of trades** — 25 compliant trades minimum, about eight weeks.
+- **Quantity measured** — execution gap on entry and at the stop, in R, recorded separately.
+- **End of the stage** — the 25th compliant trade is closed; I recalculate net expectancy and date the calculation.
+REDAC: Fraction of the system''s risk | 120
+REDAC: Number of trades | 120
+REDAC: Quantity measured | 120
+REDAC: What ends the stage | 120
+REFUS: if it works | it works | if i''m comfortable | comfortable | if i win | if i''m winning | win | wins | winning | profit* | gain* | confiden* | i feel | feel* | pays off | positive
+POURQUOI: this word describes a result or a feeling. Twenty-five trades say nothing about the result — it would take 1,600 — and a feeling changes with the week. The end of a stage is a fact a third party can observe without asking you: a number of trades reached, a measurement obtained.
 
-EXF: What the platform must provide
-- Step A: a four-field form, **120 characters maximum** each, with the user''s system document shown permanently alongside. The "end of the stage" field refuses any entry containing a result word — "if it works", "if I''m comfortable", "if I''m winning" — and says why.
-- Step B: three fractions, the drawdown threshold taken from the profile, and a worst-case calculator that is visible but **not pre-filled**.
-- Step C: three records showing gross expectancy, execution cost, number of trades and computed standard error, with three selectable decisions — "back to simulation", "nothing is concluded", "the measurement does not stand in the way".
-- If the user''s system document exists, step A pre-fills the reference risk. **Fallback**: empty fields and an example stage available at all times, with a complete fictional system document.
+EXO: questions | Step B — the worst-case test
+CONSIGNE: Three fractions of your system''s risk, for a 25-trade stage. The worst case — all 25 trades losing — must stay below your stop threshold. The calculator does the arithmetic; the decision is still yours.
+FIXE: Capital | €1,000
+FIXE: System risk | 1 R = €10
+FIXE: Stop threshold | 10% of capital | Beginner rule 7
+FIXE: Fractions offered | 25% · 35% · 45% of 1 R
+CALCUL: pirecas
+QCM: Which ones pass the worst-case test over 25 trades?
+- All three: none goes above €4.50 per trade. | The amount per trade is modest, and that is exactly the back-to-front reasoning of chapter 2.2: the test is not about what feels bearable, it is about a threshold already written down. At 45%, 25 losses cost €112.50, that is 11.25% of capital.
+- > 25% and 35% only. | €62.50 and €87.50, that is 6.25% and 8.75% of capital: below the 10%. At 45%, the worst case reaches €112.50, that is 11.25% — the fraction fails narrowly, and it is that "narrowly" that gets it validated.
+- 25% only. | At 35%, the worst case is 25 × €3.50 = €87.50, that is 8.75%: below the threshold. A fraction that passes the test does not have to be more cautious than it.
+- None: a stage should risk nothing. | A stage that risks nothing measures nothing: execution gaps only exist with real money. The fraction has to pass the test, not avoid it.
+CHAMP: For the fraction that fails, maximum number of trades that would make it acceptable | 22 | 0 | trades | 22 × €4.50 = €99, that is 9.9%: below the threshold. At 23 trades, €103.50 goes over it. This is the part of the question that separates a rule understood from a rule learned: it turns a refusal into a workable stage — at the cost of a slightly less precise measurement than the 25 trades of chapter 2.1.
 
-EXF: Worked correction
-**Step B.** The largest fraction fails, and many users validate it anyway because the amount in euros stays modest. That is the back-to-front reasoning of chapter 2.2: the test is not about what feels bearable, it is about a threshold already written down. The second part of the question — the number of trades that would make the fraction acceptable — is what separates a rule understood from a rule learned.
-**Step C.** Record B is the one that traps people. Its net expectancy is clearly positive and the reader wants to conclude; its standard error is twice as large. Answering "the measurement does not stand in the way" on record B is the most frequent error in this whole module, and it is exactly the error of chapter 1.1 of the Intermediate track, committed a year later with something real at stake.', 10);
+EXO: releves | Step C — three records, three decisions
+CONSIGNE: For each record, choose a decision, then the figure that settles it. The standard error is calculated for you, from your system''s 1.2 R dispersion. Net expectancy is yours to see.
+DECISIONS: Back to simulation | Nothing is concluded | The measurement does not stand in the way
+GRANDEURS: Gross expectancy | Execution cost | Standard error | Number of trades
+RELEVE: Record A | 0.12 | 0.17 | 25 | 1.2 | 1 | 2 | The execution cost, 0.17 R, exceeds the gross expectancy on its own: net −0.05 R. The system loses once executed. No need for the standard error here: it is going live that has to be proved, not going back. The stage did exactly its job.
+RELEVE: Record B | 0.20 | 0.08 | 25 | 1.2 | 2 | 3,4 | Net +0.12 R, and you want to conclude. But the standard error is 0.24 R: twice the figure it brackets, because 25 trades do not measure an expectancy. Answering "the measurement does not stand in the way" here is the most frequent error in the module — the one from chapter 1.1 of the Intermediate track, committed a year later with something real at stake.
+RELEVE: Record C | 0.20 | 0.08 | 400 | 1.2 | 3 | 3,4 | The same net, +0.12 R, but over 400 trades: the standard error drops to 0.06 R, half the figure. The sign is established. The measurement does not stand in the way — it does not advise it either, and it says nothing about what you can afford to lose.
+
+EXF: What the exercise demonstrates
+The stage is for one thing only, and it is technical: measuring what execution costs you. It is validated by a threshold already written, not by an amount that feels bearable, and it ends with a fact, not a feeling. Of three records, two say "not now": that is the normal proportion, not a failure.', 10);
 insert into public.formation_chapitres (parcours, langue, module, numero, titre, corps, ordre) values
   ('experimente', 'en', 3, '3.1', 'What 1 R becomes when it is money', 'HOOK:
 Ten euros is nothing. Except that it is no longer ten euros: it is the first dated proof that your method can cost you something, and it has your name on it.
@@ -630,21 +702,30 @@ insert into public.formation_chapitres (parcours, langue, module, numero, titre,
   ('experimente', 'en', 5, 'EX', 'The system you stop', 'EXF: Skill assessed
 Goals 32 and 33: distinguish a bad run from decay by means of a test written before the observation; write and date a system stopping criterion, distinct from the abandonment criterion.
 
-EXF: Instructions
-**Step A.** Two sequences of 60 trades are shown to you, unlabelled. One comes from a healthy system going through a bad run, the other from a system whose expectancy has genuinely fallen. Say which is which.
-**Step B.** Write your stopping criterion: quantity, threshold, window, action. The calculator displays the false-alarm rate of what you write, live.
-**Step C.** Your own record — or the fallback one supplied — is run through the criterion you have just written, first on a rolling window then on disjoint windows. Compare the two answers.
+EXO: sequences | Step A — two systems, which one is healthy?
+CONSIGNE: Two sequences of 60 trades, unlabelled. One comes from a healthy system going through an unfavourable run; the other, from a system whose expectancy has really dropped. Say which is which — or say you cannot know.
+SEQ: System 1 | -1 | 1.2 | -1 | -1 | 2.9 | 1.6 | -1 | -1 | -0.5 | 0.9 | 1.4 | 0.9 | -1 | -0.4 | 1.5 | -1 | -0.8 | 1.1 | 1.9 | -0.1 | -1 | -1 | 2.9 | 1 | -0.4 | 2.5 | -1 | 0.1 | -1 | 1.6 | 0.9 | -1 | -0.6 | -1 | -1 | -1 | -1 | -1 | 0.6 | -1 | -1 | -1 | 0.5 | -0.3 | 1.1 | -1 | 1.8 | -1 | 0.9 | 1.3 | 0.9 | -1 | 0.2 | -0.4 | 0.6 | 1.1 | -1 | -0.3 | -1 | -1
+SEQ: System 2 | -1 | 1.3 | -0.7 | 0.9 | 1.9 | -1 | -1 | 0.7 | -0.4 | -0.5 | 1.4 | -1 | -0.9 | -1 | 0.3 | 0.9 | -0.9 | -1 | 0.5 | -1 | 0 | -1 | -1 | -0.8 | 3.2 | -1 | -1 | -0.9 | -1 | 0.3 | -1 | 2 | 1.2 | 3.1 | -1 | 1.6 | -0.9 | -0.5 | 0.5 | -1 | -1 | 1.3 | -1 | -1 | 1.4 | 1.5 | -1 | 0 | -1 | -0.3 | 1.1 | -0.7 | 0.9 | 0 | -1 | -1 | 2.9 | 2.4 | 1.1 | -1
+SAIN: 2
+REVELE: System 2 is the healthy one (expectancy +0.20 R); system 1 has deteriorated (−0.10 R). Over 60 trades, their observed averages are +0.03 R and +0.03 R, their worst cumulative losses 9.0 R and 9.1 R: indistinguishable. It would take about 640 (chapter 5.1). Whoever picked one picked on something other than the data — most often the shape of the curve, which module 1 of the Intermediate track already taught you not to read.
 
-EXF: What the platform must provide
-- Two sequences of 60 trades generated with genuinely different expectancies, displayed as an equity curve and as a record. No labels, no clues, and an "I cannot know" button.
-- Step B: four fields, plus a false-alarm-rate calculator that takes the standard deviation of the user''s system and updates on every keystroke. The "window" field offers rolling or disjoint, with no default value.
-- Step C: the user''s real statistics — net average R, standard deviation, number of trades on the current version. **Fallback** if they are missing or cover fewer than 100 trades: a supplied record of 240 trades, presented as another user''s, with the exercise running identically.
-- An export of the drafted criterion, dated, ready to add straight to the Intermediate track''s system document.
+EXO: critere | Steps B and C — your criterion, then your record
+CONSIGNE: Write your stopping criterion: a threshold, a window, an action. It watches the average R over the window. The calculator shows the false-alarm rate of what you write — the probability that a healthy system, the one in the step A document (+0.20 R, dispersion 1.2 R), triggers your criterion at least once over 240 trades. The "window" field offers rolling or disjoint, with no default. Once the criterion is written and dated, it is run over a record of 240 trades — another user''s, since the platform does not keep your statistics — on a rolling window, then on disjoint windows.
+FIXE: Healthy system | +0.20 R | dispersion 1.2 R per trade
+MU: 0.2
+SIGMA: 1.2
+HORIZON: 240
+ACTIONS: I go back to simulation | I halve the size | I suspend 20 trades and recalculate
+SERIE: -0.3 | -0.7 | 1.1 | 1.9 | -1 | 3.1 | 0.7 | -1 | -1 | 1.5 | -1 | -1 | -0.9 | 1.8 | -1 | 0.6 | -1 | 1 | 0.5 | 0.7 | -0.9 | 2.3 | -1 | -1 | -0.5 | -1 | 1.2 | 0.9 | -0.4 | -0.4 | 1.8 | -1 | -0.3 | 0.3 | 0.3 | 0.2 | 0 | 1.2 | 1 | 1.5 | 0.8 | -1 | -1 | -1 | -0.4 | -0.1 | 0.7 | 0.4 | -1 | 1.4 | 0.8 | -0.4 | -1 | 0.1 | -1 | 0.2 | 1.1 | 2.7 | 0.8 | -0.8 | -0.3 | 1.8 | -1 | 1.1 | 1.3 | 0.6 | 0.6 | -1 | 2.6 | 1 | -0.2 | -0.8 | -0.7 | -1 | 0.8 | 3.2 | 1.9 | -1 | -1 | 2.4 | -1 | -1 | 0.7 | 0.3 | -0.6 | 0 | 0.8 | -1 | 0.7 | 2 | -1 | -0.5 | 2.6 | 2.6 | 2.5 | -1 | 0.4 | -0.4 | -1 | -1 | -1 | -1 | -0.8 | -1 | -1 | -0.8 | -1 | -1 | 0.2 | 0.1 | -1 | 1.8 | -0.8 | 2 | -0.9 | -1 | -1 | 1.4 | 1.1 | 0.1 | -1 | -0.2 | -0.1 | -1 | 1.1 | -1 | -1 | -0.8 | -1 | -1 | -1 | -1 | -1 | -1 | -1 | -1 | -1 | -1 | 0 | -1 | -1 | -1 | 0.7 | -1 | -1 | -1 | -1 | -0.6 | -1 | 0.5 | 2.3 | -0.4 | 0.1 | 1 | 0.2 | -1 | -0.6 | 0.5 | -0.6 | 1.1 | 1.8 | -1 | 2.3 | -1 | -1 | 1.3 | -0.6 | -1 | -0.3 | -1 | 0.3 | -0.3 | 0.8 | 2.8 | -1 | 2.2 | 1.5 | 1.8 | 3.1 | 2.2 | -1 | 3.3 | 0.2 | 1.1 | -0.3 | 0.9 | -1 | -0.7 | -0.9 | 0.3 | -0.6 | 1.8 | 0.1 | -0.7 | 0.2 | 1.7 | 0.6 | 0.5 | -1 | -0.9 | -1 | -1 | -0.9 | -1 | 1.3 | -1 | 3.7 | 0.8 | 0.7 | 0.2 | -0.3 | -0.7 | -0.9 | 3.7 | 0.5 | -1 | 0.3 | -0.6 | 0.9 | 3.3 | 0.2 | -0.1 | 0.8 | -1 | -0.2 | 1.7 | 0.6 | 0 | 2 | 1.6 | 1.7 | 0.9 | -0.5 | 0.4 | -0.4 | -1 | 0.6 | 0.3 | -0.4 | -1
+POURQUOI: The threshold people write spontaneously is almost always too high, and the calculator then shows a false-alarm rate above 25%. The correction does not say which threshold to write: it asks you to lower it until the rate is acceptable to you, and to note the value you kept. Your tolerance is the free parameter, not the statistic.
+REVELE: The two windows gave different answers on the same record, which is the case for the vast majority of criteria. It is unsettling: part of your stopping decision depends on how often you look, and not on what your system does. Choosing the disjoint window is not a trick to stop less often: it is refusing to let the frequency of observation enter the decision.
+QCM: What does the difference between the two answers show?
+- The rolling window is more precise, since it looks more often. | It looks more often, so it finds more often — including unfavourable runs that a healthy system produces by itself. More alarms is not more precision: your false-alarm rate went up with it.
+- > Part of my stopping decision depends on how often I look, not on what my system does. | Exactly. That is why the disjoint window is not a trick to stop less often: it refuses to let the frequency of observation enter the decision.
+- My criterion is badly written: I change the threshold until the two agree. | Changing the threshold until they agree is fitting the criterion to the record — the overfitting of chapter 2.4 of the Intermediate track. The two windows diverge because they do not ask the same question, not because your threshold is wrong.
 
-EXF: Worked correction
-**Step A.** The right answer is **"I cannot know"**, and it is the only exercise in the whole track whose right answer is a refusal to answer. The two sequences are built to be indistinguishable over 60 trades: chapter 5.1 showed it would take about 640. A user who picks one has necessarily picked on something other than the data — most often on the shape of the curve, which is exactly what module 1 of the Intermediate track was already teaching them not to read.
-**Step B.** The threshold written spontaneously is almost always too high, and the calculator then shows a false-alarm rate above 25%. The correction does not say which threshold to write: it asks you to lower it until the rate is acceptable **to you**, and to note the value chosen. Your tolerance is the free parameter, not the statistic.
-**Step C.** The two windows give different answers on the same record in a majority of cases. That is the expected result and it is unsettling: it shows that part of your stopping decision comes down to how often you look, and not to what your system is doing. Choosing the disjoint window is not a trick for stopping less often — it is refusing to let the frequency of observation enter the decision.', 26);
+EXF: What the exercise demonstrates
+The only exercise in the track whose right answer is a refusal to answer: over 60 trades, two systems of opposite health look alike. The stopping criterion is therefore written beforehand, with a known false-alarm rate, and on windows that do not depend on how often you look.', 26);
 insert into public.formation_chapitres (parcours, langue, module, numero, titre, corps, ordre) values
   ('experimente', 'en', 6, '6.1', 'The broker: what you can check yourself', 'HOOK:
 No name appears in this chapter, and that is not a legal precaution. It is that the right criterion was never the provider''s identity: it is what you can verify about them without taking their word for it.
@@ -784,21 +865,83 @@ insert into public.formation_chapitres (parcours, langue, module, numero, titre,
   ('experimente', 'en', 6, 'EX', 'Your decision, dated', 'EXF: Skill assessed
 Goals 34, 35 and 36: list the checkable criteria for choosing a provider; build a record and the questions to put to a professional; state a dated decision argued from measurements.
 
-EXF: Instructions
-**Step A.** Three anonymised provider sheets are shown to you. For each, say which of the seven checks from chapter 6.1 are possible with the material supplied, and which are not.
-**Step B.** You are given a raw statement export. Build the seven-field record, then draw up the list of questions that record lets you put to a professional.
-**Step C.** Write your decision in five lines, from your own measurements, and date it.
+EXO: fiches | Step A — three sheets, seven checks
+CONSIGNE: Three provider sheets, entirely fictional: no name, no logo, no link. For each one, tick the chapter 6.1 checks that the elements provided allow you to carry out — yes or no, as the chapter asks. A vague mention does not allow the check.
+VERIF: Licence: regulator and number
+VERIF: Client-fund segregation: document and wording
+VERIF: Negative-balance protection: contractual or regulatory, and status
+VERIF: Standardised warning: published percentage
+VERIF: Execution policy: published, and what it says about stops
+VERIF: Rollover fees: where, in what form, with what notice
+VERIF: History: duration and export after closing
+FICHE: Sheet 1 | 1011010 | The most attractive sheet — tightest spread, most polished presentation — is the one where the execution policy is absent, where segregation is a promise without a document, and where the length of the history is not stated. Ranking it first means repeating, on an exercise screen, the chapter 6.1 mistake: choosing on the displayed spread.
+- Average advertised spread on EUR/USD: 0.2 pip.
+- Regulator: national authority of the country of establishment, licence number 4471.
+- Client funds "protected", with no further detail.
+- Negative-balance protection: contractual (article 12.3 of the contract), retail clients.
+- Retail client accounts that lose: 74%, figure published by the provider.
+- Rollover fees: schedule on the pricing page, modifiable with 30 days'' notice.
+- Account history viewable online.
+FICHE: Sheet 2 | 0100111 | Sober and better documented than the first, it is still incomplete: a licence without a number cannot be checked with the regulator, and the standardised warning is absent.
+- Licensed by a European regulator.
+- Terms and conditions, article 7: "client funds are held in accounts separate from the provider''s own".
+- Negative-balance protection "within the meaning of the applicable regulation".
+- Execution policy published (version 4): stop orders are executed at the first available price in the event of a price gap.
+- Rollover fees: schedule published in the fee terms, 60 days'' notice of changes.
+- Statements viewable five years after a position is closed, CSV export available.
+FICHE: Sheet 3 | 1001001 | The licence, the warning and the history can be checked. An execution policy "on request" is not a published policy, and a fee schedule without notice does not allow the sixth check.
+- Regulator: national authority of the country of establishment, licence number 2208.
+- Retail client accounts that lose: 68%, figure published by the provider.
+- Execution policy available on request from customer service.
+- Rollover fees: see the fee schedule.
+- History: statements viewable and exportable for 12 months after closing.
+BILAN: None of the three sheets allows all seven checks, and that is the expected result. The most attractive sheet is also the one where the execution policy is absent: readers who rank it first have repeated, on an exercise screen, exactly the chapter 6.1 mistake.
 
-EXF: What the platform must provide
-- Three **entirely fictional** sheets, with no name, no logo, no link: only the documentary items listed in chapter 6.1, some of them deliberately missing. No sheet must be "the right one".
-- Step B: a realistic raw export — rows out of order, surplus columns, costs in a separate column — and a seven-field grid to fill by dragging the columns.
-- Step C: a five-line form, pre-filled with the user''s real measurements from exercises 1, 2 and 5, and a dated export button to their system document.
-- **Fallback** if the user''s measurements are unavailable: the three sets of measurements from records A, B and C of chapter 2.4, the user choosing which one to work on. The decision produced is then marked "exercise" and is not added to the system document.
-- No screen in this track may offer a link, a button or a suggestion leading to opening a real account. That prohibition is a design element, not a preference.
+EXO: registre | Step B — the raw export, in seven fields
+CONSIGNE: Here is a raw statement export: columns in disorder, extra columns, fees in columns separate from the result. Place each column in the chapter 6.3 register field it belongs to — drag it, or click the column then the field. Useless columns stay outside. Then write the questions this register lets you ask a professional.
+CHAMPREG: Opening date and time, closing date and time | Open time, Close time
+CHAMPREG: Asset and side | Symbol, Type
+CHAMPREG: Position size | Volume
+CHAMPREG: Opening price obtained | Open price
+CHAMPREG: Closing price obtained | Close price
+CHAMPREG: Fees: spread, commissions, rollover fees | Spread, Commission, Swap
+CHAMPREG: Result, in the account currency | Profit
+POURQUOI: A register that leaves out the fee columns looks complete and is not: it is the one that will be missing when someone asks for a net figure.
+REGQ: The questions this register lets you ask a professional
+REVELE: The questions are not marked: their existence is enough. An exhaustive, factual, exportable register lets you ask a precise question, with a figure, instead of a vague one.
+COLONNE: Ticket | 100342 | 100338 | 100345
+COLONNE: Close price | 1.0838 | 1.0911 | 1.0872
+COLONNE: Commission | -0.70 | -0.70 | -0.70
+COLONNE: Volume | 0.05 | 0.05 | 0.04
+COLONNE: Open time | 2026.03.04 09:12 | 2026.03.03 14:40 | 2026.03.05 08:05
+COLONNE: S/L | 1.0830 | 1.0925 | 1.0850
+COLONNE: Profit | -10.00 | 13.50 | 9.80
+COLONNE: Symbol | EURUSD | EURUSD | EURUSD
+COLONNE: Swap | -0.12 | 0.00 | -0.08
+COLONNE: Close time | 2026.03.04 13:55 | 2026.03.04 09:30 | 2026.03.05 16:20
+COLONNE: T/P | 1.0890 | 1.0885 | 1.0905
+COLONNE: Type | buy | sell | buy
+COLONNE: Spread | 0.2 | 0.3 | 0.2
+COLONNE: Open price | 1.0850 | 1.0891 | 1.0841
+COLONNE: Comment |  | manual close |
 
-EXF: Worked correction
-**Step A.** None of the three sheets allows all seven checks, and that is the expected result. The most attractive sheet — tightest spread, smartest presentation — is also the one where the execution policy is missing. Users who rank it first have reproduced, on an exercise screen, exactly the error of chapter 6.1.
-**Step B.** The trap is the costs column, separated from the result in the raw export. A record that leaves it out looks complete and is not: it is the one column that will be missing the moment somebody asks for a net figure. The questions for the professional are not marked — their existence is enough.
-**Step C.** There is no right decision, and the correction does not judge the one taken. It checks one thing only: that line 5 names a measurable fact that would make you review it. "I''ll review when I feel more comfortable" is refused, for the exact reason of chapter 3.3 — a condition nobody can observe from outside will be observed favourably as soon as you want it to be.', 32);
+EXO: decision | Step C — your decision, in five lines
+CONSIGNE: The platform does not keep your measurements from exercises 1, 2 and 5: choose one of the three measurement sets of chapter 2.4. The decision you write is therefore an exercise; it is marked as such and is not added to your system document. Lines 1 to 3 are calculated; fill in lines 4 and 5. Line 5 must name a measurable fact that would make you review it.
+FIXE: Abandonment criterion | +0.10 R | written on the net figure, chapter 1.4
+MESURES: Record A | 0.12 | 0.17 | 25 | 1.2
+MESURES: Record B | 0.20 | 0.08 | 25 | 1.2
+MESURES: Record C | 0.20 | 0.08 | 400 | 1.2
+DECISIONS: Above the criterion | Below the criterion | Within the uncertainty
+LIGNE: Gross expectancy, and over how many trades
+LIGNE: Execution cost, and over how many trades
+LIGNE: Net expectancy, and its standard error
+LIGNE: What my criterion says
+REDAC: My decision, and what would have to change for me to review it | 160
+REFUS: comfortable | when i feel | i feel | ready | confiden* | later | one day | when the time comes | soon | when it gets better | i sense
+POURQUOI: this condition cannot be observed from outside: it will be observed as favourable as soon as you feel like it, which is the reason behind chapter 3.3. Name a fact a third party can check: a number of trades, a measured value, a date.
+REVELE: There is no right decision, and the correction does not judge the one you took. It checks one thing only: that line 5 names a measurable fact that would make you review it.
+
+EXF: What the exercise demonstrates
+No sheet is the right one, no record imposes a decision: the exercise checks that your review condition can be observed from outside. No screen in this track offers a link or a button leading to the opening of a real account; that is a design element, not a preference.', 32);
 
 commit;

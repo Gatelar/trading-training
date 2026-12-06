@@ -109,21 +109,60 @@ insert into public.formation_chapitres (parcours, langue, module, numero, titre,
   ('experimente', 'fr', 1, 'EX', 'Le même trade, deux prix', 'EXF: Compétence évaluée
 Objectifs 25 et 26 : mesurer l''écart entre prix demandé et prix obtenu et l''exprimer en R ; recalculer l''espérance d''un système en y intégrant ce coût, et conclure.
 
-EXF: Consigne
-**Étape A.** Douze décisions te sont présentées et exécutées en simulation parfaite. Relève le R moyen du relevé.
-**Étape B.** Les douze mêmes décisions sont rejouées, à l''identique, avec une exécution dégradée. Pour chacune, relève l''écart entre prix demandé et prix obtenu, à l''entrée puis à la sortie, et convertis-le en R.
-**Étape C.** Calcule l''espérance nette, compare-la au critère d''abandon fourni, et choisis ta conclusion parmi trois formulations imposées.
+EXO: execution | Étape A — la simulation parfaite
+CONSIGNE: Douze décisions te sont présentées, exécutées par une simulation parfaite : le prix obtenu est le prix demandé. Les prix sont ceux d''EUR/USD, avec un stop à 20 pips, donc 1 pip = 0,05 R. Relève le R moyen du relevé.
+ETAT: parfaite
+PIP: 0.0001 | 20
+FIXE: Stop | 20 pips | 1 pip = 0,05 R
+PRIX: 1 | long | 1.0850 | 1.0851 | 1.0830 | 1.0828
+PRIX: 2 | short | 1.0871 | 1.0871 | 1.0823 | 1.0823
+PRIX: 3 | long | 1.0843 | 1.0842 | 1.0823 | 1.0820
+PRIX: 4 | short | 1.0902 | 1.0902 | 1.0922 | 1.0924
+PRIX: 5 | long | 1.0866 | 1.0867 | 1.0926 | 1.0926
+PRIX: 6 | long | 1.0838 | 1.0838 | 1.0818 | 1.0816
+PRIX: 7 | short | 1.0889 | 1.0888 | 1.0857 | 1.0858
+PRIX: 8 | short | 1.0857 | 1.0858 | 1.0877 | 1.0879
+PRIX: 9 | long | 1.0831 | 1.0831 | 1.0811 | 1.0794
+PRIX: 10 | long | 1.0846 | 1.0847 | 1.0864 | 1.0864
+PRIX: 11 | short | 1.0894 | 1.0894 | 1.0869 | 1.0869
+PRIX: 12 | long | 1.0862 | 1.0861 | 1.0842 | 1.0839
+CHAMP: R moyen du relevé | 0.18 | 0.02 | R | +2,15 R sur douze décisions, soit +0,18 R par trade. C''est ce que la simulation parfaite a facturé : rien.
 
-EXF: Ce que la plateforme doit fournir
-- Un moteur d''exécution dégradée paramétrable, **asymétrique** entre l''entrée et la sortie au stop, tirant les écarts dans une distribution à queue épaisse : au moins l''un des douze trades doit porter un écart très supérieur aux onze autres.
-- Deux colonnes affichées en permanence, **prix demandé** et **prix obtenu**, et une troisième calculée automatiquement en R.
-- Un champ de saisie pour l''écart moyen en R, tolérance ±0,02 R, et un second pour l''espérance nette.
-- Étape C : trois conclusions sélectionnables — « passe le critère », « ne passe pas le critère », « ne conclut rien » — l''erreur-type étant affichée à côté.
-- **Repli** si l''exécution dégradée n''est pas disponible : deux relevés pré-calculés présentés côte à côte, la soustraction restant à la charge de l''utilisateur. L''énoncé doit alors dire explicitement que l''écart est lu et non vécu, et que c''est une perte pédagogique.
+EXO: execution | Étape B — les mêmes douze décisions, exécutées
+CONSIGNE: Les douze mêmes décisions sont rejouées à l''identique, avec une exécution dégradée. Elle t''est donnée ici sous forme de relevé précalculé : l''écart est lu, pas vécu, et c''est une perte pédagogique que les vingt-cinq trades du chapitre 1.2 compensent. Chaque ligne montre le prix demandé, le prix obtenu, et l''écart converti en R. Relève l''écart moyen, puis dis ce que tu fais du trade le plus coûteux.
+ETAT: degradee
+PIP: 0.0001 | 20
+FIXE: Stop | 20 pips | 1 pip = 0,05 R
+PRIX: 1 | long | 1.0850 | 1.0851 | 1.0830 | 1.0828
+PRIX: 2 | short | 1.0871 | 1.0871 | 1.0823 | 1.0823
+PRIX: 3 | long | 1.0843 | 1.0842 | 1.0823 | 1.0820
+PRIX: 4 | short | 1.0902 | 1.0902 | 1.0922 | 1.0924
+PRIX: 5 | long | 1.0866 | 1.0867 | 1.0926 | 1.0926
+PRIX: 6 | long | 1.0838 | 1.0838 | 1.0818 | 1.0816
+PRIX: 7 | short | 1.0889 | 1.0888 | 1.0857 | 1.0858
+PRIX: 8 | short | 1.0857 | 1.0858 | 1.0877 | 1.0879
+PRIX: 9 | long | 1.0831 | 1.0831 | 1.0811 | 1.0794
+PRIX: 10 | long | 1.0846 | 1.0847 | 1.0864 | 1.0864
+PRIX: 11 | short | 1.0894 | 1.0894 | 1.0869 | 1.0869
+PRIX: 12 | long | 1.0862 | 1.0861 | 1.0842 | 1.0839
+CHAMP: Écart moyen d''exécution, entrée et sortie confondues | 0.14 | 0.02 | R | Écart total de 1,65 R sur douze trades, soit 0,14 R par trade — le même ordre de grandeur que le relevé du chapitre 1.2.
+QCM: Le trade n° 9 porte un écart de 17 pips, très supérieur aux onze autres. Que fais-tu de cette ligne ?
+- Je la retire : c''est une anomalie, elle fausse la moyenne. | Geste naturel, et faux. Cet écart a réellement été subi : l''écarter revient à mesurer ton exécution en excluant les moments où elle est mauvaise. Ce seul trade porte 52 % du coût total.
+- > Je la garde : c''est un coût réellement subi, et il entre dans la moyenne. | Oui. La moyenne entre dans l''espérance. Sans ce trade, le coût moyen tomberait à 0,07 R par trade, et l''espérance nette serait fausse dans le sens flatteur.
+- Je la garde, mais je prends la médiane comme écart moyen. | La médiane vaut ici 0,10 R : une image confortable et fausse. C''est la moyenne qui entre dans l''espérance ; la médiane dit seulement à quoi ressemble un jour ordinaire.
 
-EXF: Correction commentée
-**Étape B.** Le piège est le trade à écart extrême. Beaucoup d''utilisateurs le traitent comme une anomalie et le retirent du calcul — geste naturel, et faux : c''est un coût réellement subi, et l''écarter revient à mesurer son exécution en excluant les moments où elle est mauvaise. Le relevé est construit pour que ce seul trade porte environ la moitié du coût total.
-**Étape C.** La bonne réponse est **« ne conclut rien »**. L''espérance nette calculée est positive, mais inférieure à son erreur-type. « Passe le critère » est tentant parce que le nombre est du bon côté ; « ne passe pas » l''est tout autant chez les lecteurs prudents. Les deux commettent la même faute — conclure sur un chiffre plus petit que son incertitude — et le module 1 de l''Intermédiaire l''interdit depuis 100 trades.', 5);
+EXO: questions | Étape C — l''espérance nette
+CONSIGNE: Calcule l''espérance nette avec les deux relevés des étapes A et B, compare-la au critère d''abandon, puis choisis ta conclusion. L''erreur-type est affichée à côté du critère.
+FIXE: Critère d''abandon | +0,10 R | écrit sur la nette, chapitre 1.4
+FIXE: Erreur-type de la nette | 0,47 R | écart-type 1,64 R ÷ √12
+CHAMP: Espérance nette | 0.04 | 0.02 | R | 0,18 − 0,14 = +0,04 R : sous le critère de +0,10 R.
+QCM: Que conclus-tu ?
+- Passe le critère. | Le chiffre est positif, et c''est ce qui tente. Mais face au critère de +0,10 R, +0,04 R est dessous, et surtout il ne se distingue pas de zéro.
+- Ne passe pas le critère. | Tentant, surtout chez les lecteurs prudents : +0,04 R est bien sous +0,10 R. Mais l''erreur-type vaut 0,47 R, soit près de douze fois le chiffre. Les deux réponses commettent la même faute : conclure sur un chiffre plus petit que son incertitude.
+- > Ne conclut rien. | L''espérance nette est positive, mais inférieure à son erreur-type : 0,04 R contre 0,47 R. Le module 1 de l''Intermédiaire interdit de conclure dans ce cas : c''est « je ne sais pas », le résultat le plus fréquent d''une analyse honnête.
+
+EXF: Ce que l''exercice démontre
+Un seul trade a porté 52 % du coût ; l''écarter aurait fait paraître l''exécution meilleure qu''elle n''est. Et la nette, correctement calculée, ne conclut rien : sur douze trades c''est l''issue attendue, pas un échec de l''exercice.', 5);
 insert into public.formation_chapitres (parcours, langue, module, numero, titre, corps, ordre) values
   ('experimente', 'fr', 2, '2.1', 'La première taille n''est pas la taille du système', 'HOOK:
 Ton document de système dit 1 %. Il a été rédigé par quelqu''un qui n''avait jamais payé un écart d''exécution de sa vie. Ce quelqu''un, c''est toi, il y a quelques mois.
@@ -216,20 +255,53 @@ insert into public.formation_chapitres (parcours, langue, module, numero, titre,
   ('experimente', 'fr', 2, 'EX', 'Le palier que tu écris', 'EXF: Compétence évaluée
 Objectif 27 : définir un palier de démarrage en taille réduite et écrire le critère de mesure — non de résultat — qui autorise sa réévaluation.
 
-EXF: Consigne
-**Étape A.** À partir de ton document de système, rédige ton palier : fraction, nombre de trades, grandeur mesurée, fin du palier.
-**Étape B.** Trois fractions te sont proposées avec ton seuil de drawdown. Dis lesquelles passent le test du pire cas, et pour celles qui échouent, donne le nombre de trades maximal qui les rendrait acceptables.
-**Étape C.** Trois relevés de fin de palier te sont présentés. Choisis pour chacun l''une des trois décisions, et justifie en citant la grandeur qui tranche.
+EXO: redaction | Étape A — ton palier, en quatre lignes
+CONSIGNE: Rédige ton palier à partir du document de système fourni. Quatre lignes, 120 caractères chacune : une ligne qui déborde est déjà une exception. La dernière refuse les mots de résultat, et le chapitre 2.2 dit pourquoi.
+DOC: Document de système — exemple fictif
+- **En-tête** — version 3, modifié le 2 mars, 142 trades depuis.
+- **Périmètre** — EUR/USD et BTC/USD. Structure en H4, entrée en H1.
+- **Entrée** — les deux derniers creux H4 montent, et le prix revient à moins de 10 pips d''une zone ayant produit au moins deux réactions.
+- **Invalidation** — sous le dernier creux H4. Stop entre 1 et 3 ATR.
+- **Gestion** — aucune intervention entre l''entrée et la sortie.
+- **Exposition** — 1 % du capital par trade, soit **1 R = 10 €** sur 1 000 €. Exposition cumulée maximale : 2 %.
+- **Critère d''abandon** — R moyen négatif sur 60 trades conformes consécutifs.
+- **Mesuré en simulation** — espérance +0,20 R, dispersion des résultats 1,2 R.
+EXEMPLE: Un palier d''exemple
+- **Fraction** — un quart du risque du système, soit 2,50 € par trade.
+- **Nombre de trades** — 25 trades conformes au minimum, environ huit semaines.
+- **Grandeur mesurée** — écart d''exécution à l''entrée et au stop, en R, relevés séparément.
+- **Fin du palier** — le 25e trade conforme est clos ; je recalcule l''espérance nette et je date le calcul.
+REDAC: Fraction du risque du système | 120
+REDAC: Nombre de trades | 120
+REDAC: Grandeur mesurée | 120
+REDAC: Ce qui met fin au palier | 120
+REFUS: si ça marche | ça marche | si ça fonctionne | ça fonctionne | à l''aise | si je gagne | gagn* | gain* | rentab* | profit* | bénéfic* | confian* | je le sens | je me sens | serein* | positif | positive
+POURQUOI: ce mot décrit un résultat ou un ressenti. Vingt-cinq trades ne disent rien du résultat — il en faudrait 1 600 — et un ressenti change avec la semaine. La fin d''un palier est un fait qu''un tiers constate sans t''interroger : un nombre de trades atteint, une mesure obtenue.
 
-EXF: Ce que la plateforme doit fournir
-- Étape A : un formulaire à quatre champs, **120 caractères maximum** chacun, avec le document de système de l''utilisateur affiché en permanence à côté. Le champ « fin du palier » refuse toute saisie contenant un mot de résultat — « si ça marche », « si je suis à l''aise », « si je gagne » — et affiche pourquoi.
-- Étape B : trois fractions, le seuil de drawdown repris du profil, et un calculateur de pire cas visible mais **non pré-rempli**.
-- Étape C : trois relevés affichant espérance brute, coût d''exécution, nombre de trades et erreur-type calculée, avec trois décisions sélectionnables — « retour en simulation », « rien ne se conclut », « la mesure ne s''y oppose pas ».
-- Si le document de système de l''utilisateur existe, l''étape A pré-remplit le risque de référence. **Repli** : champs vides et un palier d''exemple consultable en permanence, avec un document de système fictif complet.
+EXO: questions | Étape B — le test du pire cas
+CONSIGNE: Trois fractions du risque de ton système, pour un palier de 25 trades. Le pire cas — les 25 trades perdants — doit rester sous ton seuil d''arrêt. Le calculateur fait l''arithmétique ; la décision reste la tienne.
+FIXE: Capital | 1 000 €
+FIXE: Risque du système | 1 R = 10 €
+FIXE: Seuil d''arrêt | 10 % du capital | règle 7 du Débutant
+FIXE: Fractions proposées | 25 % · 35 % · 45 % de 1 R
+CALCUL: pirecas
+QCM: Lesquelles passent le test du pire cas sur 25 trades ?
+- Les trois : aucune ne dépasse 4,50 € par trade. | Le montant par trade est modeste, et c''est exactement le raisonnement inversé du chapitre 2.2 : le test ne porte pas sur ce qui semble supportable, il porte sur un seuil déjà écrit. À 45 %, 25 pertes coûtent 112,50 €, soit 11,25 % du capital.
+- > 25 % et 35 % seulement. | 62,50 € et 87,50 €, soit 6,25 % et 8,75 % du capital : sous les 10 %. À 45 %, le pire cas atteint 112,50 €, soit 11,25 % — la fraction échoue de peu, et c''est ce « de peu » qui la fait valider.
+- 25 % seulement. | À 35 %, le pire cas vaut 25 × 3,50 = 87,50 €, soit 8,75 % : sous le seuil. Une fraction qui passe le test n''a pas à être plus prudente que lui.
+- Aucune : un palier ne devrait rien risquer. | Un palier qui ne risque rien ne mesure rien : l''écart d''exécution n''existe qu''en argent réel. La fraction doit passer le test, pas l''éviter.
+CHAMP: Pour la fraction qui échoue, nombre de trades maximal qui la rendrait acceptable | 22 | 0 | trades | 22 × 4,50 € = 99 €, soit 9,9 % : sous le seuil. À 23 trades, 103,50 € le dépassent. C''est la partie de la question qui distingue une règle comprise d''une règle apprise : elle transforme un refus en palier praticable — au prix d''une mesure un peu moins précise que les 25 trades du chapitre 2.1.
 
-EXF: Correction commentée
-**Étape B.** La fraction la plus grande échoue, et beaucoup d''utilisateurs la valident quand même parce que le montant en euros reste modeste. C''est le raisonnement inversé du chapitre 2.2 : le test ne porte pas sur ce qui semble supportable, il porte sur un seuil déjà écrit. La seconde partie de la question — le nombre de trades qui rendrait la fraction acceptable — est celle qui distingue une règle comprise d''une règle apprise.
-**Étape C.** Le relevé B est celui qui piège. Son espérance nette est franchement positive et le lecteur veut conclure ; son erreur-type est deux fois plus grande que lui. Répondre « la mesure ne s''y oppose pas » sur le relevé B est l''erreur la plus fréquente de tout ce module, et c''est exactement l''erreur du chapitre 1.1 de l''Intermédiaire, commise un an plus tard sur un enjeu réel.', 10);
+EXO: releves | Étape C — trois relevés, trois décisions
+CONSIGNE: Pour chaque relevé, choisis une décision, puis la grandeur qui la tranche. L''erreur-type est calculée pour toi, à partir de la dispersion de 1,2 R de ton système. L''espérance nette, c''est à toi de la voir.
+DECISIONS: Retour en simulation | Rien ne se conclut | La mesure ne s''y oppose pas
+GRANDEURS: L''espérance brute | Le coût d''exécution | L''erreur-type | Le nombre de trades
+RELEVE: Relevé A | 0.12 | 0.17 | 25 | 1.2 | 1 | 2 | Le coût d''exécution, 0,17 R, dépasse à lui seul l''espérance brute : nette −0,05 R. Le système perd une fois exécuté. Pas besoin de l''erreur-type ici : c''est le passage en réel qui doit être prouvé, pas le retour. Le palier a fait exactement son travail.
+RELEVE: Relevé B | 0.20 | 0.08 | 25 | 1.2 | 2 | 3,4 | Nette +0,12 R, et tu veux conclure. Mais l''erreur-type vaut 0,24 R : deux fois le chiffre qu''elle encadre, parce que 25 trades ne mesurent pas une espérance. Répondre « la mesure ne s''y oppose pas » ici est l''erreur la plus fréquente du module — celle du chapitre 1.1 de l''Intermédiaire, commise un an plus tard sur un enjeu réel.
+RELEVE: Relevé C | 0.20 | 0.08 | 400 | 1.2 | 3 | 3,4 | La même nette, +0,12 R, mais sur 400 trades : l''erreur-type tombe à 0,06 R, la moitié du chiffre. Le signe est établi. La mesure ne s''y oppose pas — elle ne te le conseille pas non plus, et elle ne dit rien de ce que tu peux te permettre de perdre.
+
+EXF: Ce que l''exercice démontre
+Le palier ne sert qu''à une chose, et elle est technique : mesurer ce que te coûte l''exécution. Il se valide par un seuil déjà écrit, pas par un montant qui paraît supportable, et il se termine par un fait, pas par un ressenti. Sur trois relevés, deux disent « pas maintenant » : c''est la proportion normale, pas un échec.', 10);
 insert into public.formation_chapitres (parcours, langue, module, numero, titre, corps, ordre) values
   ('experimente', 'fr', 3, '3.1', 'Ce que 1 R devient quand c''est de l''argent', 'HOOK:
 Dix euros ne sont rien. Sauf que ce ne sont plus dix euros : c''est la première preuve datée que ta méthode peut te coûter quelque chose, et elle porte ton nom.
@@ -630,21 +702,30 @@ insert into public.formation_chapitres (parcours, langue, module, numero, titre,
   ('experimente', 'fr', 5, 'EX', 'Le système que tu arrêtes', 'EXF: Compétence évaluée
 Objectifs 32 et 33 : distinguer une série défavorable d''une dégradation au moyen d''un test écrit avant l''observation ; écrire et dater un critère d''arrêt de système, distinct du critère d''abandon.
 
-EXF: Consigne
-**Étape A.** Deux séquences de 60 trades te sont présentées, sans étiquette. L''une provient d''un système sain traversant une série défavorable, l''autre d''un système dont l''espérance a réellement chuté. Dis laquelle est laquelle.
-**Étape B.** Rédige ton critère d''arrêt : grandeur, seuil, fenêtre, action. Le calculateur affiche le taux de fausse alarme de ce que tu écris, en direct.
-**Étape C.** Ton propre relevé — ou celui fourni en repli — est passé au critère que tu viens d''écrire, sur fenêtre glissante puis sur fenêtres disjointes. Compare les deux réponses.
+EXO: sequences | Étape A — deux systèmes, lequel est sain ?
+CONSIGNE: Deux séquences de 60 trades, sans étiquette. L''une provient d''un système sain qui traverse une série défavorable ; l''autre, d''un système dont l''espérance a réellement chuté. Dis laquelle est laquelle — ou dis que tu ne peux pas le savoir.
+SEQ: Système 1 | -1 | 1.2 | -1 | -1 | 2.9 | 1.6 | -1 | -1 | -0.5 | 0.9 | 1.4 | 0.9 | -1 | -0.4 | 1.5 | -1 | -0.8 | 1.1 | 1.9 | -0.1 | -1 | -1 | 2.9 | 1 | -0.4 | 2.5 | -1 | 0.1 | -1 | 1.6 | 0.9 | -1 | -0.6 | -1 | -1 | -1 | -1 | -1 | 0.6 | -1 | -1 | -1 | 0.5 | -0.3 | 1.1 | -1 | 1.8 | -1 | 0.9 | 1.3 | 0.9 | -1 | 0.2 | -0.4 | 0.6 | 1.1 | -1 | -0.3 | -1 | -1
+SEQ: Système 2 | -1 | 1.3 | -0.7 | 0.9 | 1.9 | -1 | -1 | 0.7 | -0.4 | -0.5 | 1.4 | -1 | -0.9 | -1 | 0.3 | 0.9 | -0.9 | -1 | 0.5 | -1 | 0 | -1 | -1 | -0.8 | 3.2 | -1 | -1 | -0.9 | -1 | 0.3 | -1 | 2 | 1.2 | 3.1 | -1 | 1.6 | -0.9 | -0.5 | 0.5 | -1 | -1 | 1.3 | -1 | -1 | 1.4 | 1.5 | -1 | 0 | -1 | -0.3 | 1.1 | -0.7 | 0.9 | 0 | -1 | -1 | 2.9 | 2.4 | 1.1 | -1
+SAIN: 2
+REVELE: Le système 2 est le sain (espérance +0,20 R) ; le système 1 s''est dégradé (−0,10 R). Sur 60 trades, leurs moyennes observées sont +0,03 R et +0,03 R, leurs pires pertes cumulées 9,0 R et 9,1 R : indiscernables. Il en faudrait environ 640 (chapitre 5.1). Celui qui a tranché a tranché sur autre chose que les données — le plus souvent la forme de la courbe, que le module 1 de l''Intermédiaire apprenait déjà à ne pas lire.
 
-EXF: Ce que la plateforme doit fournir
-- Deux séquences de 60 trades générées avec des espérances réellement différentes, affichées en courbe de capital et en relevé. Aucune étiquette, aucun indice, et un bouton « je ne peux pas savoir ».
-- Étape B : quatre champs, plus un calculateur de taux de fausse alarme qui prend l''écart-type du système de l''utilisateur et se met à jour à chaque frappe. Le champ « fenêtre » propose glissante ou disjointe, sans valeur par défaut.
-- Étape C : les statistiques réelles de l''utilisateur — R moyen net, écart-type, nombre de trades sur la version en cours. **Repli** si elles sont absentes ou portent sur moins de 100 trades : un relevé fourni de 240 trades, présenté comme celui d''un autre utilisateur, et l''exercice se déroule à l''identique.
-- Un export du critère rédigé, daté, directement ajoutable au document de système de l''Intermédiaire.
+EXO: critere | Étapes B et C — ton critère, puis ton relevé
+CONSIGNE: Écris ton critère d''arrêt : un seuil, une fenêtre, une action. Il surveille le R moyen sur la fenêtre. Le calculateur affiche le taux de fausse alarme de ce que tu écris — la probabilité qu''un système sain, celui du document de l''étape A (+0,20 R, dispersion 1,2 R), déclenche ton critère au moins une fois sur 240 trades. Le champ « fenêtre » propose glissante ou disjointe, sans valeur par défaut. Une fois le critère écrit et daté, il est passé sur un relevé de 240 trades — celui d''un autre utilisateur, la plateforme ne conservant pas tes statistiques — sur fenêtre glissante, puis sur fenêtres disjointes.
+FIXE: Système sain | +0,20 R | dispersion 1,2 R par trade
+MU: 0.2
+SIGMA: 1.2
+HORIZON: 240
+ACTIONS: Je repasse en simulation | Je réduis la taille de moitié | Je suspends 20 trades et je recalcule
+SERIE: -0.3 | -0.7 | 1.1 | 1.9 | -1 | 3.1 | 0.7 | -1 | -1 | 1.5 | -1 | -1 | -0.9 | 1.8 | -1 | 0.6 | -1 | 1 | 0.5 | 0.7 | -0.9 | 2.3 | -1 | -1 | -0.5 | -1 | 1.2 | 0.9 | -0.4 | -0.4 | 1.8 | -1 | -0.3 | 0.3 | 0.3 | 0.2 | 0 | 1.2 | 1 | 1.5 | 0.8 | -1 | -1 | -1 | -0.4 | -0.1 | 0.7 | 0.4 | -1 | 1.4 | 0.8 | -0.4 | -1 | 0.1 | -1 | 0.2 | 1.1 | 2.7 | 0.8 | -0.8 | -0.3 | 1.8 | -1 | 1.1 | 1.3 | 0.6 | 0.6 | -1 | 2.6 | 1 | -0.2 | -0.8 | -0.7 | -1 | 0.8 | 3.2 | 1.9 | -1 | -1 | 2.4 | -1 | -1 | 0.7 | 0.3 | -0.6 | 0 | 0.8 | -1 | 0.7 | 2 | -1 | -0.5 | 2.6 | 2.6 | 2.5 | -1 | 0.4 | -0.4 | -1 | -1 | -1 | -1 | -0.8 | -1 | -1 | -0.8 | -1 | -1 | 0.2 | 0.1 | -1 | 1.8 | -0.8 | 2 | -0.9 | -1 | -1 | 1.4 | 1.1 | 0.1 | -1 | -0.2 | -0.1 | -1 | 1.1 | -1 | -1 | -0.8 | -1 | -1 | -1 | -1 | -1 | -1 | -1 | -1 | -1 | -1 | 0 | -1 | -1 | -1 | 0.7 | -1 | -1 | -1 | -1 | -0.6 | -1 | 0.5 | 2.3 | -0.4 | 0.1 | 1 | 0.2 | -1 | -0.6 | 0.5 | -0.6 | 1.1 | 1.8 | -1 | 2.3 | -1 | -1 | 1.3 | -0.6 | -1 | -0.3 | -1 | 0.3 | -0.3 | 0.8 | 2.8 | -1 | 2.2 | 1.5 | 1.8 | 3.1 | 2.2 | -1 | 3.3 | 0.2 | 1.1 | -0.3 | 0.9 | -1 | -0.7 | -0.9 | 0.3 | -0.6 | 1.8 | 0.1 | -0.7 | 0.2 | 1.7 | 0.6 | 0.5 | -1 | -0.9 | -1 | -1 | -0.9 | -1 | 1.3 | -1 | 3.7 | 0.8 | 0.7 | 0.2 | -0.3 | -0.7 | -0.9 | 3.7 | 0.5 | -1 | 0.3 | -0.6 | 0.9 | 3.3 | 0.2 | -0.1 | 0.8 | -1 | -0.2 | 1.7 | 0.6 | 0 | 2 | 1.6 | 1.7 | 0.9 | -0.5 | 0.4 | -0.4 | -1 | 0.6 | 0.3 | -0.4 | -1
+POURQUOI: Le seuil spontanément écrit est presque toujours trop haut, et le calculateur affiche alors un taux de fausse alarme supérieur à 25 %. La correction ne dit pas quel seuil écrire : elle demande de le baisser jusqu''à ce que le taux soit acceptable pour toi, et de noter la valeur retenue. Ta tolérance est le paramètre libre, pas la statistique.
+REVELE: Les deux fenêtres ont donné des réponses différentes sur le même relevé, ce qui est le cas pour la grande majorité des critères. C''est déstabilisant : une part de ta décision d''arrêt tient à la fréquence à laquelle tu regardes, et non à ce que fait ton système. Choisir la fenêtre disjointe n''est pas une astuce pour arrêter moins souvent : c''est refuser que la fréquence d''observation entre dans la décision.
+QCM: Que montre la différence entre les deux réponses ?
+- La fenêtre glissante est plus précise, puisqu''elle regarde plus souvent. | Elle regarde plus souvent, donc elle trouve plus souvent — y compris des séries défavorables qu''un système sain produit tout seul. Plus d''alarmes n''est pas plus de précision : ton taux de fausse alarme a monté avec elle.
+- > Une part de ma décision d''arrêt tient à la fréquence à laquelle je regarde, et non à ce que fait mon système. | Exactement. C''est pourquoi la fenêtre disjointe n''est pas une astuce pour arrêter moins souvent : elle refuse que la fréquence d''observation entre dans la décision.
+- Mon critère est mal écrit : je change le seuil jusqu''à ce que les deux se rejoignent. | Changer le seuil jusqu''à obtenir l''accord, c''est ajuster le critère au relevé — le surapprentissage du chapitre 2.4 de l''Intermédiaire. Les deux fenêtres divergent parce qu''elles ne posent pas la même question, pas parce que ton seuil est faux.
 
-EXF: Correction commentée
-**Étape A.** La bonne réponse est **« je ne peux pas savoir »**, et c''est le seul exercice de tout le parcours dont la bonne réponse est un refus de répondre. Les deux séquences sont construites pour être indiscernables sur 60 trades : le chapitre 5.1 a montré qu''il en faudrait environ 640. Un utilisateur qui tranche a nécessairement tranché sur autre chose que les données — le plus souvent sur la forme de la courbe, qui est exactement ce que le module 1 de l''Intermédiaire lui apprenait déjà à ne pas lire.
-**Étape B.** Le seuil spontanément écrit est presque toujours trop haut, et le calculateur affiche alors un taux de fausse alarme supérieur à 25 %. La correction ne dit pas quel seuil écrire : elle demande de le baisser jusqu''à ce que le taux soit acceptable **pour toi**, et de noter la valeur retenue. C''est ta tolérance qui est le paramètre libre, pas la statistique.
-**Étape C.** Les deux fenêtres donnent des réponses différentes sur le même relevé dans une majorité des cas. C''est le résultat attendu et il est déstabilisant : il montre qu''une part de ta décision d''arrêt tient à la fréquence à laquelle tu regardes, et non à ce que fait ton système. Choisir la fenêtre disjointe n''est pas une astuce pour arrêter moins souvent — c''est refuser que la fréquence d''observation entre dans la décision.', 26);
+EXF: Ce que l''exercice démontre
+Le seul exercice du parcours dont la bonne réponse est un refus de répondre : sur 60 trades, deux systèmes de santé opposée se ressemblent. Le critère d''arrêt s''écrit donc avant, avec un taux de fausse alarme connu, et sur des fenêtres qui ne dépendent pas de la fréquence à laquelle tu regardes.', 26);
 insert into public.formation_chapitres (parcours, langue, module, numero, titre, corps, ordre) values
   ('experimente', 'fr', 6, '6.1', 'Le courtier : ce que tu peux vérifier toi-même', 'HOOK:
 Aucun nom ne figure dans ce chapitre, et ce n''est pas une précaution juridique. C''est que le bon critère n''a jamais été l''identité du prestataire : c''est ce que tu peux vérifier de lui sans le croire sur parole.
@@ -784,21 +865,83 @@ insert into public.formation_chapitres (parcours, langue, module, numero, titre,
   ('experimente', 'fr', 6, 'EX', 'Ta décision, datée', 'EXF: Compétence évaluée
 Objectifs 34, 35 et 36 : énumérer les critères de choix vérifiables d''un prestataire ; constituer une tenue de registre et les questions à poser à un professionnel ; formuler une décision datée et argumentée sur des mesures.
 
-EXF: Consigne
-**Étape A.** Trois fiches de prestataires anonymisées te sont présentées. Pour chacune, dis lesquelles des sept vérifications du chapitre 6.1 sont possibles avec les éléments fournis, et lesquelles ne le sont pas.
-**Étape B.** Un export brut de relevé t''est donné. Constitue le registre à sept champs, puis dresse la liste des questions que ce registre permet de poser à un professionnel.
-**Étape C.** Rédige ta décision en cinq lignes, à partir de tes propres mesures, et date-la.
+EXO: fiches | Étape A — trois fiches, sept vérifications
+CONSIGNE: Trois fiches de prestataires, entièrement fictives : sans nom, sans logo, sans lien. Pour chacune, coche les vérifications du chapitre 6.1 que les éléments fournis permettent de mener — oui ou non, comme le chapitre le demande. Une mention floue ne permet pas la vérification.
+VERIF: Agrément : régulateur et numéro
+VERIF: Ségrégation des fonds : document et formulation
+VERIF: Solde négatif : contractuel ou réglementaire, et statut
+VERIF: Avertissement standardisé : pourcentage publié
+VERIF: Politique d''exécution : publiée, et ce qu''elle dit des stops
+VERIF: Frais de report : où, sous quelle forme, avec quel préavis
+VERIF: Historique : durée et export après clôture
+FICHE: Fiche 1 | 1011010 | La fiche la plus attrayante — spread le plus serré, présentation la plus soignée — est celle où la politique d''exécution est absente, où la ségrégation reste une promesse sans document, et où la durée de l''historique n''est pas dite. La classer première, c''est refaire sur un écran d''exercice l''erreur du chapitre 6.1 : choisir sur le spread affiché.
+- Spread moyen annoncé sur EUR/USD : 0,2 pip.
+- Régulateur : autorité nationale du pays d''établissement, numéro d''agrément 4471.
+- Fonds des clients « protégés », sans autre précision.
+- Protection contre le solde négatif : contractuelle (article 12.3 du contrat), clients particuliers.
+- Comptes de clients particuliers perdants : 74 %, chiffre publié par le prestataire.
+- Frais de report : barème sur la page tarifaire, modifiable avec un préavis de 30 jours.
+- Historique de compte consultable en ligne.
+FICHE: Fiche 2 | 0100111 | Sobre et plus documentée que la première, elle reste incomplète : un agrément sans numéro ne se vérifie pas chez le régulateur, et l''avertissement standardisé est absent.
+- Agréé par un régulateur européen.
+- Conditions générales, article 7 : « les fonds des clients sont détenus sur des comptes distincts de ceux du prestataire ».
+- Protection du solde négatif « au sens de la réglementation applicable ».
+- Politique d''exécution publiée (version 4) : les ordres stop sont exécutés au premier prix disponible en cas de saut de cotation.
+- Frais de report : grille publiée dans les conditions tarifaires, préavis de modification de 60 jours.
+- Relevés consultables cinq ans après la clôture d''une position, export CSV disponible.
+FICHE: Fiche 3 | 1001001 | L''agrément, l''avertissement et l''historique se vérifient. Une politique d''exécution « sur demande » n''est pas une politique publiée, et une grille de frais sans préavis ne permet pas la sixième vérification.
+- Régulateur : autorité nationale du pays d''établissement, numéro d''agrément 2208.
+- Comptes de clients particuliers perdants : 68 %, chiffre publié par le prestataire.
+- Politique d''exécution disponible sur demande auprès du service client.
+- Frais de report : voir la grille tarifaire.
+- Historique : relevés consultables et exportables pendant 12 mois après la clôture.
+BILAN: Aucune des trois fiches ne permet les sept vérifications, et c''est le résultat attendu. La fiche la plus attrayante est aussi celle où la politique d''exécution est absente : les lecteurs qui la classent première ont refait, sur un écran d''exercice, exactement l''erreur du chapitre 6.1.
 
-EXF: Ce que la plateforme doit fournir
-- Trois fiches **entièrement fictives**, sans nom, sans logo, sans lien : uniquement les éléments documentaires listés au chapitre 6.1, dont certains volontairement absents. Aucune fiche ne doit être « la bonne ».
-- Étape B : un export brut réaliste — lignes en désordre, colonnes surnuméraires, frais dans une colonne séparée — et une grille à sept champs à remplir par glisser-déposer des colonnes.
-- Étape C : un formulaire à cinq lignes, pré-rempli avec les mesures réelles de l''utilisateur issues des exercices 1, 2 et 5, et un bouton d''export daté vers son document de système.
-- **Repli** si les mesures de l''utilisateur sont indisponibles : les trois jeux de mesures des relevés A, B et C du chapitre 2.4, l''utilisateur choisissant celui qu''il traite. La décision produite est alors marquée « exercice » et n''est pas versée au document de système.
-- Aucun écran de ce parcours ne doit proposer de lien, de bouton ou de suggestion menant à l''ouverture d''un compte réel. Cette interdiction est un élément de conception, pas une préférence.
+EXO: registre | Étape B — l''export brut, en sept champs
+CONSIGNE: Voici un export brut de relevé : colonnes dans le désordre, colonnes en trop, frais dans des colonnes séparées du résultat. Place chaque colonne dans le champ du registre du chapitre 6.3 auquel elle appartient — glisse-la, ou clique la colonne puis le champ. Les colonnes inutiles restent dehors. Puis écris les questions que ce registre te permet de poser à un professionnel.
+CHAMPREG: Date et heure d''ouverture, date et heure de clôture | Open time, Close time
+CHAMPREG: Actif et sens | Symbol, Type
+CHAMPREG: Taille de la position | Volume
+CHAMPREG: Prix d''ouverture obtenu | Open price
+CHAMPREG: Prix de clôture obtenu | Close price
+CHAMPREG: Frais : spread, commissions, frais de report | Spread, Commission, Swap
+CHAMPREG: Résultat, dans la devise du compte | Profit
+POURQUOI: Un registre qui laisse de côté les colonnes de frais paraît complet et ne l''est pas : c''est la seule qui manquera quand quelqu''un demandera un chiffre net.
+REGQ: Les questions que ce registre te permet de poser à un professionnel
+REVELE: Les questions ne sont pas notées : leur existence suffit. Un registre exhaustif, factuel et exportable permet de poser une question précise, avec un chiffre, au lieu d''en poser une vague.
+COLONNE: Ticket | 100342 | 100338 | 100345
+COLONNE: Close price | 1.0838 | 1.0911 | 1.0872
+COLONNE: Commission | -0.70 | -0.70 | -0.70
+COLONNE: Volume | 0.05 | 0.05 | 0.04
+COLONNE: Open time | 2026.03.04 09:12 | 2026.03.03 14:40 | 2026.03.05 08:05
+COLONNE: S/L | 1.0830 | 1.0925 | 1.0850
+COLONNE: Profit | -10.00 | 13.50 | 9.80
+COLONNE: Symbol | EURUSD | EURUSD | EURUSD
+COLONNE: Swap | -0.12 | 0.00 | -0.08
+COLONNE: Close time | 2026.03.04 13:55 | 2026.03.04 09:30 | 2026.03.05 16:20
+COLONNE: T/P | 1.0890 | 1.0885 | 1.0905
+COLONNE: Type | buy | sell | buy
+COLONNE: Spread | 0.2 | 0.3 | 0.2
+COLONNE: Open price | 1.0850 | 1.0891 | 1.0841
+COLONNE: Comment |  | manual close |
 
-EXF: Correction commentée
-**Étape A.** Aucune des trois fiches ne permet les sept vérifications, et c''est le résultat attendu. La fiche la plus attrayante — spread le plus serré, présentation la plus soignée — est aussi celle où la politique d''exécution est absente. Les utilisateurs qui la classent première ont refait, sur un écran d''exercice, exactement l''erreur du chapitre 6.1.
-**Étape B.** Le piège est la colonne des frais, séparée du résultat dans l''export brut. Un registre qui la laisse de côté paraît complet et ne l''est pas : c''est la seule colonne qui manquera au moment où quelqu''un demandera un chiffre net. Les questions au professionnel, elles, ne sont pas notées — leur existence suffit.
-**Étape C.** Il n''y a pas de bonne décision, et la correction ne juge pas celle qui est prise. Elle vérifie une seule chose : que la ligne 5 nomme un fait mesurable qui la ferait revoir. « Je reverrai quand je serai plus à l''aise » est refusé, pour la raison exacte du chapitre 3.3 — une condition qu''on ne peut pas constater de l''extérieur sera constatée favorablement dès qu''on en aura envie.', 32);
+EXO: decision | Étape C — ta décision, en cinq lignes
+CONSIGNE: La plateforme ne conserve pas tes mesures des exercices 1, 2 et 5 : choisis l''un des trois jeux de mesures du chapitre 2.4. La décision que tu écris est donc un exercice ; elle est marquée comme telle et n''est pas versée à ton document de système. Les lignes 1 à 3 sont calculées ; remplis les lignes 4 et 5. La ligne 5 doit nommer un fait mesurable qui te la ferait revoir.
+FIXE: Critère d''abandon | +0,10 R | écrit sur la nette, chapitre 1.4
+MESURES: Relevé A | 0.12 | 0.17 | 25 | 1.2
+MESURES: Relevé B | 0.20 | 0.08 | 25 | 1.2
+MESURES: Relevé C | 0.20 | 0.08 | 400 | 1.2
+DECISIONS: Au-dessus du critère | En dessous du critère | Dans l''incertitude
+LIGNE: Espérance brute, et sur combien de trades
+LIGNE: Coût d''exécution, et sur combien de trades
+LIGNE: Espérance nette, et son erreur-type
+LIGNE: Ce que dit mon critère
+REDAC: Ma décision, et ce qui devrait changer pour que je la revoie | 160
+REFUS: à l''aise | quand je me sens | je me sens | prêt* | pret* | confian* | plus tard | un jour | le moment venu | bientôt | quand ça ira | je le sens
+POURQUOI: cette condition ne se constate pas de l''extérieur : elle sera constatée favorablement dès que tu en auras envie, c''est la raison du chapitre 3.3. Nomme un fait qu''un tiers peut vérifier : un nombre de trades, une valeur mesurée, une date.
+REVELE: Il n''y a pas de bonne décision, et la correction ne juge pas celle que tu as prise. Elle vérifie une seule chose : que la ligne 5 nomme un fait mesurable qui la ferait revoir.
+
+EXF: Ce que l''exercice démontre
+Aucune fiche n''est la bonne, aucun relevé n''impose une décision : l''exercice vérifie que ta condition de révision se constate de l''extérieur. Aucun écran de ce parcours ne propose de lien ni de bouton menant à l''ouverture d''un compte réel ; c''est un élément de conception, pas une préférence.', 32);
 
 commit;

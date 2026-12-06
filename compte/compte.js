@@ -30,9 +30,11 @@
     const quotaCard = document.getElementById('quotaCard');
 
     if (isActive) {
-        planLabel.textContent = 'Trader actif';
-        planTag.textContent = sub.plan || 'illimité';
+        // Textes via i18n : le libellé doit suivre la langue, il n'est plus écrit en dur.
+        planLabel.setAttribute('data-i18n', 'plan.proTitle');
+        planTag.setAttribute('data-i18n', 'plan.proBadge');
         planTag.classList.add('tag-pro');
+        if (typeof ttApplyTranslations === 'function') ttApplyTranslations(ttGetLang());
         if (quotaCard) quotaCard.style.display = 'none';
         const params = new URLSearchParams(window.location.search);
         if (params.get('checkout') === 'success') {
@@ -40,8 +42,9 @@
         }
     }
 
-    const startOfDay = new Date();
-    startOfDay.setHours(0, 0, 0, 0);
+    // Jour UTC, comme la règle côté base (supabase/sql/014_free_tier.sql).
+    const now = new Date();
+    const startOfDay = new Date(Date.UTC(now.getUTCFullYear(), now.getUTCMonth(), now.getUTCDate()));
 
     const { count, error } = await supabaseClient
         .from('exercise_logs')

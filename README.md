@@ -51,18 +51,26 @@ Symétriquement à l'accompagnement en amont, la profondeur du debrief **après*
 
 Les questions/biais par niveau sont dans `DEBRIEF_QUESTIONS` et `BIAS_ITEMS` (`trading-trainer-prototype.jsx`). Les réponses ne sont pas encore sauvegardées entre les sessions (juste en mémoire le temps de l'exercice) — une vraie sauvegarde (table Supabase) serait l'étape suivante si on veut un historique de progression.
 
-## Comptes utilisateurs et quotas
+## Plans, quotas et paywall
 
-- Authentification réelle via **Supabase Auth** (inscription/connexion par email + mot de passe)
-- Visiteurs non connectés : **1 exercice/jour**
-- Inscrits gratuits : **3 exercices/jour** (suivi dans la table Supabase `exercise_logs`)
-- Page **Abonnement** avec prix encore en `???` (pas de paiement réel branché)
-- Page **Mon compte** : infos utilisateur + quota du jour restant
+Positionnement : « le simulateur de vol du trading ». Aucune promesse de gain, aucun conseil, aucun lien courtier.
+
+| | Visiteur | Découverte (gratuit) | Illimité (payant) |
+|---|---|---|---|
+| Exercices | 1 / jour | 3 / jour | illimités |
+| Niveaux | Débutant | Débutant | Débutant, Intermédiaire, Expérimenté |
+| Débrief | basique | basique (résultat + R) ; biais et débrief IA floutés | complet, analyse des biais, débrief IA |
+| Formation | aperçu : connexion requise | Module 1 du parcours Débutant | tous les modules |
+
+- Prix : 9,99 €/mois ou 99 €/an (2 mois offerts) en FR ; $9.99 / $99 en EN **dès que les price_ USD sont renseignés** (`abonnement/abonnement.js` et `create-checkout-session/index.ts`). Sans eux, l'EN affiche l'euro, la devise réellement facturée.
+- Le jour d'un quota est le **jour UTC**, côté client comme côté base.
+- Règle faisant foi : `supabase/sql/014_free_tier.sql` (trigger sur `exercise_logs`, politique de lecture du Module 1). Le contenu de la formation et le débrief IA (`coach-debrief`) sont protégés côté serveur. Le simulateur lui-même tourne dans le navigateur : son quota borne le journal, pas l'exécution du code.
+- Langue par défaut : celle du navigateur (FR si `fr`, sinon EN) ; un choix enregistré prime.
 
 ## Structure du projet
 
 ```
-trading-training/
+tapesense/
 ├── index.html                      # Page d'accueil (hero, ticker live, niveaux, CTA)
 ├── style.css / app.js               # Styles et animations de la page d'accueil
 ├── auth-state.js                    # Affiche l'état de connexion dans la top-bar (partout)
@@ -72,7 +80,7 @@ trading-training/
 ├── data/
 │   └── macro-events-eurusd.js       # Vraies dates de décisions BCE pour le contexte EUR/USD
 ├── authentification/                # Connexion / inscription (panneau coulissant, Supabase Auth)
-├── abonnement/                      # Page abonnement (prix en attente)
+├── abonnement/                      # Page abonnement (offres, tableau comparatif, Stripe)
 ├── compte/                          # Page "Mon compte"
 └── images/                          # Visuels des cartes de niveaux
 ```

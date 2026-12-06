@@ -1,74 +1,106 @@
 <!DOCTYPE html>
-<html lang="fr">
+<html lang="en">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>TapeSense - Abonnement</title>
-    <link rel="stylesheet" href="../style.css?v=7">
-    <link rel="stylesheet" href="abonnement.css">
+    <title data-i18n-title="meta.planTitle">TapeSense — Subscription</title>
+    <link rel="stylesheet" href="../style.css?v=8">
+    <link rel="stylesheet" href="abonnement.css?v=2">
     <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
     <script src="../supabase-client.js"></script>
-    <script src="../i18n.js?v=12"></script>
+    <script src="../i18n.js?v=13"></script>
 </head>
 <body>
 
     <header class="top-bar">
         <a href="../index.html" class="logo-container">
-            <img src="../logott.png" alt="Logo TapeSense" class="logo">
+            <img src="../logott.png" alt="TapeSense logo" class="logo">
         </a>
         <div class="top-bar-right">
             <div id="langToggle"></div>
             <div class="top-bar-actions" id="topBarActions" data-prefix="../">
-<a href="../apprendre/apprendre.html" class="btn-secondary top-bar-plan" data-i18n="nav.formation">Formation</a>
-<a href="../authentification/authentification.html" class="btn-login" data-i18n="nav.login">Se connecter</a>
+<a href="../apprendre/apprendre.html" class="btn-secondary top-bar-plan" data-i18n="nav.formation">Training</a>
+<a href="../authentification/authentification.html" class="btn-login" data-i18n="nav.login">Log in</a>
         </div>
         </div>
     </header>
 
     <section class="plan-hero reveal">
-        <span class="eyebrow" data-i18n="plan.eyebrow">Abonnement</span>
-        <h1 data-i18n="plan.title">Passe à l'entraînement illimité</h1>
-        <p class="plan-subtitle" data-i18n="plan.subtitle" data-i18n-html>Pour l'instant, seule la partie <strong>entraînement</strong> est disponible sur TapeSense — la formation complète arrive plus tard.</p>
+        <span class="eyebrow" data-i18n="plan.eyebrow">Subscription</span>
+        <h1 data-i18n="plan.title">Go unlimited on training</h1>
+        <p class="plan-subtitle" data-i18n="plan.subtitle" data-i18n-html>Discovery gets you started. <strong>Unlimited</strong> removes the daily cap and opens all three levels, the full debrief and the entire written curriculum.</p>
     </section>
 
     <section class="plan-grid">
         <article class="plan-card reveal">
-            <span class="plan-badge" data-i18n="plan.freeBadge">Gratuit</span>
-            <h2 data-i18n="plan.freeTitle">Découverte</h2>
-            <p class="plan-price">0 €<span data-i18n="plan.perMonth">/mois</span></p>
+            <span class="plan-badge" data-i18n="plan.freeBadge">Free</span>
+            <h2 data-i18n="plan.freeTitle">Discovery</h2>
+            <p class="plan-price"><span class="plan-price-free" data-i18n="plan.freePrice" style="font-size:inherit;color:inherit;">$0</span><span data-i18n="plan.perMonth">/month</span></p>
             <ul class="plan-features">
-                <li><span class="check">✓</span> <span data-i18n="plan.freeFeature1">3 exercices par jour</span></li>
-                <li><span class="check">✓</span> <span data-i18n="plan.featureLevels">Accès aux 3 niveaux</span></li>
-                <li class="is-disabled"><span class="check">–</span> <span data-i18n="plan.featureFormation">Formation complète (à venir)</span></li>
+                <li><span class="check">✓</span> <span data-i18n="plan.freeFeature1">3 exercises per day</span></li>
+                <li><span class="check">✓</span> <span data-i18n="plan.freeFeatureLevels">Beginner level only</span></li>
+                <li><span class="check">✓</span> <span data-i18n="plan.freeFeatureDebrief">Basic debrief (result + R)</span></li>
+                <li><span class="check">✓</span> <span data-i18n="plan.freeFeatureFormation">Curriculum: Module 1 preview</span></li>
             </ul>
-            <span class="plan-current" id="currentPlanTag" data-i18n="plan.currentPlan">Ton offre actuelle</span>
+            <span class="plan-current" id="currentPlanTag" data-i18n="plan.currentPlan">Your current plan</span>
         </article>
 
         <article class="plan-card plan-card--highlight reveal">
-            <span class="plan-badge" data-i18n="plan.proBadge">Illimité</span>
-            <h2 data-i18n="plan.proTitle">Trader actif</h2>
+            <span class="plan-badge" data-i18n="plan.proBadge">Unlimited</span>
+            <h2 data-i18n="plan.proTitle">TapeSense Unlimited</h2>
 
             <div class="plan-toggle">
-                <button class="plan-toggle-btn active" data-plan="monthly" id="toggleMonthly" data-i18n="plan.toggleMonthly">Mensuel</button>
-                <button class="plan-toggle-btn" data-plan="annual" id="toggleAnnual"><span data-i18n="plan.toggleAnnual">Annuel</span> <span class="plan-toggle-badge">-17%</span></button>
+                <button class="plan-toggle-btn active" data-plan="monthly" id="toggleMonthly" data-i18n="plan.toggleMonthly">Monthly</button>
+                <button class="plan-toggle-btn" data-plan="annual" id="toggleAnnual"><span data-i18n="plan.toggleAnnual">Annual</span> <span class="plan-toggle-badge" data-i18n="plan.toggleAnnualBadge">2 months free</span></button>
             </div>
 
-            <p class="plan-price" id="planPrice">9,99 €<span data-i18n="plan.perMonth">/mois</span></p>
-            <p class="plan-note" data-i18n="plan.testNote">Tarif de test (mode Stripe Test) — le prix définitif n'est pas encore fixé.</p>
+            <p class="plan-price" id="planPrice">$9.99<span>/month</span></p>
+            <p class="plan-note" id="planNote"></p>
             <ul class="plan-features">
-                <li><span class="check">✓</span> <span data-i18n="plan.featureUnlimited">Exercices illimités</span></li>
-                <li><span class="check">✓</span> <span data-i18n="plan.featureLevels">Accès aux 3 niveaux</span></li>
-                <li class="is-disabled"><span class="check">–</span> <span data-i18n="plan.featureFormation">Formation complète (à venir)</span></li>
+                <li><span class="check">✓</span> <span data-i18n="plan.featureUnlimited">Unlimited exercises</span></li>
+                <li><span class="check">✓</span> <span data-i18n="plan.featureLevels">All 3 levels: Beginner, Intermediate, Experienced</span></li>
+                <li><span class="check">✓</span> <span data-i18n="plan.featureDebrief">Full debrief with cognitive-bias analysis</span></li>
+                <li><span class="check">✓</span> <span data-i18n="plan.featureFormation">Full structured curriculum + downloadable PDFs (plus ongoing updates)</span></li>
             </ul>
-            <button class="btn-primary plan-cta" id="subscribeBtn" data-i18n="plan.subscribeButton">S'abonner (mode test)</button>
+            <button class="btn-primary plan-cta" id="subscribeBtn" data-i18n="plan.subscribeButton">Go Unlimited</button>
             <p class="plan-error" id="planError"></p>
         </article>
     </section>
 
-    <p class="plan-footnote reveal" data-i18n="plan.footnote">Seul l'entraînement est proposé actuellement. La formation (cours, coaching) n'est pas encore disponible et sera ajoutée plus tard. Le paiement est actuellement en mode test Stripe — aucune carte réelle n'est débitée.</p>
+    <section class="plan-compare reveal">
+        <h2 data-i18n="plan.cmpTitle">Plan comparison</h2>
+        <table>
+            <thead>
+                <tr>
+                    <th scope="col" data-i18n="plan.cmpFeature">Feature</th>
+                    <th scope="col" data-i18n="plan.cmpFree">Discovery</th>
+                    <th scope="col" class="is-pro" data-i18n="plan.cmpPro">Unlimited</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr><th scope="row" data-i18n="plan.cmpExercises">Exercises</th><td data-i18n="plan.cmpExercisesFree">3 per day</td><td class="is-pro" data-i18n="plan.cmpExercisesPro">Unlimited</td></tr>
+                <tr><th scope="row" data-i18n="plan.cmpLevels">Levels</th><td data-i18n="plan.cmpLevelsFree">Beginner</td><td class="is-pro" data-i18n="plan.cmpLevelsPro">Beginner, Intermediate, Experienced</td></tr>
+                <tr><th scope="row" data-i18n="plan.cmpDebrief">Debrief</th><td data-i18n="plan.cmpDebriefFree">Basic: result + R</td><td class="is-pro" data-i18n="plan.cmpDebriefPro">Full + cognitive-bias analysis</td></tr>
+                <tr><th scope="row" data-i18n="plan.cmpFormation">Written curriculum</th><td data-i18n="plan.cmpFormationFree">Module 1 preview</td><td class="is-pro" data-i18n="plan.cmpFormationPro">All modules</td></tr>
+                <tr><th scope="row" data-i18n="plan.cmpPdf">Downloadable PDFs</th><td data-i18n="plan.cmpPdfFree">Not included</td><td class="is-pro" data-i18n="plan.cmpPdfPro">Included</td></tr>
+            </tbody>
+        </table>
+    </section>
+
+    <p class="plan-footnote reveal" data-i18n="plan.footnote">Cancel any time. Payment is currently in Stripe test mode: no real card is charged.</p>
+
+    <footer class="site-footer">
+        <span class="brand">TapeSense</span>
+        <p class="site-disclaimer" data-i18n="disclaimer">Educational simulation only. Historical data, no real capital, not financial advice. Trading involves substantial risk of loss.</p>
+        <nav class="footer-legal">
+            <a href="../legal/mentions-legales.html" data-i18n="footer.legal">Legal notice</a>
+            <a href="../legal/cgu.html" data-i18n="footer.cgu">Terms of use</a>
+            <a href="../legal/confidentialite.html" data-i18n="footer.privacy">Privacy</a>
+        </nav>
+    </footer>
 
     <script src="../app.js"></script>
-    <script src="abonnement.js"></script>
+    <script src="abonnement.js?v=2"></script>
     <script src="../auth-state.js?v=4"></script>
     <script src="../lang-toggle.js?v=3"></script>
 </body>

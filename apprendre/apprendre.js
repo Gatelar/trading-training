@@ -207,7 +207,10 @@
     }
 
     // ══════════ 3. LES TROIS BANDES ══════════
-    function bandes(hote, parcours) {
+    // etat 'sans-abonnement' : compte gratuit. Seul le Module 1 du parcours Débutant
+    // est ouvert (aperçu) ; les autres cartes sont verrouillées et mènent à l'abonnement.
+    // La vraie barrière est la RLS (supabase/sql/014_free_tier.sql), pas cet affichage.
+    function bandes(hote, parcours, etat) {
         hote.textContent = '';
         parcours.forEach(function (p, i) {
             var sec = document.createElement('section');
@@ -251,6 +254,10 @@
             p.modules.forEach(function (m) {
                 var carte = document.createElement('article');
                 carte.className = 'fo-mod';
+                var gratuit = etat === 'sans-abonnement';
+                var apercu = gratuit && p.slug === 'debutant' && m.numero === 1;
+                var verrou = gratuit && !apercu;
+                if (verrou) carte.classList.add('is-locked');
 
                 var num = document.createElement('span');
                 num.className = 'fo-mod-num';
@@ -261,7 +268,9 @@
                 var h3 = document.createElement('h3');
                 var lien = document.createElement('a');
                 lien.className = 'fo-mod-lien';
-                lien.href = 'module.html?p=' + p.slug + '&m=' + m.numero;
+                lien.href = verrou
+                    ? '../abonnement/abonnement.html'
+                    : 'module.html?p=' + p.slug + '&m=' + m.numero;
                 lien.textContent = loc(m, 'titre');
                 h3.appendChild(lien);
 
@@ -310,6 +319,17 @@
                 });
 
                 carte.appendChild(num); carte.appendChild(h3); carte.appendChild(obj);
+                if (apercu || verrou) {
+                    var etiquette = document.createElement('p');
+                    if (apercu) {
+                        etiquette.className = 'badge-preview';
+                        etiquette.textContent = tt('lock.previewBadge', 'Aperçu gratuit');
+                    } else {
+                        etiquette.className = 'lock-note';
+                        etiquette.textContent = '🔒 ' + tt('lock.unlockedWith', 'Disponible avec Illimité');
+                    }
+                    carte.appendChild(etiquette);
+                }
                 carte.appendChild(meta); carte.appendChild(bouton); carte.appendChild(ul);
                 grille.appendChild(carte);
             });
@@ -328,9 +348,31 @@
 
         if (etat === 'actif') {
             rail.hidden = false;
-            bandes(bands, FORMATION_INDEX);
+            bandes(bands, FORMATION_INDEX, etat);
             planes(document.getElementById('foPlanes'), FORMATION_INDEX, RUBAN, true);
             recherche();
+            return;
+        }
+
+        // Compte gratuit : le sommaire complet est visible, le Module 1 Débutant
+        // s'ouvre, le reste est verrouillé avec un chemin clair vers l'abonnement.
+        if (etat === 'sans-abonnement') {
+            rail.hidden = true;
+            bandes(bands, FORMATION_INDEX, etat);
+            var invite = document.createElement('section');
+            invite.className = 'fo-wall';
+            var ti = document.createElement('h2');
+            ti.textContent = tt('lock.moduleLocked', 'Module réservé au plan Illimité');
+            var co = document.createElement('p');
+            co.textContent = tt('lock.moduleBody', "Le plan Découverte donne accès à l'aperçu du Module 1.");
+            var cta = document.createElement('a');
+            cta.className = 'btn-primary';
+            cta.href = '../abonnement/abonnement.html';
+            cta.textContent = tt('lock.upgrade', 'Passer à Illimité');
+            cta.style.marginTop = '22px';
+            invite.appendChild(ti); invite.appendChild(co); invite.appendChild(cta);
+            bands.insertBefore(invite, bands.firstChild);
+            planes(document.getElementById('foPlanes'), FORMATION_INDEX, RUBAN, true);
             return;
         }
 
@@ -341,12 +383,12 @@
         mur.className = 'fo-wall';
 
         var titre = document.createElement('h2');
-        titre.textContent = tt('fo.wallTitle', 'Cette partie est réservée aux abonnés.');
+        titre.textContent = tt('fo.wallTitle', "Connecte-toi pour ouvrir l'aperçu.");
 
         var corps = document.createElement('p');
         corps.textContent = etat === 'anonyme'
-            ? tt('fo.wallAnon', "Connecte-toi pour vérifier ton accès. Si ton abonnement est actif, tout s'ouvre ici même.")
-            : tt('fo.wallNone', "Ton compte n'a pas d'abonnement actif. Les trois parcours restent fermés tant qu'il ne l'est pas.");
+            ? tt('fo.wallAnon', "Le Module 1 du parcours Débutant est offert avec un compte gratuit.")
+            : tt('fo.wallNone', "Le Module 1 du parcours Débutant est ouvert avec ton compte gratuit.");
 
         // On montre le volume, jamais le contenu.
         var chiffres = document.createElement('div');

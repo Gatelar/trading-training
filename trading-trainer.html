@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-<title>Trade Trainer — Prototype</title>
+<title>TapeSense — Simulator</title>
 <script src="https://cdn.tailwindcss.com"></script>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <script src="supabase-client.js"></script>
@@ -34,137 +34,102 @@ html,body{
   font-family:'Inter',sans-serif;
 }
 #root{display:none;}
-#tt-gate{
-  min-height:100vh;display:flex;align-items:center;justify-content:center;
-  flex-direction:column;text-align:center;color:#f4f6f2;font-family:'Inter',sans-serif;
-  padding:24px;
-}
-#tt-gate h2{
-  font-family:'Oswald',sans-serif;
-  font-size:2.2rem;
-  letter-spacing:0.5px;
-  text-transform:uppercase;
-  margin:0 0 14px;
-}
-#tt-gate p{
-  color:#9aa39a;
-  max-width:440px;
-  line-height:1.65;
-  font-size:1.02rem;
-  margin:0 0 30px;
-}
-#tt-gate a{
-  display:inline-flex;
-  align-items:center;
-  justify-content:center;
-  padding:15px 36px;
-  background:linear-gradient(135deg, #CDFC8A 0%, #aee862 100%);
-  color:#061208;
-  text-decoration:none;
-  font-family:'Oswald',sans-serif;
-  font-weight:600;
-  font-size:1rem;
-  letter-spacing:1px;
-  text-transform:uppercase;
-  border-radius:12px;
-  box-shadow:0 4px 20px rgba(205, 252, 138, 0.35);
-  transition:all 0.2s ease;
-}
-#tt-gate a:hover{
-  transform:translateY(-2px);
-  box-shadow:0 8px 30px rgba(205, 252, 138, 0.55);
-}
 </style>
 </head>
 <body>
 <div id="root"></div>
-<div id="tt-gate" style="display:none;"></div>
 <script>
+// ============ PLAN ET QUOTA ============
+// Ce script décide du plan (anon / free / pro) et expose deux choses au simulateur :
+//   window.TT_PLAN            { tier, isPro, isStaff }  — lu pour verrouiller niveaux et débrief
+//   window.ttStartExercise(level) -> Promise<{ ok, reason? }>  — appelé à chaque exercice
+// La règle faisant foi est côté base (supabase/sql/014_free_tier.sql). Ici, on la
+// reflète pour afficher un mur propre. Le jour est le jour UTC, comme côté base.
 (async function () {
-  const gate = document.getElementById('tt-gate');
   const root = document.getElementById('root');
+  const FREE_LEVEL = 'debutant';
 
-  // Comptes admin : jamais soumis au quota d'exercices.
-  const ADMIN_EMAILS = ['bidiyacine59@gmail.com'];
-
-  function block(title, message, ctaLabel, ctaHref) {
-    gate.innerHTML = `<h2>${title}</h2><p>${message}</p><a href="${ctaHref}">${ctaLabel}</a>`;
-    gate.style.display = 'flex';
-    root.style.display = 'none';
+  function utcDay() {
+    return new Date().toISOString().slice(0, 10);
   }
 
-  function allow() {
-    root.style.display = 'block';
-  }
+  let session = null;
+  let tier = 'anon';
+  let isStaff = false;
 
-  const { data: { session } } = await supabaseClient.auth.getSession();
-
-  if (session && ADMIN_EMAILS.includes(session.user.email)) {
-    allow();
-    return;
+  try {
+    const res = await supabaseClient.auth.getSession();
+    session = res.data.session;
+  } catch (e) {
+    console.error('Session illisible :', e);
   }
 
   if (session) {
-    const { data: sub } = await supabaseClient
-      .from('subscriptions')
-      .select('status, support_grace_until')
-      .eq('user_id', session.user.id)
-      .maybeSingle();
-    const isActive = sub && (
-      sub.status === 'active' ||
-      sub.status === 'trialing' ||
-      (sub.support_grace_until && new Date(sub.support_grace_until) > new Date())
-    );
-    if (isActive) {
-      allow();
-      return;
-    }
-  }
+    tier = 'free';
+    try {
+      const { data: profile } = await supabaseClient
+        .from('profiles')
+        .select('role')
+        .eq('id', session.user.id)
+        .maybeSingle();
+      isStaff = !!profile && (profile.role === 'MANAGER' || profile.role === 'SUPER_ADMIN');
 
-  if (!session) {
-    const today = new Date().toISOString().slice(0, 10);
-    const key = 'tt_anon_exercise_' + today;
-    if (localStorage.getItem(key)) {
-      block(
-        'Limite atteinte pour aujourd\'hui',
-        'Tu as déjà utilisé ton exercice gratuit du jour. Crée un compte pour continuer à t\'entraîner.',
-        'Créer un compte',
-        'authentification/authentification.html'
+      const { data: sub } = await supabaseClient
+        .from('subscriptions')
+        .select('status, support_grace_until')
+        .eq('user_id', session.user.id)
+        .maybeSingle();
+      const isActive = sub && (
+        sub.status === 'active' ||
+        sub.status === 'trialing' ||
+        (sub.support_grace_until && new Date(sub.support_grace_until) > new Date())
       );
-      return;
+      if (isStaff || isActive) tier = 'pro';
+    } catch (e) {
+      // Une lecture ratée ne doit pas ouvrir l'accès : on reste en gratuit.
+      console.error('Lecture du plan impossible :', e);
     }
-    localStorage.setItem(key, '1');
-    allow();
-    return;
   }
 
-  const startOfDay = new Date();
-  startOfDay.setHours(0, 0, 0, 0);
+  window.TT_PLAN = { tier: tier, isPro: tier === 'pro', isStaff: isStaff };
 
-  const { count, error } = await supabaseClient
-    .from('exercise_logs')
-    .select('*', { count: 'exact', head: true })
-    .eq('user_id', session.user.id)
-    .gte('created_at', startOfDay.toISOString());
+  // reason : 'level' (niveau fermé au plan), 'limit' (3/jour atteints, compte gratuit),
+  //          'anon-limit' (1/jour atteint, visiteur non connecté).
+  window.ttStartExercise = async function (level) {
+    if (tier === 'pro') {
+      // Journalisé pour les statistiques ; ne bloque jamais un abonné.
+      supabaseClient.from('exercise_logs').insert({ user_id: session.user.id, level: level }).then(function (r) {
+        if (r.error) console.error("Journal d'exercice :", r.error.message);
+      });
+      return { ok: true };
+    }
 
-  if (error) {
-    console.error('Erreur de vérification du quota :', error);
-    allow();
-    return;
-  }
+    if (level !== FREE_LEVEL) return { ok: false, reason: 'level' };
 
-  if (count >= 3) {
-    block(
-      'Limite quotidienne atteinte',
-      'Tu as utilisé tes 3 exercices gratuits du jour. Passe à l\'abonnement pour un accès illimité.',
-      'Voir l\'abonnement',
-      'abonnement/abonnement.html'
-    );
-    return;
-  }
+    if (tier === 'anon') {
+      const key = 'tt_anon_exercise_' + utcDay();
+      if (localStorage.getItem(key)) return { ok: false, reason: 'anon-limit' };
+      localStorage.setItem(key, '1');
+      return { ok: true };
+    }
 
-  await supabaseClient.from('exercise_logs').insert({ user_id: session.user.id });
-  allow();
+    const { error } = await supabaseClient
+      .from('exercise_logs')
+      .insert({ user_id: session.user.id, level: level });
+    if (!error) return { ok: true };
+
+    const msg = String(error.message || '');
+    if (msg.indexOf('free_plan_daily_limit') !== -1) return { ok: false, reason: 'limit' };
+    if (msg.indexOf('free_plan_level') !== -1) return { ok: false, reason: 'level' };
+
+    // Erreur inattendue (réseau, migration 014 pas encore appliquée) : on ne bloque pas
+    // l'utilisateur, on le signale dans la console.
+    console.error('Vérification du quota impossible :', error);
+    return { ok: true };
+  };
+
+  window.dispatchEvent(new CustomEvent('tt:plan'));
+  root.style.display = 'block';
 })();
 </script>
 <script type="importmap">

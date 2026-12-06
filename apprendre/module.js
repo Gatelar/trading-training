@@ -340,18 +340,21 @@
         var d = document.createElement('div');
         d.className = 'mo-wall';
         var h = document.createElement('h2');
-        h.textContent = tt('fo.wallTitle', 'Cette partie est réservée aux abonnés.');
         var p = document.createElement('p');
-        p.textContent = etat === 'anonyme'
-            ? tt('fo.wallAnon', 'Connecte-toi pour vérifier ton accès.')
-            : tt('fo.wallNone', "Ton compte n'a pas d'abonnement actif.");
+        if (etat === 'anonyme') {
+            h.textContent = tt('fo.wallTitle', "Connecte-toi pour ouvrir l'aperçu.");
+            p.textContent = tt('fo.wallAnon', 'Le Module 1 du parcours Débutant est offert avec un compte gratuit.');
+        } else {
+            h.textContent = tt('lock.moduleLocked', 'Module réservé au plan Illimité');
+            p.textContent = tt('lock.moduleBody', "Le plan Découverte donne accès à l'aperçu du Module 1.");
+        }
         var a = document.createElement('a');
         a.className = 'btn-primary';
         a.href = etat === 'anonyme'
             ? '../authentification/authentification.html'
             : '../abonnement/abonnement.html';
         a.textContent = etat === 'anonyme'
-            ? tt('nav.login', 'Se connecter') : tt('nav.subscription', "Voir l'abonnement");
+            ? tt('nav.login', 'Se connecter') : tt('lock.upgrade', 'Passer à Illimité');
         d.appendChild(h); d.appendChild(p); d.appendChild(a);
         b.appendChild(d);
         document.getElementById('moNext').textContent = '';
@@ -370,10 +373,16 @@
     // re-rendre dans l'autre langue sans refaire la requête.
     var DERNIER = { mur: null, erreur: null, chapitres: null };
 
+    var ETAT_COURANT = 'anonyme';
+
     async function charger(etat) {
         DERNIER = { mur: null, erreur: null, chapitres: null };
+        ETAT_COURANT = etat;
 
-        if (etat !== 'actif') {
+        // Compte gratuit : seul le Module 1 du parcours Débutant se lit (aperçu).
+        // La requête ci-dessous est de toute façon filtrée par la RLS (014_free_tier.sql).
+        var apercu = etat === 'sans-abonnement' && SLUG === 'debutant' && NUM === 1;
+        if (etat !== 'actif' && !apercu) {
             DERNIER.mur = etat === 'anonyme' ? 'anonyme' : 'sans-abonnement';
             rendreCorps();
             return;
@@ -458,6 +467,25 @@
             rendre(c.corps, sec);
             b.appendChild(sec);
         });
+
+        // Fin de l'aperçu gratuit : on dit où ça s'arrête et comment continuer.
+        if (ETAT_COURANT === 'sans-abonnement') {
+            var fin = document.createElement('div');
+            fin.className = 'mo-wall';
+            var badge = document.createElement('span');
+            badge.className = 'badge-preview';
+            badge.textContent = tt('lock.previewBadge', 'Aperçu gratuit');
+            var fh = document.createElement('h2');
+            fh.textContent = tt('lock.chaptersEnd', "Fin de l'aperçu gratuit.");
+            var fp = document.createElement('p');
+            fp.textContent = tt('lock.moduleBody', "Le plan Découverte donne accès à l'aperçu du Module 1.");
+            var fa = document.createElement('a');
+            fa.className = 'btn-primary';
+            fa.href = '../abonnement/abonnement.html';
+            fa.textContent = tt('lock.upgrade', 'Passer à Illimité');
+            fin.appendChild(badge); fin.appendChild(fh); fin.appendChild(fp); fin.appendChild(fa);
+            b.appendChild(fin);
+        }
     }
 
     // ══════════ montage ══════════

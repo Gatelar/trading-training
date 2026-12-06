@@ -40,11 +40,14 @@ const C_SCALE_BORDER = "rgba(205, 252, 138, 0.15)";
 // Partage la même clé localStorage que le reste du site (i18n.js) pour rester synchronisé.
 const TT_LANG_KEY = "tt_lang";
 
+// Même règle que ttGetLang() dans i18n.js : choix enregistré, sinon langue du navigateur (FR si "fr", sinon EN).
 function getStoredLang() {
   try {
-    return localStorage.getItem(TT_LANG_KEY) || "fr";
+    const stored = localStorage.getItem(TT_LANG_KEY);
+    if (stored === "fr" || stored === "en") return stored;
+    return (navigator.language || "").toLowerCase().indexOf("fr") === 0 ? "fr" : "en";
   } catch (e) {
-    return "fr";
+    return "en";
   }
 }
 
@@ -55,7 +58,7 @@ function setStoredLang(lang) {
 }
 
 const T = {
-  prototypeLabel: { fr: "TRADE TRAINER — PROTOTYPE", en: "TRADE TRAINER — PROTOTYPE" },
+  prototypeLabel: { fr: "TAPESENSE — SIMULATEUR", en: "TAPESENSE — SIMULATOR" },
   backHome: { fr: "← Accueil", en: "← Home" },
   step1: { fr: "ÉTAPE 1 / 2", en: "STEP 1 / 2" },
   chooseLevelTitle: { fr: "Choisis ton niveau", en: "Choose your level" },
@@ -131,6 +134,39 @@ const T = {
   optionalPlaceholder: { fr: "Facultatif...", en: "Optional..." },
   loadErrorPrefix: { fr: "Impossible de charger les données réelles de", en: "Unable to load real data for" },
   loadErrorSuffix: { fr: "pour le moment.", en: "at the moment." },
+  disclaimer: {
+    fr: "Simulation éducative uniquement. Données historiques, aucun capital réel, aucun conseil en investissement. Le trading comporte un risque élevé de perte en capital.",
+    en: "Educational simulation only. Historical data, no real capital, not financial advice. Trading involves substantial risk of loss.",
+  },
+  unlockWithUnlimited: { fr: "Disponible avec Illimité", en: "Available with Unlimited" },
+  seePlans: { fr: "Voir les offres", en: "See the plans" },
+  createAccount: { fr: "Créer un compte gratuit", en: "Create a free account" },
+  backToLevels: { fr: "← Retour aux niveaux", en: "← Back to levels" },
+  wallLimitTitle: { fr: "Limite quotidienne atteinte", en: "Daily limit reached" },
+  wallLimitBody: {
+    fr: "Tu as utilisé tes 3 exercices gratuits du jour (remise à zéro à minuit UTC). Le plan Illimité supprime cette limite.",
+    en: "You have used your 3 free exercises for today (resets at midnight UTC). The Unlimited plan removes this limit.",
+  },
+  wallAnonTitle: { fr: "Exercice gratuit du jour utilisé", en: "Today's free exercise used" },
+  wallAnonBody: {
+    fr: "Un compte gratuit donne 3 exercices par jour sur le niveau Débutant.",
+    en: "A free account gives you 3 exercises per day on the Beginner level.",
+  },
+  wallLevelTitle: { fr: "Niveau réservé au plan Illimité", en: "Level reserved for the Unlimited plan" },
+  wallLevelBody: {
+    fr: "Le plan Découverte donne accès au niveau Débutant. Intermédiaire et Expérimenté font partie du plan Illimité.",
+    en: "The Discovery plan includes the Beginner level. Intermediate and Experienced are part of the Unlimited plan.",
+  },
+  biasLockedTitle: { fr: "ANALYSE DES BIAIS COGNITIFS", en: "COGNITIVE-BIAS ANALYSIS" },
+  biasLockedBody: {
+    fr: "Le débrief complet repère les biais cognitifs dans ta décision.",
+    en: "The full debrief spots the cognitive biases in your decision.",
+  },
+  aiDebriefLocked: {
+    fr: "Le débrief IA fait partie du débrief complet.",
+    en: "The AI debrief is part of the full debrief.",
+  },
+  aiDebriefPremium: { fr: "Le débrief IA est réservé au plan Illimité.", en: "The AI debrief is reserved for the Unlimited plan." },
   exampleDisclaimer: { fr: "Contexte illustratif pour ce prototype — données et dates simulées en attendant leur intégration réelle.", en: "Illustrative context for this prototype — simulated data and dates until real integration is complete." },
 
   // ---- Gestion du risque (stop-loss / take-profit) ----
@@ -189,6 +225,22 @@ function t(key, lang) {
   const entry = T[key];
   if (!entry) return key;
   return entry[lang] || entry.fr;
+}
+
+// ============ PLAN (gratuit / illimité) ============
+// window.TT_PLAN est posé par trading-trainer.html une fois le compte lu.
+// Tant qu'il est absent, on suppose le plan le plus restreint.
+function ttPlan() {
+  return window.TT_PLAN || { tier: "anon", isPro: false, isStaff: false };
+}
+
+function isProPlan() {
+  return ttPlan().isPro === true;
+}
+
+// Le plan gratuit n'ouvre que le niveau Débutant (règle de base : supabase/sql/014_free_tier.sql).
+function planLocksLevel(levelId) {
+  return !isProPlan() && levelId !== "debutant";
 }
 const C_UP = "#CDFC8A";
 const C_DOWN = "#EF4444";
@@ -1493,6 +1545,37 @@ function LevelScreen({ onSelect, lang }) {
       </p>
       <div className="grid gap-3">
         {LEVELS.map((lv) => {
+          if (planLocksLevel(lv.id)) {
+            return (
+              <div
+                key={lv.id}
+                className="text-left rounded-xl p-5 border"
+                style={{ backgroundColor: C_BG_SOFT, borderColor: C_BORDER, opacity: 0.8 }}
+              >
+                <div className="flex items-center justify-between">
+                  <span className="font-data text-xs tracking-widest" style={{ color: C_TEXT_DIM }}>
+                    {lv.code}
+                  </span>
+                  <span className="text-xs" style={{ color: C_TEXT_DIM }}>
+                    🔒
+                  </span>
+                </div>
+                <h3 className="font-display text-xl mt-2" style={{ color: C_TEXT_MUTED }}>
+                  {lv.label[lang] || lv.label.fr}
+                </h3>
+                <p className="text-sm mt-1" style={{ color: C_TEXT_DIM }}>
+                  {lv.tagline[lang] || lv.tagline.fr}
+                </p>
+                <a
+                  href="abonnement/abonnement.html"
+                  className="inline-block mt-3 text-xs font-data"
+                  style={{ color: C_ACCENT, textDecoration: "none" }}
+                >
+                  {t("unlockWithUnlimited", lang)} →
+                </a>
+              </div>
+            );
+          }
           const unlocked = isLevelUnlocked(lv.id);
           return (
             <button
@@ -1726,7 +1809,17 @@ function Debrief({ level, candles, visibleCount, actualUp, debriefAnswers, onAns
         </div>
       )}
 
-      {biasItems.length > 0 && (
+      {!isProPlan() && (
+        <LockedPanel title={t("biasLockedTitle", lang)} body={t("biasLockedBody", lang)} lang={lang} bare>
+          <div className="flex flex-col gap-2">
+            {(biasItems.length > 0 ? biasItems : BIAS_ITEMS.intermediaire[lang] || BIAS_ITEMS.intermediaire.fr).map((b, i) => (
+              <BiasCheckbox key={i} checked={false} onToggle={() => {}} label={b} />
+            ))}
+          </div>
+        </LockedPanel>
+      )}
+
+      {isProPlan() && biasItems.length > 0 && (
         <div>
           <p className="text-xs mb-2" style={{ color: C_TEXT_MUTED }}>
             {t("biasQuestion", lang)}
@@ -1738,6 +1831,79 @@ function Debrief({ level, candles, visibleCount, actualUp, debriefAnswers, onAns
           </div>
         </div>
       )}
+    </div>
+  );
+}
+
+// ============ ÉTAT VERROUILLÉ (plan gratuit) ============
+// Le contenu derrière est un simple aperçu flouté, sans donnée : l'analyse réelle
+// n'est ni calculée ni affichée pour le plan gratuit.
+function LockedPanel({ title, body, lang, children, bare }) {
+  const panel = (
+    <div className="relative rounded-lg border overflow-hidden" style={{ borderColor: C_BORDER, backgroundColor: C_BG }}>
+      <div
+        aria-hidden="true"
+        className="p-3"
+        style={{ filter: "blur(5px)", opacity: 0.55, pointerEvents: "none", userSelect: "none" }}
+      >
+        {children}
+      </div>
+      <div className="absolute inset-0 flex flex-col items-center justify-center text-center px-4 gap-2">
+        <span className="text-xs" style={{ color: C_TEXT }}>
+          🔒 {body}
+        </span>
+        <a
+          href="abonnement/abonnement.html"
+          className="text-xs font-data px-3 py-1.5 rounded border"
+          style={{ borderColor: C_ACCENT, color: C_ACCENT, textDecoration: "none" }}
+        >
+          {t("unlockWithUnlimited", lang)}
+        </a>
+      </div>
+    </div>
+  );
+  return (
+    <div className={bare ? "mt-4" : "mt-5 pt-4 border-t"} style={bare ? undefined : { borderColor: C_BORDER }}>
+      <p className="text-[10px] font-data tracking-widest mb-3" style={{ color: C_TEXT_DIM }}>
+        {title}
+      </p>
+      {panel}
+    </div>
+  );
+}
+
+// Mur affiché quand le plan refuse de démarrer un exercice.
+function PlanWall({ reason, lang, onBack }) {
+  const copy =
+    reason === "limit"
+      ? { title: "wallLimitTitle", body: "wallLimitBody", cta: "seePlans", href: "abonnement/abonnement.html" }
+      : reason === "anon-limit"
+        ? { title: "wallAnonTitle", body: "wallAnonBody", cta: "createAccount", href: "authentification/authentification.html" }
+        : { title: "wallLevelTitle", body: "wallLevelBody", cta: "seePlans", href: "abonnement/abonnement.html" };
+  return (
+    <div className="max-w-xl mx-auto text-center py-16">
+      <h1 className="font-display text-3xl font-semibold" style={{ color: C_TEXT }}>
+        {t(copy.title, lang)}
+      </h1>
+      <p className="mt-3 mb-8" style={{ color: C_TEXT_MUTED }}>
+        {t(copy.body, lang)}
+      </p>
+      <div className="flex items-center justify-center gap-3">
+        <a
+          href={copy.href}
+          className="px-4 py-2.5 rounded-lg font-medium text-sm"
+          style={{ backgroundColor: C_ACCENT, color: C_BG, textDecoration: "none" }}
+        >
+          {t(copy.cta, lang)}
+        </a>
+        <button
+          onClick={onBack}
+          className="px-4 py-2.5 rounded-lg text-sm border"
+          style={{ borderColor: C_BORDER, color: C_TEXT_MUTED }}
+        >
+          {t("backToLevels", lang)}
+        </button>
+      </div>
     </div>
   );
 }
@@ -1762,7 +1928,7 @@ function AiDebrief({ payload, lang }) {
       const { data, error } = await supabaseClient.functions.invoke("coach-debrief", { body: payload });
       if (error) {
         const statut = error.context && error.context.status;
-        setEtat(statut === 429 ? "limite" : statut === 401 ? "login" : "erreur");
+        setEtat(statut === 429 ? "limite" : statut === 401 ? "login" : statut === 403 ? "premium" : "erreur");
         return;
       }
       if (!data || typeof data.debrief !== "string" || !data.debrief) {
@@ -1776,7 +1942,19 @@ function AiDebrief({ payload, lang }) {
     }
   };
 
-  const message = { login: "aiDebriefLogin", limite: "aiDebriefLimit", erreur: "aiDebriefError" }[etat];
+  const message = { login: "aiDebriefLogin", limite: "aiDebriefLimit", premium: "aiDebriefPremium", erreur: "aiDebriefError" }[etat];
+
+  if (!isProPlan()) {
+    return (
+      <LockedPanel title={t("aiDebriefTitle", lang)} body={t("aiDebriefLocked", lang)} lang={lang}>
+        <div className="flex flex-col gap-2">
+          <div className="h-2.5 rounded" style={{ backgroundColor: C_TEXT_DIM, width: "92%" }} />
+          <div className="h-2.5 rounded" style={{ backgroundColor: C_TEXT_DIM, width: "78%" }} />
+          <div className="h-2.5 rounded" style={{ backgroundColor: C_TEXT_DIM, width: "85%" }} />
+        </div>
+      </LockedPanel>
+    );
+  }
 
   return (
     <div className="mt-5 pt-4 border-t" style={{ borderColor: C_BORDER }}>
@@ -2583,6 +2761,36 @@ export default function App() {
   const [newsQuizAnswer, setNewsQuizAnswer] = useState(null);
   const [sessionResults, setSessionResults] = useState([]);
   const [showSessionSummary, setShowSessionSummary] = useState(false);
+  const [wall, setWall] = useState(null); // 'limit' | 'level' | 'anon-limit' : refus du plan à l'ouverture d'un exercice
+  const [starting, setStarting] = useState(false);
+  const [planTick, setPlanTick] = useState(0); // incrémenté quand le plan est connu, pour re-rendre
+
+  useEffect(() => {
+    const onPlan = () => setPlanTick((n) => n + 1);
+    window.addEventListener("tt:plan", onPlan);
+    if (window.TT_PLAN) onPlan(); // le plan est parfois arrivé avant l'abonnement à l'événement
+    return () => window.removeEventListener("tt:plan", onPlan);
+  }, []);
+
+  // Chaque exercice démarré passe par ici : le plan peut le refuser (voir trading-trainer.html).
+  const startExercise = async (levelId, proceed) => {
+    if (starting) return;
+    if (typeof window.ttStartExercise !== "function") {
+      proceed();
+      return;
+    }
+    setStarting(true);
+    try {
+      const r = await window.ttStartExercise(levelId);
+      if (!r.ok) {
+        setWall(r.reason);
+        return;
+      }
+      proceed();
+    } finally {
+      setStarting(false);
+    }
+  };
 
   const handleSetLang = (newLang) => {
     setLang(newLang);
@@ -2593,10 +2801,10 @@ export default function App() {
   useEffect(() => {
     const params = new URLSearchParams(window.location.search);
     const urlLevel = params.get("level");
-    if (urlLevel && LEVELS.some((l) => l.id === urlLevel) && isLevelUnlocked(urlLevel)) {
-      setLevel(urlLevel);
+    if (urlLevel && LEVELS.some((l) => l.id === urlLevel) && isLevelUnlocked(urlLevel) && !planLocksLevel(urlLevel)) {
+      setLevel((cur) => cur || urlLevel);
     }
-  }, []);
+  }, [planTick]);
 
   const [realSeries, setRealSeries] = useState(null);
   const [realLoading, setRealLoading] = useState(false);
@@ -2702,6 +2910,10 @@ export default function App() {
   };
 
   const handleSelectLevel = (id) => {
+    if (planLocksLevel(id)) {
+      window.location.href = "abonnement/abonnement.html";
+      return;
+    }
     if (!isLevelUnlocked(id)) {
       window.location.href = `niveaux/${id}.html`;
       return;
@@ -2713,19 +2925,24 @@ export default function App() {
     resetExercise();
   };
   const handleSelectDomain = (id) => {
-    setDomain(id);
-    setSeed(Math.floor(Math.random() * 1e9));
-    setRealSeries(null);
-    setRealError(null);
-    setSessionResults([]);
-    setShowSessionSummary(false);
-    resetExercise();
+    startExercise(level, () => {
+      setDomain(id);
+      setSeed(Math.floor(Math.random() * 1e9));
+      setRealSeries(null);
+      setRealError(null);
+      setSessionResults([]);
+      setShowSessionSummary(false);
+      resetExercise();
+    });
   };
   const handleNew = () => {
-    setSeed(Math.floor(Math.random() * 1e9));
-    resetExercise();
+    startExercise(level, () => {
+      setSeed(Math.floor(Math.random() * 1e9));
+      resetExercise();
+    });
   };
   const handleChangeLevel = () => {
+    setWall(null);
     setLevel(null);
     setDomain(null);
     setRealSeries(null);
@@ -2735,6 +2952,7 @@ export default function App() {
     resetExercise();
   };
   const handleChangeDomain = () => {
+    setWall(null);
     setDomain(null);
     setRealSeries(null);
     setRealError(null);
@@ -2814,7 +3032,7 @@ export default function App() {
 
   const handleRevealAnalysis = () => setRevealed(true);
 
-  const screen = !level ? "level" : !domain ? "domain" : showSessionSummary ? "sessionSummary" : "exercise";
+  const screen = wall ? "wall" : !level ? "level" : !domain ? "domain" : showSessionSummary ? "sessionSummary" : "exercise";
 
   return (
     <div className="min-h-screen font-sans" style={{ backgroundColor: C_BG, color: C_TEXT }}>
@@ -2880,6 +3098,7 @@ export default function App() {
           </div>
         </header>
 
+        {screen === "wall" && <PlanWall reason={wall} lang={lang} onBack={handleChangeLevel} />}
         {screen === "level" && <LevelScreen onSelect={handleSelectLevel} lang={lang} />}
         {screen === "domain" && <DomainScreen level={level} onSelect={handleSelectDomain} onBack={handleChangeLevel} lang={lang} />}
         {screen === "exercise" && (
@@ -2942,6 +3161,9 @@ export default function App() {
             lang={lang}
           />
         )}
+        <p className="text-[11px] text-center mt-10 pb-6" style={{ color: C_TEXT_DIM }}>
+          {t("disclaimer", lang)}
+        </p>
       </div>
     </div>
   );

@@ -1,7 +1,18 @@
 // ============ CONFIG STRIPE (mode test) ============
+// Un jeu de prix par devise. Stripe ne convertit pas un prix en euros en dollars :
+// afficher "$9.99" n'est honnête que si un price_ en USD existe.
+//   [price_ EUR | Stripe test | source : tableau de bord Stripe | vérifié]
+//   [price_ USD | NON RENSEIGNÉ | à créer dans Stripe (9.99 USD/mois, 99 USD/an), puis coller les IDs ici
+//                et dans ALLOWED_PRICE_IDS de supabase/functions/create-checkout-session/index.ts]
 const STRIPE_PRICE_IDS = {
-    monthly: 'price_1U6WVHAj7CBPiaM2rFrmVrSE',
-    annual: 'price_1U6WVMAj7CBPiaM2i3sVd2YK',
+    eur: {
+        monthly: 'price_1U6WVHAj7CBPiaM2rFrmVrSE',
+        annual: 'price_1U6WVMAj7CBPiaM2i3sVd2YK',
+    },
+    usd: {
+        monthly: '', // FILL: price_… USD mensuel (9.99)
+        annual: '',  // FILL: price_… USD annuel (99)
+    },
 };
 
 const SUPABASE_FUNCTIONS_URL = 'https://pzycamkdwvpkyacvkzrs.supabase.co/functions/v1';
@@ -27,17 +38,41 @@ function tt(key) {
     return (typeof I18N_DICT !== 'undefined' && I18N_DICT[key]) ? (I18N_DICT[key][lang] || I18N_DICT[key].fr) : key;
 }
 
+function currentLang() {
+    return typeof ttGetLang === 'function' ? ttGetLang() : 'en';
+}
+
+// Devise réellement facturée : USD en EN si (et seulement si) les prix USD existent,
+// sinon EUR. L'affichage suit toujours la devise facturée.
+function billingCurrency() {
+    const usdReady = STRIPE_PRICE_IDS.usd.monthly && STRIPE_PRICE_IDS.usd.annual;
+    return currentLang() === 'en' && usdReady ? 'usd' : 'eur';
+}
+
+function priceLabel(plan) {
+    if (billingCurrency() === 'usd') return plan === 'monthly' ? '$9.99' : '$99';
+    // EUR : FR "9,99 €", EN "€9.99".
+    const fr = currentLang() === 'fr';
+    const amount = plan === 'monthly' ? (fr ? '9,99 €' : '€9.99') : (fr ? '99 €' : '€99');
+    return amount;
+}
+
 function setPlan(plan) {
     selectedPlan = plan;
     btnMonthly.classList.toggle('active', plan === 'monthly');
     btnAnnual.classList.toggle('active', plan === 'annual');
     const unit = plan === 'monthly' ? tt('plan.perMonth') : tt('plan.perYear');
-    const amount = plan === 'monthly' ? '9,99 €' : '99 €';
-    priceEl.innerHTML = `${amount}<span>${unit}</span>`;
+    priceEl.innerHTML = `${priceLabel(plan)}<span>${unit}</span>`;
+    const noteEl = document.getElementById('planNote');
+    if (noteEl) noteEl.textContent = plan === 'annual' ? tt('plan.annualNote') : '';
 }
 
 btnMonthly.addEventListener('click', () => setPlan('monthly'));
 btnAnnual.addEventListener('click', () => setPlan('annual'));
+
+// Langue changée à chaud : prix, devise et note suivent.
+window.addEventListener('tt:langchange', () => setPlan(selectedPlan));
+setPlan(selectedPlan);
 
 // ============ ABONNEMENT (Stripe Checkout) ============
 const subscribeBtn = document.getElementById('subscribeBtn');
@@ -63,7 +98,7 @@ subscribeBtn.addEventListener('click', async () => {
                 Authorization: `Bearer ${data.session.access_token}`,
             },
             body: JSON.stringify({
-                priceId: STRIPE_PRICE_IDS[selectedPlan],
+                priceId: STRIPE_PRICE_IDS[billingCurrency()][selectedPlan],
                 successUrl: new URL('../compte/compte.html?checkout=success', window.location.href).href,
                 cancelUrl: window.location.href,
             }),

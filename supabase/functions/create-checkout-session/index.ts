@@ -15,10 +15,16 @@ const stripe = new Stripe(Deno.env.get("STRIPE_SECRET_KEY")!, {
 
 // Liste blanche des prix autorisés — empêche un appel malveillant de créer
 // une session sur un prix arbitraire.
+// [price_ EUR | Stripe test | vérifié] [price_ USD | NON RENSEIGNÉ : à créer dans Stripe]
+const USD_MONTHLY_PRICE_ID = ""; // FILL: price_… 9.99 USD / mois
+const USD_ANNUAL_PRICE_ID = "";  // FILL: price_… 99 USD / an
+
 const ALLOWED_PRICE_IDS = new Set([
   "price_1U6WVHAj7CBPiaM2rFrmVrSE", // Mensuel — 9,99€
   "price_1U6WVMAj7CBPiaM2i3sVd2YK", // Annuel — 99€
-]);
+  USD_MONTHLY_PRICE_ID,
+  USD_ANNUAL_PRICE_ID,
+].filter((id) => id.length > 0));
 
 const CORS_HEADERS = {
   "Access-Control-Allow-Origin": "*",
